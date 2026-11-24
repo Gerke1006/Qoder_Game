@@ -3,6 +3,8 @@ import { DESIGN_SIZE } from '../types';
 import { BootScene } from '../scenes/BootScene';
 import { PreloadScene } from '../scenes/PreloadScene';
 import { MainMenuScene } from '../scenes/MainMenuScene';
+import { DifficultyScene } from '../scenes/DifficultyScene';
+import { RunLoadingScene } from '../scenes/RunLoadingScene';
 import { BattleScene } from '../scenes/BattleScene';
 import { ResultScene } from '../scenes/ResultScene';
 
@@ -29,5 +31,5 @@ export const gameConfig: Phaser.Types.Core.GameConfig = {
     autoCenter: Phaser.Scale.CENTER_BOTH
   },
 
-  scene: [BootScene, PreloadScene, MainMenuScene, BattleScene, ResultScene]
+  scene: [BootScene, PreloadScene, MainMenuScene, DifficultyScene, RunLoadingScene, BattleScene, ResultScene]
 };

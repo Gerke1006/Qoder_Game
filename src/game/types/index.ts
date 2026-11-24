@@ -10,6 +10,8 @@ export const SceneKeys = {
   Boot: 'Boot',
   Preload: 'Preload',
   MainMenu: 'MainMenu',
+  Difficulty: 'Difficulty',
+  RunLoading: 'RunLoading',
   Battle: 'Battle',
   Result: 'Result'
 } as const;
@@ -37,13 +39,16 @@ export type AssetKey = (typeof AssetKeys)[keyof typeof AssetKeys];
 
 /** 交付美术切图后的 UI 资源 key（public/assets/images/ui）。 */
 export const UiKeys = {
+  Cover: 'ui-cover',
+  DifficultyEasy: 'ui-difficulty-easy',
+  DifficultyNormal: 'ui-difficulty-normal',
+  DifficultyHard: 'ui-difficulty-hard',
   PanelLarge: 'ui-panel-large',
   PanelSmall: 'ui-panel-small',
   BarTrough: 'ui-bar-trough',
   BarFrame: 'ui-bar-frame',
   BarFill: 'ui-bar-fill',
   IconGold: 'ui-icon-gold',
-  IconBase: 'ui-icon-base',
   IconHeart: 'ui-icon-heart',
   IconDamage: 'ui-icon-damage',
   IconSpeed: 'ui-icon-speed',
@@ -52,9 +57,6 @@ export const UiKeys = {
   FrameCommon: 'ui-frame-common',
   FrameRare: 'ui-frame-rare',
   FrameEpic: 'ui-frame-epic',
-  Crosshair: 'ui-crosshair',
-  AimDash: 'ui-aim-dash',
-  AimTip: 'ui-aim-tip',
   Cooldown: 'ui-cooldown',
   IconDefense: 'ui-icon-defense',
   DmgCritBurst: 'ui-dmg-crit-burst',
@@ -64,6 +66,14 @@ export const UiKeys = {
 export type UiKey = (typeof UiKeys)[keyof typeof UiKeys];
 
 export const TitleKeys = {
+  Start: 'title-start',
+  Difficulty: 'title-difficulty',
+  Easy: 'title-easy',
+  Normal: 'title-normal',
+  Hard: 'title-hard',
+  Forest: 'title-forest',
+  Volcano: 'title-volcano',
+  Polar: 'title-polar',
   Game: 'title-game',
   Reward: 'title-reward',
   Victory: 'title-victory',
@@ -89,8 +99,11 @@ export type FontKey = (typeof FontKeys)[keyof typeof FontKeys];
 /** 设计分辨率：所有场景坐标与 UI 布局都基于此尺寸，缩放交给 Phaser Scale FIT。 */
 export const DESIGN_SIZE = { width: 960, height: 540 } as const;
 
-/** 一局游戏所处的阶段，GameState 用它表示当前游戏阶段。 */
-export type GamePhase = 'idle' | 'battle' | 'reward' | 'finished';
+export type GamePhase = 'idle' | 'loading' | 'prepare' | 'survival' | 'reward' | 'boss-intro' | 'boss' | 'finished';
+export type MapId = 'forest' | 'volcano' | 'polar';
+export type PickupKind = 'heal' | 'haste' | 'shield';
+export interface ColdStatus { exposureMs: number; frozenMs: number; immunityMs: number }
+export const MapKeys = { Forest: 'map-forest', Volcano: 'map-volcano', Polar: 'map-polar', Campfire: 'map-campfire', Vent: 'map-vent', Thorns: 'map-thorns' } as const;
 
 export type Difficulty = 'easy' | 'normal' | 'hard';
 
@@ -119,8 +132,10 @@ export interface EnemyStats {
   maxHp: number;
   /** 每秒移动像素。 */
   speed: number;
-  /** 撞击基地时造成的伤害。 */
   damage: number;
+  attackRange: number;
+  windupMs: number;
+  attackIntervalMs: number;
   /** 击杀后获得的金币。 */
   goldReward: number;
   /** 实体显示尺寸（像素）。 */
@@ -131,17 +146,18 @@ export interface EnemyStats {
 export interface WaveDefinition {
   index: number;
   label: string;
-  spawns: Partial<Record<EnemyType, number>>;
+  durationMs: number;
+  weights: Record<'grunt' | 'runner', number>;
   spawnIntervalMs: number;
+  maxAlive: number;
   breakMs: number;
 }
 
 export type UpgradeEffect =
-  | { kind: 'baseHp'; value: number }
-  | { kind: 'gold'; value: number }
+  | { kind: 'health'; value: number }
   | { kind: 'damage'; value: number }
   | { kind: 'defense'; value: number }
-  | { kind: 'speed'; value: number };
+  | { kind: 'fireRate'; value: number };
 
 /** 一项可选奖励。 */
 export interface RewardOption {
@@ -159,9 +175,16 @@ export interface RunState {
   /** 当前波次序号，从 0 开始；-1 表示尚未进入战斗。 */
   currentWave: number;
   totalWaves: number;
-  baseHp: number;
-  baseMaxHp: number;
-  baseDefense: number;
+  mapId: MapId;
+  playerHp: number;
+  playerMaxHp: number;
+  playerDefense: number;
+  shield: number;
+  shieldCap: number;
+  roundRemainingMs: number;
+  skillRemainingMs: number;
+  hasteRemainingMs: number;
+  invulnerableMs: number;
   gold: number;
   kills: number;
   elapsedMs: number;
@@ -175,6 +198,8 @@ export interface RunState {
 /** 结算统计快照。 */
 export interface RunSummary {
   win: boolean;
+  mapId: MapId;
+  difficulty: Difficulty;
   wave: number;
   totalWaves: number;
   kills: number;

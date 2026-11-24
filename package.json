@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "2D Roguelite wave-defense game built with TypeScript, Phaser 3 and Vite.",
+  "description": "2D Roguelite survival game with dynamic biomes, built with TypeScript, Phaser 3 and Vite.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

@@ -1,21 +1,18 @@
 import * as Phaser from 'phaser';
-import { AssetKeys, DESIGN_SIZE, SceneKeys, TitleKeys, UiKeys, type EnemyType, type RewardOption, type RunSummary } from '../types';
-import { getEnemyStats } from '../data/EnemyConfig';
-import { PLAYER_CONFIG, BASE_POSITION } from '../data/PlayerConfig';
+import { AssetKeys, SceneKeys, TitleKeys, type EnemyType, type RewardOption, type Vec2, type PickupKind } from '../types';
+import { getEnemyStats, BOSS_CONFIG } from '../data/EnemyConfig';
+import { PLAYER_CONFIG, ARENA } from '../data/PlayerConfig';
 import { WAVE_CONFIGS } from '../data/WaveConfig';
 import { DIFFICULTY_CONFIGS } from '../data/DifficultyConfig';
+import { PICKUP_CONFIG } from '../data/PickupConfig';
 import {
-  addElapsed,
-  addGold,
-  addKill,
-  damageBase,
-  getRunState,
-  resetRun,
-  setPhase,
-  setCurrentWave
+  addElapsed, addGold, addKill, clearTemporaryEffects, getEffectiveFireRate, getRunState,
+  getRunSummary, setCurrentWave, setPhase, setRoundRemaining, setSkillRemaining, tickPlayerTimers
 } from '../state/GameState';
-import { applyDamage, resolveBaseDamage } from '../systems/CombatSystem';
-import { buildSpawnQueue, getBreakMs, isLastWave } from '../systems/WaveSystem';
+import { applyDamage, hurtPlayer, nearestTarget } from '../systems/CombatSystem';
+import { chooseEnemy, findSpawnPoint, getBreakMs, isLastWave } from '../systems/WaveSystem';
+import { EnvironmentSystem, createColdStatus } from '../systems/EnvironmentSystem';
+import { rollPickup } from '../systems/PickupSystem';
 import { rollRewards } from '../systems/RewardSystem';
 import { applyReward } from '../systems/UpgradeSystem';
 import { audio } from '../systems/AudioSystem';
@@ -23,239 +20,202 @@ import { Player } from '../entities/Player';
 import { Enemy } from '../entities/Enemy';
 import { Boss } from '../entities/Boss';
 import { Projectile } from '../entities/Projectile';
+import { Pickup } from '../entities/Pickup';
 import { HUD } from '../ui/HUD';
 import { RewardPanel } from '../ui/RewardPanel';
 import { PausePanel } from '../ui/PausePanel';
-import { createForestBackground } from '../ui/ForestBackground';
-import { spawnBaseHitFloat, spawnDamageFloat, spawnGoldFloat } from '../ui/FloatingText';
-import { Crosshair } from '../ui/Crosshair';
-import { Palette, prefersReducedMotion } from '../ui/Theme';
+import { MapRenderer } from '../ui/MapRenderer';
+import { spawnPlayerHitFloat, spawnDamageFloat, spawnGoldFloat } from '../ui/FloatingText';
+import { creamStyle, prefersReducedMotion } from '../ui/Theme';
 
-type BattleMode = 'break' | 'fight' | 'reward' | 'over';
+const MOVE_KEYS = new Set(['w', 'a', 's', 'd', 'arrowup', 'arrowleft', 'arrowdown', 'arrowright']);
 
-/**
- * 战斗场景：完整玩法主循环。
- *
- * 流程：准备倒计时 → 按波次表生成敌人 → 清波 → 三选一强化 → 下一波；
- * 打满 5 波胜利，基地血尽失败。数值读 data/*，伤害读 CombatSystem，
- * 奖励生效读 UpgradeSystem，本场景只负责调度与表现。
- */
 export class BattleScene extends Phaser.Scene {
   private hud!: HUD;
   private rewardPanel!: RewardPanel;
   private pausePanel!: PausePanel;
   private player!: Player;
-  private crosshair!: Crosshair;
+  private environment!: EnvironmentSystem;
+  private mapRenderer!: MapRenderer;
   private breakText!: Phaser.GameObjects.Text;
-  private dangerGlow!: Phaser.GameObjects.Image;
-
   private enemies: Enemy[] = [];
   private projectiles: Projectile[] = [];
-  private spawnQueue: EnemyType[] = [];
+  private pickups: Pickup[] = [];
+  private keys = new Set<string>();
   private spawnClock = 0;
-  private waveIndex = 0;
-  private mode: BattleMode = 'break';
-  private breakRemaining = 0;
+  private prepareRemaining = 0;
   private fireClock = 0;
-  private skillRemaining = 0;
-  private pointerHeld = false;
+  private skillRequested = false;
   private paused = false;
+  private simulationTime = 0;
+  private offeredRewards: RewardOption[] = [];
 
-  constructor() {
-    super(SceneKeys.Battle);
-  }
+  constructor() { super(SceneKeys.Battle); }
 
   create(): void {
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.cleanUp());
-
     this.enemies = [];
     this.projectiles = [];
-    this.spawnQueue = [];
-    this.waveIndex = 0;
-    this.mode = 'break';
-    this.breakRemaining = 2600;
+    this.pickups = [];
+    this.keys.clear();
+    this.spawnClock = 0;
     this.fireClock = 0;
-    this.skillRemaining = 0;
-    this.pointerHeld = false;
+    this.skillRequested = false;
     this.paused = false;
+    this.simulationTime = 0;
+    this.offeredRewards = [];
+    this.prepareRemaining = 2600;
+    setCurrentWave(0);
+    setPhase('prepare');
     audio.setPaused(false);
     audio.setMood('battle');
-
-    createForestBackground(this);
-    this.drawBase();
+    this.environment = new EnvironmentSystem(getRunState().mapId);
+    this.mapRenderer = new MapRenderer(this, getRunState().mapId);
     this.player = new Player(this, PLAYER_CONFIG.x, PLAYER_CONFIG.y);
-
-    this.crosshair = new Crosshair(this, {
-      getOrigin: () => ({ x: this.player.x + 18, y: this.player.y - 6 })
-    });
-    this.dangerGlow = this.add
-      .image(DESIGN_SIZE.width / 2, DESIGN_SIZE.height / 2, 'tex-vignette')
-      .setTint(0xe04a3a)
-      .setAlpha(0)
-      .setDepth(41);
-    this.input.setDefaultCursor('none');
-
-    this.breakText = this.add
-      .text(DESIGN_SIZE.width / 2, 150, '', {
-        fontFamily: '"Microsoft YaHei", "PingFang SC", system-ui, sans-serif',
-        fontSize: '18px',
-        fontStyle: 'bold',
-        color: Palette.cream,
-        stroke: Palette.forestDeep,
-        strokeThickness: 4
-      })
-      .setOrigin(0.5)
-      .setDepth(46);
-
-    this.hud = new HUD(this, {
-      onPause: () => this.togglePause(),
-      onMute: () => this.toggleMute(),
-      onSkill: () => this.castSkill()
-    });
+    this.breakText = this.add.text(722, 108, '', creamStyle(13, true)).setOrigin(0.5).setDepth(51);
+    this.hud = new HUD(this, { onPause: () => this.togglePause(), onMute: () => this.toggleMute(), onSkill: () => this.requestSkill() });
     this.rewardPanel = new RewardPanel(this);
     this.pausePanel = new PausePanel(this);
-
-    this.input.on('pointerdown', this.onPointerDown, this);
-    this.input.on('pointerup', this.onPointerUp, this);
-    this.input.on('pointerupoutside', this.onPointerUp, this);
-    this.game.events.on(Phaser.Core.Events.BLUR, this.onPointerUp, this);
-    this.input.keyboard?.addCapture(['SPACE', 'ESC']);
-    this.input.keyboard?.on('keydown-SPACE', this.castSkill, this);
-    this.input.keyboard?.on('keydown-ESC', this.togglePause, this);
-
-    setPhase('battle');
-    setCurrentWave(-1);
+    this.input.setDefaultCursor('default');
+    window.addEventListener('keydown', this.onKeyDown);
+    window.addEventListener('keyup', this.onKeyUp);
+    window.addEventListener('blur', this.onBlur);
+    document.addEventListener('visibilitychange', this.onVisibility);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.cleanUp, this);
+    this.refreshPresentation();
   }
 
-  update(time: number, delta: number): void {
-    if (this.paused || this.mode === 'over' || this.mode === 'reward') {
+  update(_time: number, delta: number): void {
+    if (this.paused || ['reward', 'finished'].includes(getRunState().phase)) return;
+    if (delta > 250) { this.setPaused(true); return; }
+    let remaining = delta;
+    while (remaining > 0.001 && !this.paused) {
+      const s = getRunState();
+      if (s.phase === 'reward' || s.phase === 'finished') break;
+      const deadline = s.phase === 'survival' ? s.roundRemainingMs
+        : s.phase === 'prepare' || s.phase === 'boss-intro' ? this.prepareRemaining : Infinity;
+      const step = Math.min(1000 / 60, remaining, Math.max(0.001, deadline));
+      this.simulationTime += step;
+      this.simulate(step);
+      remaining -= step;
+    }
+    this.refreshPresentation();
+  }
+
+  private simulate(step: number): void {
+    const s = getRunState();
+    const movement = this.getMovement();
+    if (s.phase === 'prepare' || s.phase === 'boss-intro') {
+      this.player.stepMovement(movement.x, movement.y, step, 1, false, this.simulationTime);
+      this.prepareRemaining = Math.max(0, this.prepareRemaining - step);
+      if (this.prepareRemaining <= 0) {
+        if (s.phase === 'prepare') this.beginWave();
+        else this.beginBoss();
+      }
       return;
     }
-    const step = Math.min(delta, 48);
+    if (s.phase !== 'survival' && s.phase !== 'boss') return;
     addElapsed(step);
+    tickPlayerTimers(step);
+    const previousEnvironmentPhase = this.environment.phase;
+    this.environment.step(step, this.player);
+    if (this.environment.phase === 'warning' && previousEnvironmentPhase !== 'warning') audio.play('warning');
+    const movementEffect = this.environment.affect(this.player, this.player.cold, 0);
+    this.player.stepMovement(movement.x, movement.y, step, movementEffect.speedMult, movementEffect.frozen, this.simulationTime);
+    const effect = this.environment.affect(this.player, this.player.cold, step);
+    if (effect.damage > 0) this.hitPlayer(effect.damage);
+    if (s.playerHp <= 0) return;
 
-    const pointer = this.input.activePointer;
-    this.player.idle(time);
-    this.player.aimAt(pointer.worldX, pointer.worldY);
-    this.crosshair.update();
-
-    if (this.mode === 'break') {
-      this.breakRemaining -= step;
-      this.breakText.setText(
-        this.waveIndex === 0
-          ? '按住左键射击 · 空格释放箭雨'
-          : `下一波 ${Math.max(1, Math.ceil(this.breakRemaining / 1000))} 秒后来袭`
-      );
-      if (this.breakRemaining <= 0) {
-        this.beginWave();
-      }
-    } else {
-      this.breakText.setText('');
+    for (const enemy of [...this.enemies]) {
+      if (!enemy.alive) continue;
+      const status = this.environment.affect(enemy, enemy.cold, step);
+      const damage = enemy.step(step, this.simulationTime, this.player, status.speedMult, status.frozen);
+      if (damage > 0) this.hitPlayer(damage);
+      if (s.playerHp <= 0) return;
     }
-
-    if (this.mode === 'fight') {
-      this.spawnClock += step;
-      const interval = WAVE_CONFIGS[this.waveIndex].spawnIntervalMs;
-      while (this.spawnQueue.length > 0 && this.spawnClock >= interval) {
-        this.spawnClock -= interval;
-        this.spawnEnemy(this.spawnQueue.shift() as EnemyType);
-      }
-    }
-
-    this.stepEnemies(step, time);
-    if (getRunState().baseHp === 0) {
-      this.hud.refresh();
-      return;
-    }
+    this.enemies = this.enemies.filter(enemy => enemy.active);
     this.stepProjectiles(step);
+    if (getRunState().phase === 'finished') return;
 
-    if (this.pointerHeld && this.mode === 'fight') {
-      this.fireClock -= step;
-      if (this.fireClock <= 0) {
-        this.fireClock = 1000 / (PLAYER_CONFIG.fireRate + getRunState().fireRateBonus);
-        this.shoot(pointer.worldX, pointer.worldY);
+    for (const pickup of this.pickups) {
+      pickup.step(step);
+      if (pickup.active && pickup.tryCollect(this.player)) this.showPickup(pickup.kind);
+    }
+    this.pickups = this.pickups.filter(pickup => pickup.active);
+
+    this.fireClock = Math.max(0, this.fireClock - step);
+    if (!effect.frozen) {
+      if (this.skillRequested) this.castSkill();
+      const target = nearestTarget(this.player, this.enemies, PLAYER_CONFIG.attackRange);
+      if (target) {
+        this.player.aimAt(target.x, target.y);
+        if (this.fireClock <= 0) {
+          this.shoot(target);
+          this.fireClock = 1000 / getEffectiveFireRate();
+        }
       }
     }
+    this.skillRequested = false;
 
-    this.skillRemaining = Math.max(0, this.skillRemaining - step);
-    this.hud.setSkillCooldown(this.skillRemaining);
-    this.hud.setEnemiesLeft(this.spawnQueue.length + this.enemies.filter((e) => e.alive).length);
-    const boss = this.enemies.find((enemy) => enemy instanceof Boss && enemy.alive);
-    this.hud.setBossHealth(boss?.hp ?? 0, boss?.maxHp ?? 1);
-    this.hud.refresh();
-
-    const hpRatio = getRunState().baseHp / getRunState().baseMaxHp;
-    this.dangerGlow.setAlpha(
-      hpRatio < 0.3 ? (prefersReducedMotion() ? 0.3 : 0.3 + Math.sin(time * 0.006) * 0.16) : 0
-    );
-
-    if (this.mode === 'fight' && this.spawnQueue.length === 0 && this.enemies.length === 0) {
-      this.waveCleared();
+    if (s.phase === 'survival') {
+      setRoundRemaining(s.roundRemainingMs - step);
+      if (s.roundRemainingMs <= 0) { this.endSurvival(); return; }
+      const config = WAVE_CONFIGS[s.currentWave];
+      this.spawnClock += step;
+      if (this.spawnClock >= config.spawnIntervalMs) {
+        this.spawnClock %= config.spawnIntervalMs;
+        if (this.enemies.filter(enemy => enemy.alive).length < config.maxAlive) this.spawnEnemy(chooseEnemy(s.currentWave));
+      }
     }
-  }
-
-  private drawBase(): void {
-    const glow = this.add.image(BASE_POSITION.x, BASE_POSITION.y, AssetKeys.Spark).setDisplaySize(190, 190).setTint(0x6fae4e).setAlpha(0.3).setDepth(17);
-    if (!prefersReducedMotion()) {
-      this.tweens.add({ targets: glow, alpha: 0.18, duration: 1800, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-    }
-    this.add.image(BASE_POSITION.x, BASE_POSITION.y, UiKeys.IconBase).setDisplaySize(96, 108).setDepth(18);
   }
 
   private beginWave(): void {
-    this.mode = 'fight';
-    this.spawnClock = WAVE_CONFIGS[this.waveIndex].spawnIntervalMs;
-    this.spawnQueue = buildSpawnQueue(this.waveIndex);
-    setCurrentWave(this.waveIndex);
-    audio.setMood(isLastWave(this.waveIndex) ? 'boss' : 'battle');
-    this.hud.showBanner(`第 ${this.waveIndex + 1} 波`, isLastWave(this.waveIndex)
-      ? '最终决战 · 击败首领并清空全场'
-      : '守住基地 · 清空敌人后选择强化');
+    const s = getRunState();
+    setPhase('survival');
+    setRoundRemaining(WAVE_CONFIGS[s.currentWave].durationMs);
+    this.spawnClock = WAVE_CONFIGS[s.currentWave].spawnIntervalMs;
+    this.environment.reset();
+    audio.setMood('battle');
     audio.play('wave');
+    this.hud.showBanner(`第 ${s.currentWave + 1} / 5 回合`, '移动避险 · 自动攻击 · 坚持到倒计时结束');
   }
 
-  private spawnEnemy(type: EnemyType, at?: { x: number; y: number }): void {
-    const profile = DIFFICULTY_CONFIGS[getRunState().difficulty];
+  private spawnEnemy(type: EnemyType, at?: Vec2): Enemy | null {
     const base = getEnemyStats(type);
+    const point = at ?? findSpawnPoint(this.player, p => this.environment.isUnsafe(p), base.size / 2);
+    if (!point) return null;
+    const profile = DIFFICULTY_CONFIGS[getRunState().difficulty];
     const stats = { ...base, maxHp: Math.round(base.maxHp * profile.enemyHpMult) };
-    const x = at?.x ?? DESIGN_SIZE.width + 40;
-    const y = at?.y ?? Phaser.Math.Between(120, 420);
-    const enemy = type === 'boss' ? new Boss(this, stats, x, y, profile.enemySpeedMult) : new Enemy(this, stats, x, y, type === 'runner' ? AssetKeys.EnemyRunner : AssetKeys.EnemyGrunt, profile.enemySpeedMult);
+    const enemy = type === 'boss'
+      ? new Boss(this, stats, point.x, point.y, profile.enemySpeedMult)
+      : new Enemy(this, stats, point.x, point.y, type === 'runner' ? AssetKeys.EnemyRunner : AssetKeys.EnemyGrunt, profile.enemySpeedMult);
     if (enemy instanceof Boss) {
-      enemy.onSummon = (sx, sy) => {
-        if (this.mode === 'fight') {
-          this.spawnEnemy('grunt', { x: Math.max(sx, 340), y: Phaser.Math.Clamp(sy, 110, 430) });
-        }
+      enemy.onSummon = () => {
+        if (getRunState().phase !== 'boss' || this.enemies.filter(e => e.alive && !(e instanceof Boss)).length >= BOSS_CONFIG.maxSummonsAlive) return false;
+        return this.spawnEnemy('grunt') !== null;
       };
-      enemy.onAttackBase = (damage) => {
-        if (this.mode === 'fight') this.hitBase(damage);
-      };
-      this.hud.showBanner('', '击败史莱姆王，并清空全场敌人', TitleKeys.Boss);
-      if (!prefersReducedMotion()) this.cameras.main.shake(220, 0.004);
     }
     this.enemies.push(enemy);
+    return enemy;
   }
 
-  private stepEnemies(step: number, time: number): void {
-    for (const enemy of this.enemies) {
-      enemy.step(step, time);
-      if (enemy.reachedBase) {
-        this.hitBase(enemy.stats.damage);
-        enemy.destroy();
-      }
-      if (getRunState().baseHp <= 0) break;
-    }
-    this.enemies = this.enemies.filter((enemy) => enemy.active);
+  private beginBoss(): void {
+    const boss = this.spawnEnemy('boss');
+    if (!boss) { this.prepareRemaining = 300; return; }
+    setPhase('boss');
+    this.environment.reset();
+    audio.setMood('boss');
+    this.hud.showBanner('', '击败史莱姆王，即可完成本次冒险', TitleKeys.Boss);
+    if (!prefersReducedMotion()) this.cameras.main.shake(160, 0.003);
   }
 
-  private hitBase(baseDamage: number): void {
-    const damage = resolveBaseDamage(baseDamage);
-    damageBase(damage);
-    spawnBaseHitFloat(this, BASE_POSITION.x + 40, BASE_POSITION.y - 60, damage);
-    this.hud.flashBase();
-    if (!prefersReducedMotion()) this.cameras.main.shake(180, 0.006);
+  private hitPlayer(baseDamage: number): void {
+    const damage = hurtPlayer(baseDamage);
+    if (!damage) return;
+    spawnPlayerHitFloat(this, this.player.x, this.player.y - 30, damage.hpDamage || damage.absorbed);
+    this.hud.flashPlayer();
     audio.play('hurt');
-    if (getRunState().baseHp <= 0) this.finish(false);
+    if (!prefersReducedMotion()) this.cameras.main.shake(100, 0.002);
+    if (getRunState().playerHp <= 0) this.finish(false);
   }
 
   private stepProjectiles(step: number): void {
@@ -264,237 +224,194 @@ export class BattleScene extends Phaser.Scene {
       let target: Enemy | null = null;
       let firstHit = Infinity;
       for (const enemy of this.enemies) {
-        if (!enemy.alive) continue;
-        const radius = enemy.stats.size * 0.48 + 10;
-        const fraction = projectile.hitFraction(enemy, radius);
-        if (fraction !== null && fraction < firstHit) {
-          target = enemy;
-          firstHit = fraction;
-        }
+        if (!enemy.targetable) continue;
+        const fraction = projectile.hitFraction(enemy, enemy.stats.size * 0.45 + 6);
+        if (fraction !== null && fraction < firstHit) { target = enemy; firstHit = fraction; }
       }
       if (target) {
-        const roll = applyDamage(target, projectile.damage);
-        spawnDamageFloat(this, target.x, target.y - target.stats.size * 0.6, roll.amount, roll.crit);
-        this.hitSpark(
-          Phaser.Math.Linear(projectile.previousX, projectile.x, firstHit),
-          Phaser.Math.Linear(projectile.previousY, projectile.y, firstHit),
-          roll.crit
-        );
-        audio.play(roll.crit ? 'crit' : 'hit');
+        const damage = applyDamage(target, projectile.damage);
+        spawnDamageFloat(this, target.x, target.y - target.stats.size * 0.55, damage.amount, damage.crit);
+        this.hitSpark(projectile.previousX + (projectile.x - projectile.previousX) * firstHit,
+          projectile.previousY + (projectile.y - projectile.previousY) * firstHit, damage.crit);
+        audio.play(damage.crit ? 'crit' : 'hit');
+        projectile.destroy();
         if (!target.alive) this.onKill(target);
-      }
-      if (target || projectile.outOfBounds) projectile.destroy();
+        if (getRunState().phase === 'finished') return;
+      } else if (projectile.outOfBounds) projectile.destroy();
     }
-    this.projectiles = this.projectiles.filter((projectile) => projectile.active);
+    this.projectiles = this.projectiles.filter(projectile => projectile.active);
   }
 
   private onKill(enemy: Enemy): void {
     addKill();
     addGold(enemy.goldReward);
-    spawnGoldFloat(this, enemy.x, enemy.y - 26, enemy.goldReward);
+    spawnGoldFloat(this, enemy.x, enemy.y - 24, enemy.goldReward);
     audio.play('kill');
-    audio.play('coin');
-    if (enemy instanceof Boss && !prefersReducedMotion()) {
-      this.cameras.main.flash(260, 246, 231, 200);
-      this.cameras.main.shake(320, 0.008);
-    }
+    if (enemy instanceof Boss) { this.finish(true); return; }
+    if (this.pickups.filter(pickup => pickup.active).length >= PICKUP_CONFIG.maxAlive) return;
+    const kind = rollPickup();
+    if (kind) this.pickups.push(new Pickup(this,
+      Phaser.Math.Clamp(enemy.x, ARENA.left + 18, ARENA.right - 18),
+      Phaser.Math.Clamp(enemy.y, ARENA.top + 18, ARENA.bottom - 18), kind));
   }
 
-  private hitSpark(x: number, y: number, crit: boolean): void {
-    if (prefersReducedMotion()) return;
-    const burst = this.add.particles(x, y, AssetKeys.Spark, {
-      speed: { min: 30, max: crit ? 160 : 90 },
-      lifespan: 260,
-      scale: { start: crit ? 0.6 : 0.4, end: 0 },
-      tint: crit ? 0xf0b429 : 0xf6e7c8,
-      emitting: false
-    });
-    burst.setDepth(27);
-    burst.explode(crit ? 10 : 5);
-    this.time.delayedCall(320, () => burst.destroy());
-  }
-
-  private shoot(targetX: number, targetY: number): void {
-    const angle = Phaser.Math.Angle.Between(this.player.x, this.player.y, targetX, targetY);
-    const projectile = new Projectile(this, this.player.x + 24, this.player.y - 8, PLAYER_CONFIG.baseDamage);
-    let lock: Enemy | null = null;
-    let lockDist: number = PLAYER_CONFIG.lockRadius;
-    for (const enemy of this.enemies) {
-      if (!enemy.alive) {
-        continue;
-      }
-      const d = Phaser.Math.Distance.Between(targetX, targetY, enemy.x, enemy.y);
-      if (d < lockDist) {
-        lockDist = d;
-        lock = enemy;
-      }
-    }
-    projectile.target = lock;
-    projectile.launch(angle, PLAYER_CONFIG.projectileSpeed, lock ? PLAYER_CONFIG.homingTurnRate : 0);
+  private shoot(target: Enemy): void {
+    const angle = Phaser.Math.Angle.Between(this.player.x, this.player.y, target.x, target.y);
+    const projectile = new Projectile(this, this.player.x + Math.cos(angle) * 22, this.player.y + Math.sin(angle) * 22, PLAYER_CONFIG.baseDamage);
+    projectile.target = target;
+    projectile.launch(angle, PLAYER_CONFIG.projectileSpeed, PLAYER_CONFIG.homingTurnRate);
     this.projectiles.push(projectile);
     this.player.recoil();
     audio.play('shoot');
   }
 
-  private castSkill(): void {
-    if (this.paused || this.mode !== 'fight' || this.skillRemaining > 0) {
-      return;
-    }
-    this.skillRemaining = PLAYER_CONFIG.skillCooldownMs;
-    audio.play('skill');
-    if (!prefersReducedMotion()) this.cameras.main.shake(120, 0.003);
-    const count = PLAYER_CONFIG.skillArrows;
-    for (let i = 0; i < count; i++) {
-      const angle = -PLAYER_CONFIG.skillSpread / 2 + (PLAYER_CONFIG.skillSpread * i) / (count - 1);
-      const projectile = new Projectile(this, this.player.x + 20, this.player.y - 8, PLAYER_CONFIG.skillDamage);
-      projectile.launch(angle, PLAYER_CONFIG.projectileSpeed * 0.92);
-      this.projectiles.push(projectile);
-    }
-    if (!prefersReducedMotion()) {
-      const ring = this.add.particles(this.player.x, this.player.y, AssetKeys.Spark, {
-        speed: { min: 80, max: 220 },
-        lifespan: 380,
-        scale: { start: 0.8, end: 0 },
-        tint: 0xf0b429,
-        emitting: false
-      });
-      ring.setDepth(27);
-      ring.explode(18);
-      this.time.delayedCall(450, () => ring.destroy());
-    }
-    this.player.recoil();
+  private requestSkill(): void {
+    if (!this.paused && ['survival', 'boss'].includes(getRunState().phase)) this.skillRequested = true;
   }
 
-  private waveCleared(): void {
-    if (this.mode !== 'fight') return;
-    for (const projectile of this.projectiles) projectile.destroy();
-    this.projectiles = [];
-    if (isLastWave(this.waveIndex)) {
-      this.finish(true);
+  private castSkill(): void {
+    const s = getRunState();
+    if (this.paused || !['survival', 'boss'].includes(s.phase) || s.skillRemainingMs > 0 || this.player.cold.frozenMs > 0) return;
+    setSkillRemaining(PLAYER_CONFIG.skillCooldownMs);
+    for (let i = 0; i < PLAYER_CONFIG.skillArrows; i++) {
+      const angle = i * Math.PI * 2 / PLAYER_CONFIG.skillArrows;
+      const projectile = new Projectile(this, this.player.x, this.player.y, PLAYER_CONFIG.skillDamage);
+      projectile.launch(angle, PLAYER_CONFIG.projectileSpeed);
+      this.projectiles.push(projectile);
+    }
+    this.player.recoil();
+    this.hitSpark(this.player.x, this.player.y, true);
+    audio.play('skill');
+  }
+
+  private endSurvival(): void {
+    this.clearField();
+    if (isLastWave(getRunState().currentWave)) {
+      setPhase('boss-intro');
+      this.prepareRemaining = BOSS_CONFIG.introMs;
+      this.hud.showBanner('', '最后的试炼即将开始', TitleKeys.Boss);
       return;
     }
-    this.mode = 'reward';
     setPhase('reward');
+    this.clearInput();
     audio.setMood('reward');
-    this.pointerHeld = false;
-    this.setAimVisible(false);
-    this.rewardPanel.show(rollRewards(), (reward) => this.pickReward(reward), () => this.pickReward());
+    this.offeredRewards = rollRewards();
+    this.rewardPanel.show(this.offeredRewards, reward => this.pickReward(reward), () => this.pickReward());
   }
 
   private pickReward(reward?: RewardOption): void {
-    if (this.mode !== 'reward') return;
+    if (getRunState().phase !== 'reward') return;
+    if (reward && !this.offeredRewards.some(option => option.id === reward.id)) return;
     const applied = reward ? applyReward(reward) : false;
     this.rewardPanel.hide();
-    this.setAimVisible(true);
+    this.offeredRewards = [];
+    this.clearInput();
+    this.prepareRemaining = getBreakMs(getRunState().currentWave);
+    setCurrentWave(getRunState().currentWave + 1);
+    setPhase('prepare');
+    audio.setMood('battle');
+    if (reward && applied) { audio.play('reward'); this.hud.showUpgrade(reward); }
     this.hud.refresh();
-    if (reward && applied) {
-      audio.play('reward');
-      this.hud.showUpgrade(reward);
-    }
-    setPhase('battle');
-    this.breakRemaining = getBreakMs(this.waveIndex);
-    this.waveIndex += 1;
-    this.mode = 'break';
-    audio.setMood(isLastWave(this.waveIndex) ? 'boss' : 'battle');
+  }
+
+  private clearField(): void {
+    for (const entity of [...this.enemies, ...this.projectiles, ...this.pickups]) if (entity.active) entity.destroy();
+    this.enemies = [];
+    this.projectiles = [];
+    this.pickups = [];
+    this.environment.reset();
+    Object.assign(this.player.cold, createColdStatus());
+    clearTemporaryEffects();
+    this.fireClock = 0;
+    this.skillRequested = false;
   }
 
   private finish(win: boolean): void {
-    if (this.mode === 'over') {
-      return;
-    }
-    this.mode = 'over';
-    this.pointerHeld = false;
-    this.setAimVisible(false);
+    if (getRunState().phase === 'finished') return;
     setPhase('finished');
-    this.breakText.setText('');
-    audio.setMood(win ? 'victory' : 'defeat');
+    this.clearInput();
+    const summary = getRunSummary(win);
+    this.clearField();
     audio.setPaused(false);
+    audio.setMood(win ? 'victory' : 'defeat');
     audio.play(win ? 'win' : 'lose');
-    if (win) {
-      if (!prefersReducedMotion()) this.cameras.main.flash(400, 246, 231, 200);
-      this.hud.showBanner('', '林地恢复了平静', TitleKeys.Victory);
-    } else {
-      if (!prefersReducedMotion()) this.cameras.main.shake(420, 0.01);
-      this.hud.showBanner('', '整备后再战一次', TitleKeys.Defeat);
-    }
-    const summary: RunSummary = {
-      win,
-      wave: getRunState().currentWave,
-      totalWaves: getRunState().totalWaves,
-      kills: getRunState().kills,
-      gold: getRunState().gold,
-      elapsedMs: getRunState().elapsedMs,
-      takenRewardIds: [...getRunState().takenRewardIds]
-    };
+    this.hud.showBanner('', win ? '五轮生存与首领试炼已完成' : '本次冒险结束', win ? TitleKeys.Victory : TitleKeys.Defeat);
+    this.refreshPresentation();
     this.time.delayedCall(1400, () => this.scene.start(SceneKeys.Result, summary));
   }
 
+  private refreshPresentation(): void {
+    const s = getRunState();
+    this.mapRenderer.update(this.environment);
+    this.player.updateAppearance(this.simulationTime, s.shield, s.invulnerableMs > 0, this.player.cold.frozenMs > 0);
+    this.breakText.setText(s.phase === 'prepare' ? `准备 ${Math.ceil(this.prepareRemaining / 1000)} 秒 · 可移动熟悉地形` : '');
+    this.hud.setSkillCooldown(s.skillRemainingMs);
+    const boss = this.enemies.find(enemy => enemy instanceof Boss && enemy.alive);
+    this.hud.setBossHealth(boss?.hp ?? 0, boss?.maxHp ?? 1);
+    const status = this.environment.affect(this.player, { ...this.player.cold }, 0);
+    this.hud.setEnvironment(this.environment.label(this.player, this.player.cold), status.frozen, status.warm);
+    this.hud.refresh();
+  }
+
+  private getMovement(): Vec2 {
+    return { x: Number(this.keys.has('d') || this.keys.has('arrowright')) - Number(this.keys.has('a') || this.keys.has('arrowleft')),
+      y: Number(this.keys.has('s') || this.keys.has('arrowdown')) - Number(this.keys.has('w') || this.keys.has('arrowup')) };
+  }
+  private clearInput(): void { this.keys.clear(); this.skillRequested = false; }
+  private onKeyDown = (event: KeyboardEvent): void => {
+    const key = event.key.toLowerCase();
+    if (MOVE_KEYS.has(key) || key === ' ' || key === 'escape') event.preventDefault();
+    if (event.repeat) return;
+    if (key === 'escape') { this.togglePause(); return; }
+    if (this.paused || ['reward', 'finished'].includes(getRunState().phase)) return;
+    if (MOVE_KEYS.has(key)) this.keys.add(key);
+    if (key === ' ') this.requestSkill();
+  };
+  private onKeyUp = (event: KeyboardEvent): void => { this.keys.delete(event.key.toLowerCase()); };
+  private onBlur = (): void => { this.clearInput(); this.setPaused(true); };
+  private onVisibility = (): void => { if (document.hidden) this.onBlur(); };
+
   private togglePause(): void {
-    if (this.mode === 'over') {
-      return;
-    }
-    if (this.mode === 'reward') {
-      this.rewardPanel.dismiss();
-      return;
-    }
-    this.paused = !this.paused;
-    audio.setPaused(this.paused);
-    this.pointerHeld = false;
-    audio.play('pause');
-    this.setAimVisible(!this.paused);
-    if (this.paused) {
-      this.pausePanel.show({
-        onResume: () => this.togglePause(),
-        onRestart: () => {
-          resetRun(getRunState().difficulty);
-          this.scene.restart();
-        },
-        onMenu: () => {
-          setPhase('idle');
-          this.scene.start(SceneKeys.MainMenu);
-        },
-        onMute: () => this.toggleMute()
-      });
-    } else {
-      this.pausePanel.hide();
-    }
+    if (getRunState().phase === 'reward') { this.rewardPanel.dismiss(); return; }
+    this.setPaused(!this.paused);
   }
-
-  private toggleMute(): void {
-    audio.toggleMuted();
-    this.hud.syncMuteLabel();
-    this.pausePanel.syncMute();
+  private setPaused(paused: boolean): void {
+    if (['finished', 'reward'].includes(getRunState().phase) || paused === this.paused) return;
+    this.paused = paused;
+    this.clearInput();
+    audio.setPaused(paused);
+    if (!paused) { this.pausePanel.hide(); return; }
+    this.pausePanel.show({ onResume: () => this.setPaused(false),
+      onRestart: () => this.scene.start(SceneKeys.RunLoading, { difficulty: getRunState().difficulty }),
+      onMenu: () => { setPhase('idle'); this.scene.start(SceneKeys.MainMenu); }, onMute: () => this.toggleMute() });
   }
+  private toggleMute(): void { audio.toggleMuted(); this.hud.syncMuteLabel(); this.pausePanel.syncMute(); }
 
-  /** 模态面板（奖励 / 暂停）与结算过场期间收起准星和瞄准线，把光标交还给系统。 */
-  private setAimVisible(shown: boolean): void {
-    this.crosshair.setVisible(shown);
-    this.input.setDefaultCursor(shown ? 'none' : 'default');
+  private showPickup(kind: PickupKind): void {
+    const text = this.add.text(this.player.x, this.player.y - 40,
+      { heal: '生命恢复', haste: '急速 8 秒', shield: '护盾增强' }[kind] ?? '', creamStyle(15, true)).setOrigin(0.5).setDepth(45);
+    audio.play(kind);
+    if (prefersReducedMotion()) this.time.delayedCall(850, () => text.destroy());
+    else this.tweens.add({ targets: text, y: text.y - 24, alpha: 0, duration: 850, onComplete: () => text.destroy() });
   }
-
-  private onPointerDown(pointer: Phaser.Input.Pointer, currentlyOver: Phaser.GameObjects.GameObject[]): void {
-    if (this.paused || (this.mode !== 'fight' && this.mode !== 'break') || currentlyOver.length > 0) {
-      return;
-    }
-    this.pointerHeld = pointer.leftButtonDown();
+  private hitSpark(x: number, y: number, crit: boolean): void {
+    if (prefersReducedMotion()) return;
+    const burst = this.add.particles(x, y, AssetKeys.Spark, { speed: { min: 30, max: crit ? 140 : 80 }, lifespan: 260,
+      scale: { start: crit ? 0.6 : 0.4, end: 0 }, tint: crit ? 0xf0b429 : 0xf6e7c8, emitting: false }).setDepth(27);
+    burst.explode(crit ? 10 : 5);
+    this.time.delayedCall(320, () => burst.destroy());
   }
-
-  private onPointerUp(): void {
-    this.pointerHeld = false;
-  }
-
   private cleanUp(): void {
-    this.input.off('pointerdown', this.onPointerDown, this);
-    this.input.off('pointerup', this.onPointerUp, this);
-    this.input.off('pointerupoutside', this.onPointerUp, this);
-    this.game.events.off(Phaser.Core.Events.BLUR, this.onPointerUp, this);
-    this.input.keyboard?.removeCapture(['SPACE', 'ESC']);
-    this.input.keyboard?.off('keydown-SPACE', this.castSkill, this);
-    this.input.keyboard?.off('keydown-ESC', this.togglePause, this);
-    this.input.setDefaultCursor('default');
-    this.crosshair?.destroy();
+    window.removeEventListener('keydown', this.onKeyDown);
+    window.removeEventListener('keyup', this.onKeyUp);
+    window.removeEventListener('blur', this.onBlur);
+    document.removeEventListener('visibilitychange', this.onVisibility);
+    this.clearInput();
+    this.clearField();
+    this.mapRenderer.destroy();
     this.hud.destroy();
     this.rewardPanel.destroy();
     this.pausePanel.destroy();
+    audio.setPaused(false);
   }
 }

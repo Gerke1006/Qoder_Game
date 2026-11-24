@@ -1,290 +1,235 @@
 import * as Phaser from 'phaser';
-import { DESIGN_SIZE, TitleKeys, UiKeys, type TitleKey, type RewardOption } from '../types';
-import { getRunState } from '../state/GameState';
+import { TitleKeys, UiKeys, type TitleKey, type RewardOption } from '../types';
+import { getRunState, getEffectiveFireRate } from '../state/GameState';
 import { PLAYER_CONFIG } from '../data/PlayerConfig';
-import { TOTAL_WAVES } from '../data/WaveConfig';
+import { MAP_CONFIGS } from '../data/MapConfig';
+import { rewardIcon } from '../data/RewardConfig';
 import { formatTime } from '../utils/BestRecord';
 import { audio } from '../systems/AudioSystem';
 import { createBar, type Bar } from './Bar';
-import { createTopButton, type ArtButton } from './Button';
+import { createArtButton, createTopButton, type ArtButton } from './Button';
 import { createArtHeading, createPlaque, creamStyle, Palette, prefersReducedMotion } from './Theme';
-import { rewardIcon } from '../data/RewardConfig';
 
-/**
- * 战斗 HUD：基地血条 / 波次 / 金币 / 用时 / 攻击与射速 / 箭雨冷却 / 静音与暂停。
- *
- * 只读 GameState 做展示，所有交互通过回调交还 BattleScene；
- * 全部对象挂在一个根容器下，destroy 一次清干净。
- */
 export interface HudCallbacks {
   onPause(): void;
   onMute(): void;
   onSkill(): void;
 }
 
-const SKILL_SIZE = 66;
-
+/** All permanent chrome stays outside arena [28, 932] × [132, 450]. */
 export class HUD {
-  private root: Phaser.GameObjects.Container;
-  private hpBar: Bar;
-  private waveBar: Bar;
-  private hpText: Phaser.GameObjects.Text;
-  private waveText: Phaser.GameObjects.Text;
-  private goldText: Phaser.GameObjects.Text;
-  private timeText: Phaser.GameObjects.Text;
-  private damageText: Phaser.GameObjects.Text;
-  private speedText: Phaser.GameObjects.Text;
-  private defenseText: Phaser.GameObjects.Text;
-  private muteButton: ArtButton;
-  private skillVeil: Phaser.GameObjects.Image;
-  private skillShade: Phaser.GameObjects.Graphics;
-  private skillLabel: Phaser.GameObjects.Text;
-  private skillCount: Phaser.GameObjects.Text;
-  private skillRoot: Phaser.GameObjects.Container;
+  private readonly scene: Phaser.Scene;
+  private readonly root: Phaser.GameObjects.Container;
+  private readonly hpBar: Bar;
+  private readonly shieldBar: Phaser.GameObjects.Graphics;
+  private readonly hpText: Phaser.GameObjects.Text;
+  private readonly shieldText: Phaser.GameObjects.Text;
+  private readonly mapText: Phaser.GameObjects.Text;
+  private readonly waveText: Phaser.GameObjects.Text;
+  private readonly countdown: Phaser.GameObjects.Text;
+  private readonly environment: Phaser.GameObjects.Text;
+  private readonly haste: Phaser.GameObjects.Text;
+  private readonly stats: Phaser.GameObjects.Text;
+  private readonly damageText: Phaser.GameObjects.Text;
+  private readonly speedText: Phaser.GameObjects.Text;
+  private readonly defenseText: Phaser.GameObjects.Text;
+  private readonly hint: Phaser.GameObjects.Text;
+  private readonly muteButton: ArtButton;
+  private readonly skillButton: ArtButton;
+  private readonly skillCount: Phaser.GameObjects.Text;
+  private readonly bossRoot: Phaser.GameObjects.Container;
+  private readonly bossBar: Bar;
+  private readonly bossHpText: Phaser.GameObjects.Text;
   private banner: Phaser.GameObjects.Container | null = null;
   private upgradeToast: Phaser.GameObjects.Container | null = null;
-  private bossRoot: Phaser.GameObjects.Container;
-  private bossBar: Bar;
-  private bossHpText: Phaser.GameObjects.Text;
+  private bannerTimer: Phaser.Time.TimerEvent | null = null;
+  private toastTimer: Phaser.Time.TimerEvent | null = null;
+  private flashTimer: Phaser.Time.TimerEvent | null = null;
+  private frozen = false;
+  private destroyed = false;
   private cache = new Map<string, string>();
-  private skillWasCooling = false;
-  private enemiesLeft = 0;
 
   constructor(scene: Phaser.Scene, callbacks: HudCallbacks) {
-    this.root = scene.add.container(0, 0).setDepth(50);
-
+    this.scene = scene;
+    this.root = scene.add.container(0, 0).setDepth(50).setName('battle-hud');
     const chrome = scene.add.graphics();
-    chrome.fillStyle(0x0b1712, 0.24).fillRect(0, 0, DESIGN_SIZE.width, 66);
-    chrome.fillStyle(0x0b1712, 0.2).fillRect(0, 478, DESIGN_SIZE.width, 62);
-    chrome.lineStyle(1, 0xd9a441, 0.22).lineBetween(0, 66, DESIGN_SIZE.width, 66);
-    chrome.lineStyle(1, 0xd9a441, 0.18).lineBetween(0, 478, DESIGN_SIZE.width, 478);
+    chrome.fillStyle(0x0b1916, 0.96).fillRect(0, 0, 960, 130).fillRect(0, 452, 960, 88);
+    chrome.lineStyle(1, 0xd4b56a, 0.5).lineBetween(28, 130, 932, 130).lineBetween(28, 452, 932, 452);
+    chrome.lineStyle(1, 0xb3c7a3, 0.18).lineBetween(324, 16, 324, 87).lineBetween(630, 16, 630, 87);
     this.root.add(chrome);
 
-    const heart = scene.add.image(30, 28, UiKeys.IconHeart).setDisplaySize(36, 36);
-    this.hpBar = createBar(scene, 168, 28, 232, 26);
-    this.hpText = scene.add.text(168, 29, '', creamStyle(14, true)).setOrigin(0.5);
-    this.root.add([heart, this.hpBar.container, this.hpText]);
+    const heart = scene.add.image(43, 34, UiKeys.IconHeart).setDisplaySize(30, 30);
+    this.hpBar = createBar(scene, 187, 34, 224, 25);
+    this.hpText = scene.add.text(187, 34, '', creamStyle(14, true)).setOrigin(0.5).setName('player-health');
+    this.shieldBar = scene.add.graphics();
+    this.shieldText = scene.add.text(75, 78, '', { ...creamStyle(12), color: '#b1e0fa' }).setOrigin(0, 0.5).setName('player-shield');
+    this.root.add([heart, this.hpBar.container, this.hpText, this.shieldBar, this.shieldText]);
 
-    const waveIcon = scene.add.image(312, 28, UiKeys.IconWave).setDisplaySize(34, 34);
-    this.waveText = scene.add.text(336, 22, '', creamStyle(14, true)).setOrigin(0, 0.5);
-    this.waveBar = createBar(scene, 434, 46, 196, 14);
-    this.root.add([waveIcon, this.waveBar.container, this.waveText]);
+    this.mapText = scene.add.text(478, 18, '', { ...creamStyle(13), color: '#ddc791' }).setOrigin(0.5).setName('hud-map');
+    this.waveText = scene.add.text(478, 43, '', creamStyle(16, true)).setOrigin(0.5).setName('hud-wave');
+    this.countdown = scene.add.text(478, 76, '', creamStyle(31, true)).setOrigin(0.5).setName('round-countdown');
+    this.root.add([this.mapText, this.waveText, this.countdown]);
 
-    const goldIcon = scene.add.image(560, 28, UiKeys.IconGold).setDisplaySize(32, 32);
-    this.goldText = scene.add.text(582, 28, '0', creamStyle(16, true)).setOrigin(0, 0.5);
-    const timeIcon = scene.add.image(668, 28, UiKeys.IconTime).setDisplaySize(32, 32);
-    this.timeText = scene.add.text(690, 28, '00:00', creamStyle(16, true)).setOrigin(0, 0.5);
-    this.root.add([goldIcon, this.goldText, timeIcon, this.timeText]);
-
-    this.muteButton = createTopButton(scene, 806, 28, '', () => callbacks.onMute(), 112);
-    const pauseButton = createTopButton(scene, 912, 28, '暂停', () => callbacks.onPause(), 84);
-    this.root.add([this.muteButton.container, pauseButton.container]);
+    this.muteButton = createTopButton(scene, 720, 30, '', callbacks.onMute, 120);
+    const pause = createTopButton(scene, 862, 30, '暂停 / ESC', callbacks.onPause, 128);
+    this.haste = scene.add.text(650, 69, '', { ...creamStyle(13, true), color: '#b6ed93' }).setOrigin(0, 0.5).setName('haste-status');
+    this.root.add([this.muteButton.container, pause.container, this.haste]);
     this.syncMuteLabel();
 
-    const dmgIcon = scene.add.image(30, 512, UiKeys.IconDamage).setDisplaySize(34, 34);
-    this.damageText = scene.add.text(52, 512, '', creamStyle(15, true)).setOrigin(0, 0.5);
-    const spdIcon = scene.add.image(120, 512, UiKeys.IconSpeed).setDisplaySize(34, 34);
-    this.speedText = scene.add.text(142, 512, '', creamStyle(15, true)).setOrigin(0, 0.5);
-    const defIcon = scene.add.image(214, 512, UiKeys.IconDefense).setDisplaySize(34, 34);
-    this.defenseText = scene.add.text(236, 512, '', creamStyle(15, true)).setOrigin(0, 0.5);
-    this.root.add([dmgIcon, this.damageText, spdIcon, this.speedText, defIcon, this.defenseText]);
-
-    const skillX = DESIGN_SIZE.width - 54;
-    const skillY = DESIGN_SIZE.height - 54;
-    const skillBase = scene.add.image(0, 0, UiKeys.IconTime).setDisplaySize(SKILL_SIZE - 12, SKILL_SIZE - 12);
-    this.skillVeil = scene.add
-      .image(0, 0, UiKeys.Cooldown)
-      .setDisplaySize(SKILL_SIZE, SKILL_SIZE)
-      .setAlpha(0)
-      .setVisible(false);
-    this.skillShade = scene.add.graphics();
-    this.skillLabel = scene.add.text(0, -6, '箭雨', creamStyle(16, true)).setOrigin(0.5);
-    this.skillCount = scene.add.text(0, 14, '', creamStyle(14, true)).setOrigin(0.5);
-    const skillHint = scene.add.text(0, -SKILL_SIZE / 2 - 12, '空格', creamStyle(12)).setOrigin(0.5);
-    this.skillRoot = scene.add.container(skillX, skillY, [
-      skillBase,
-      this.skillVeil,
-      this.skillShade,
-      this.skillLabel,
-      this.skillCount,
-      skillHint
-    ]);
-    this.skillRoot.setSize(SKILL_SIZE, SKILL_SIZE);
-    this.skillRoot.setInteractive({ useHandCursor: true });
-    this.skillRoot.on(Phaser.Input.Events.POINTER_DOWN, () => callbacks.onSkill());
-    this.root.add(this.skillRoot);
-
-    this.root.add(scene.add.text(340, 512, '按住左键射击 · 空格箭雨 · ESC 暂停', creamStyle(12)).setOrigin(0, 0.5));
-    for (const [x, label] of [[52, '攻击'], [142, '射速'], [236, '防御']] as const) {
-      this.root.add(scene.add.text(x, 487, label, creamStyle(10)).setAlpha(0.8));
-    }
-    this.bossBar = createBar(scene, 0, 15, 330, 14);
-    this.bossHpText = scene.add.text(0, -7, '', creamStyle(13, true)).setOrigin(0.5);
-    const bossBacking = createPlaque(scene, 0, 4, 368, 52).setTint(0xc5b2d9);
-    this.bossRoot = scene.add.container(DESIGN_SIZE.width / 2, 100, [bossBacking, this.bossBar.container, this.bossHpText]).setVisible(false);
+    this.environment = scene.add.text(28, 108, '环境平静', {
+      ...creamStyle(13), wordWrap: { width: 430, useAdvancedWrap: true }
+    }).setOrigin(0, 0.5).setName('environment-status');
+    this.root.add(this.environment);
+    this.bossBar = createBar(scene, 0, 10, 406, 16);
+    this.bossHpText = scene.add.text(0, -8, '', creamStyle(12, true)).setOrigin(0.5);
+    this.bossRoot = scene.add.container(722, 107, [this.bossBar.container, this.bossHpText]).setVisible(false).setName('boss-health');
     this.root.add(this.bossRoot);
+
+    this.damageText = scene.add.text(61, 487, '', creamStyle(15, true)).setOrigin(0, 0.5);
+    this.speedText = scene.add.text(190, 487, '', creamStyle(15, true)).setOrigin(0, 0.5);
+    this.defenseText = scene.add.text(329, 487, '', creamStyle(15, true)).setOrigin(0, 0.5);
+    for (const [x, key] of [[39, UiKeys.IconDamage], [168, UiKeys.IconSpeed], [307, UiKeys.IconDefense]] as const) {
+      this.root.add(scene.add.image(x, 487, key).setDisplaySize(28, 28));
+    }
+    this.root.add([this.damageText, this.speedText, this.defenseText]);
+    this.stats = scene.add.text(28, 522, '', { ...creamStyle(12), color: '#c5c6ab' }).setOrigin(0, 0.5);
+    this.hint = scene.add.text(565, 493, 'WASD / 方向键移动\n自动瞄准射击 · 空格环形箭雨', {
+      ...creamStyle(13), align: 'center', lineSpacing: 8
+    }).setOrigin(0.5);
+    this.root.add([this.stats, this.hint]);
+    this.skillButton = createArtButton(scene, 846, 486, '环形箭雨', callbacks.onSkill, { width: 160, height: 50, fontSize: 17, name: 'skill-button' });
+    this.skillCount = scene.add.text(846, 524, '', creamStyle(12, true)).setOrigin(0.5).setName('skill-cooldown');
+    this.root.add([this.skillButton.container, this.skillCount]);
     this.refresh();
   }
 
   private setText(key: string, text: Phaser.GameObjects.Text, value: string): void {
-    if (this.cache.get(key) !== value) {
-      this.cache.set(key, value);
-      text.setText(value);
-    }
-  }
-
-  syncMuteLabel(): void {
-    const muted = audio.isMuted();
-    this.muteButton.setLabel(muted ? '♪ 声音关' : '♪ 声音开');
+    if (this.cache.get(key) === value) return;
+    this.cache.set(key, value);
+    text.setText(value);
   }
 
   refresh(): void {
+    if (this.destroyed) return;
     const s = getRunState();
-    this.hpBar.setRatio(s.baseHp / s.baseMaxHp);
-    this.waveBar.setRatio((s.currentWave + 1) / TOTAL_WAVES);
-    this.setText('hp', this.hpText, `基地 ${Math.ceil(s.baseHp)} / ${s.baseMaxHp}`);
-    const waveLabel = s.currentWave < 0 ? '准备中' : `第 ${s.currentWave + 1} / ${TOTAL_WAVES} 波`;
-    this.setText('wave', this.waveText, this.enemiesLeft > 0 ? `${waveLabel} · 余 ${this.enemiesLeft}` : waveLabel);
-    this.setText('gold', this.goldText, `${s.gold}`);
-    this.setText('time', this.timeText, formatTime(s.elapsedMs));
-    this.setText('dmg', this.damageText, `${PLAYER_CONFIG.baseDamage + s.attackDamageBonus}`);
-    this.setText('spd', this.speedText, `${(PLAYER_CONFIG.fireRate + s.fireRateBonus).toFixed(1)}/s`);
-    this.setText('def', this.defenseText, `${s.baseDefense}`);
+    this.hpBar.setRatio(s.playerMaxHp > 0 ? s.playerHp / s.playerMaxHp : 0);
+    this.setText('hp', this.hpText, `生命 ${Math.ceil(s.playerHp)} / ${s.playerMaxHp}`);
+    this.shieldBar.clear().fillStyle(0x2b434e).fillRoundedRect(75, 57, 222, 7, 3);
+    const shieldRatio = s.shieldCap > 0 ? Phaser.Math.Clamp(s.shield / s.shieldCap, 0, 1) : 0;
+    if (shieldRatio > 0) this.shieldBar.fillStyle(0x98d7f5).fillRoundedRect(75, 57, 222 * shieldRatio, 7, 3);
+    this.setText('shield', this.shieldText, `护盾 ${Math.ceil(s.shield)} / ${s.shieldCap}`);
+    this.setText('map', this.mapText, MAP_CONFIGS[s.mapId].name);
+    const boss = s.phase === 'boss' || s.phase === 'boss-intro';
+    const wave = boss ? '首领决战' : `第 ${Math.max(1, s.currentWave + 1)} / ${s.totalWaves} 回合`;
+    this.setText('wave', this.waveText, wave);
+    const seconds = Math.ceil(s.roundRemainingMs / 1000);
+    this.setText('countdown', this.countdown, boss ? (s.phase === 'boss-intro' ? '首领来袭' : '击败最终首领')
+      : s.phase === 'prepare' ? '准备出发' : s.phase === 'reward' ? '回合完成' : `${seconds} 秒`);
+    this.countdown.setFontSize(boss ? 22 : s.phase === 'survival' ? 31 : 23);
+    this.countdown.setColor(!boss && s.phase === 'survival' && seconds <= 10 ? '#ffd187' : Palette.cream);
+    this.setText('haste', this.haste, s.hasteRemainingMs > 0 ? `急速 ×1.5 · ${(s.hasteRemainingMs / 1000).toFixed(1)} 秒` : '移动即战斗 · 留意环境预警');
+    this.setText('damage', this.damageText, `攻击 ${PLAYER_CONFIG.baseDamage + s.attackDamageBonus}`);
+    this.setText('speed', this.speedText, `${getEffectiveFireRate().toFixed(1)} 发/秒`);
+    this.setText('defense', this.defenseText, `防御 ${s.playerDefense}`);
+    this.setText('stats', this.stats, `金币 ${s.gold}   ·   击杀 ${s.kills}   ·   生存 ${formatTime(s.elapsedMs)}`);
+    this.setSkillCooldown(s.skillRemainingMs);
   }
 
-  setEnemiesLeft(count: number): void {
-    this.enemiesLeft = count;
-  }
-
-  /** remainingMs = 0 表示就绪；灰罩随剩余时间淡出，暗扇形从 12 点顺时针扫过未冷却部分。 */
-  setSkillCooldown(remainingMs: number): void {
-    const ratio = Phaser.Math.Clamp(remainingMs / PLAYER_CONFIG.skillCooldownMs, 0, 1);
-    this.skillShade.clear();
-    this.skillVeil.setVisible(ratio > 0).setAlpha(0.5 * ratio);
-    if (ratio > 0) {
-      const radius = (SKILL_SIZE - 12) / 2;
-      const start = -Math.PI / 2;
-      this.skillShade.fillStyle(0x0b0f16, 0.8);
-      this.skillShade.slice(0, 0, radius, start, start + ratio * Math.PI * 2, false, 0);
-      this.skillShade.fillPath();
-      this.skillLabel.setVisible(false);
-      this.skillCount.setText(`${Math.ceil(remainingMs / 1000)}`);
-      this.skillWasCooling = true;
-    } else {
-      this.skillLabel.setVisible(true);
-      this.skillCount.setText('就绪');
-      if (this.skillWasCooling && !prefersReducedMotion()) {
-        this.root.scene.tweens.add({
-          targets: this.skillRoot,
-          scale: 1.18,
-          duration: 120,
-          yoyo: true,
-          ease: 'Quad.easeOut'
-        });
-      }
-      this.skillWasCooling = false;
-    }
+  setSkillCooldown(ms: number): void {
+    if (this.destroyed) return;
+    this.skillButton.setDisabled(ms > 0 || this.frozen);
+    this.setText('skill', this.skillCount, this.frozen ? '冻结中 · 暂不可施放' : ms > 0 ? `冷却 ${Math.ceil(ms / 1000)} 秒` : '空格 · 已就绪');
   }
 
   setBossHealth(hp: number, maxHp: number): void {
-    this.bossRoot.setVisible(hp > 0);
-    if (hp <= 0) return;
-    this.bossBar.setRatio(hp / maxHp);
-    this.bossHpText.setText(`史莱姆王 · ${Math.ceil(hp)} / ${maxHp}`);
+    if (this.destroyed) return;
+    this.bossRoot.setVisible(hp > 0 && maxHp > 0);
+    this.bossBar.setRatio(maxHp > 0 ? hp / maxHp : 0);
+    this.bossHpText.setText(`最终首领  ${Math.max(0, Math.ceil(hp))} / ${maxHp}`);
+  }
+
+  setEnvironment(label: string, frozen: boolean, warm: boolean): void {
+    if (this.destroyed) return;
+    this.frozen = frozen;
+    this.environment.setText(`${frozen ? '冻结中 · ' : warm ? '火堆取暖 · ' : ''}${label}`)
+      .setColor(frozen ? '#a9dfff' : warm ? '#ffd58f' : '#d1e4bf');
+    this.setSkillCooldown(getRunState().skillRemainingMs);
   }
 
   showUpgrade(reward: RewardOption): void {
-    this.upgradeToast?.destroy();
-    const scene = this.root.scene;
-    const toast = scene.add.container(520, 421).setName('upgrade-toast');
+    if (this.destroyed) return;
+    this.toastTimer?.remove(false);
+    this.removePresentation(this.upgradeToast);
+    this.hint.setVisible(false);
+    const toast = this.scene.add.container(568, 493).setName('upgrade-toast');
     toast.add([
-      createPlaque(scene, 0, 0, 340, 88),
-      scene.add.image(-132, 0, rewardIcon(reward.effect)).setDisplaySize(46, 46),
-      createArtHeading(scene, 10, -18, TitleKeys.Upgrade, 154, 40),
-      scene.add.text(18, 17, `${reward.title} · 强化已生效`, creamStyle(14, true)).setOrigin(0.5)
+      createPlaque(this.scene, 0, 0, 352, 68),
+      this.scene.add.image(-137, 0, rewardIcon(reward.effect)).setDisplaySize(34, 34),
+      createArtHeading(this.scene, 0, -15, TitleKeys.Upgrade, 114, 28),
+      this.scene.add.text(10, 15, `${reward.title} · 已生效`, creamStyle(13, true)).setOrigin(0.5)
     ]);
     this.root.add(toast);
     this.upgradeToast = toast;
-    const text = { baseHp: this.hpText, damage: this.damageText, speed: this.speedText, defense: this.defenseText, gold: this.goldText }[reward.effect.kind];
-    text.setColor(Palette.gold);
     if (!prefersReducedMotion()) {
       toast.setAlpha(0);
-      scene.tweens.add({ targets: toast, alpha: 1, duration: 180 });
+      this.scene.tweens.add({ targets: toast, alpha: 1, duration: 130 });
     }
-    scene.time.delayedCall(2600, () => {
-      if (this.upgradeToast !== toast) return;
-      text.setColor(Palette.cream);
-      toast.destroy();
+    this.toastTimer = this.scene.time.delayedCall(1800, () => {
+      this.toastTimer = null;
+      this.removePresentation(toast);
       this.upgradeToast = null;
+      this.hint.setVisible(true);
+    });
+    this.refresh();
+  }
+
+  /** Preparation/entry banners stay in the top strip, never over a hazard or the player. */
+  showBanner(title: string, subtitle = '', artKey?: TitleKey): void {
+    if (this.destroyed) return;
+    this.bannerTimer?.remove(false);
+    this.removePresentation(this.banner);
+    const banner = this.scene.add.container(480, 105).setName('battle-banner').setData('title', title);
+    banner.add(createPlaque(this.scene, 0, 0, 460, 46));
+    banner.add(artKey
+      ? createArtHeading(this.scene, subtitle ? -119 : 0, 0, artKey, subtitle ? 186 : 340, 36)
+      : this.scene.add.text(subtitle ? -119 : 0, 0, title, creamStyle(18, true)).setOrigin(0.5));
+    if (subtitle) banner.add(this.scene.add.text(96, 0, subtitle, { ...creamStyle(12), align: 'center', wordWrap: { width: 226, useAdvancedWrap: true } }).setOrigin(0.5));
+    this.banner = banner;
+    this.root.add(banner);
+    this.bannerTimer = this.scene.time.delayedCall(1400, () => {
+      this.bannerTimer = null;
+      this.removePresentation(banner);
+      this.banner = null;
     });
   }
 
-  showBanner(title: string, subtitle = '', artKey?: TitleKey): void {
-    this.banner?.destroy();
-    const scene = this.root.scene;
-    const reducedMotion = prefersReducedMotion();
-    const banner = scene.add
-      .container(DESIGN_SIZE.width / 2, 190)
-      .setDepth(55)
-      .setScale(reducedMotion ? 1 : 0.7)
-      .setAlpha(reducedMotion ? 1 : 0);
-    const ribbon = scene.add.graphics();
-    ribbon.fillStyle(0x26180f, 0.9).fillRoundedRect(-250, -54, 500, subtitle ? 108 : 78, 18);
-    ribbon.lineStyle(4, 0xd9a441, 0.95).strokeRoundedRect(-250, -54, 500, subtitle ? 108 : 78, 18);
-    ribbon.lineStyle(1, 0xf6e7c8, 0.5).strokeRoundedRect(-239, -43, 478, subtitle ? 86 : 56, 12);
-    ribbon.fillStyle(0x6fae4e, 1).fillTriangle(-250, -14, -286, -34, -250, -38);
-    ribbon.fillStyle(0x6fae4e, 1).fillTriangle(250, -14, 286, -34, 250, -38);
-    const heading = artKey
-      ? createArtHeading(scene, 0, subtitle ? -17 : 0, artKey, 270, 66)
-      : scene.add.text(0, subtitle ? -21 : 0, title, { ...creamStyle(38, true), align: 'center' }).setOrigin(0.5);
-    banner.add([ribbon, heading]);
-    if (subtitle) {
-      banner.add(scene.add.text(0, 27, subtitle, { ...creamStyle(17, true), color: '#f0c96f' }).setOrigin(0.5));
-    }
-    this.banner = banner;
-    this.root.add(this.banner);
-    if (reducedMotion) {
-      scene.time.delayedCall(1700, () => {
-        if (this.banner !== banner) return;
-        this.banner?.destroy();
-        this.banner = null;
-      });
-    } else {
-      scene.tweens.add({ targets: this.banner, scale: 1, alpha: 1, duration: 260, ease: 'Back.easeOut' });
-      scene.tweens.add({
-        targets: this.banner,
-        alpha: 0,
-        y: 170,
-        delay: 1300,
-        duration: 400,
-        onComplete: () => {
-          if (this.banner !== banner) return;
-          this.banner?.destroy();
-          this.banner = null;
-        }
-      });
-    }
+  flashPlayer(): void {
+    if (this.destroyed) return;
+    this.flashTimer?.remove(false);
+    this.hpText.setColor(Palette.danger);
+    this.flashTimer = this.scene.time.delayedCall(300, () => {
+      this.flashTimer = null;
+      this.hpText.setColor(Palette.cream);
+    });
   }
 
-  flashBase(): void {
-    const scene = this.root.scene;
-    if (prefersReducedMotion()) {
-      this.hpText.setColor(Palette.danger);
-      scene.time.delayedCall(320, () => this.hpText.setColor(Palette.cream));
-      return;
-    }
-    const flash = scene.add
-      .rectangle(DESIGN_SIZE.width / 2, DESIGN_SIZE.height / 2, DESIGN_SIZE.width, DESIGN_SIZE.height, 0xe04a3a, 0.22)
-      .setDepth(45);
-    this.root.add(flash);
-    scene.tweens.add({ targets: flash, alpha: 0, duration: 320, onComplete: () => flash.destroy() });
+  syncMuteLabel(): void { this.muteButton.setLabel(audio.isMuted() ? '声音：关' : '声音：开'); }
+
+  private removePresentation(object: Phaser.GameObjects.Container | null): void {
+    if (!object) return;
+    this.scene.tweens.killTweensOf(object);
+    object.destroy();
   }
 
   destroy(): void {
-    this.banner?.destroy();
-    this.banner = null;
-    this.upgradeToast?.destroy();
-    this.upgradeToast = null;
+    if (this.destroyed) return;
+    this.destroyed = true;
+    this.bannerTimer?.remove(false);
+    this.toastTimer?.remove(false);
+    this.flashTimer?.remove(false);
+    this.removePresentation(this.banner);
+    this.removePresentation(this.upgradeToast);
     this.root.destroy();
+    this.cache.clear();
   }
 }

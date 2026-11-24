@@ -1,24 +1,18 @@
-/** 玩家与技能数值：场景只读这里，调平衡不改逻辑。 */
 export const PLAYER_CONFIG = {
-  /** 站位（设计坐标）。 */
-  x: 168,
-  y: 270,
-  /** 单发基础伤害。 */
-  baseDamage: 12,
-  /** 基础射速（发/秒）。 */
-  fireRate: 2.4,
-  projectileSpeed: 980,
-  lockRadius: 90,
-  homingTurnRate: 3.2,
-  skillSpread: 0.84,
-  /** 箭雨：扇形弹数 / 单发伤害 / 冷却毫秒。 */
-  skillArrows: 10,
-  skillDamage: 10,
-  skillCooldownMs: 8000
+  x: 480,
+  y: 282,
+  radius: 16,
+  moveSpeed: 185,
+  baseDamage: 16,
+  fireRate: 3,
+  projectileSpeed: 740,
+  attackRange: 360,
+  homingTurnRate: 4,
+  skillArrows: 14,
+  skillDamage: 18,
+  skillCooldownMs: 8000,
+  invulnerabilityMs: 600,
+  shieldCap: 60
 } as const;
 
-/** 敌人抵达基地的判定线（设计坐标 x）。 */
-export const BASE_LINE_X = 108;
-
-/** 基地图标站位。 */
-export const BASE_POSITION = { x: 62, y: 270 } as const;
+export const ARENA = { left: 28, right: 932, top: 132, bottom: 450 } as const;

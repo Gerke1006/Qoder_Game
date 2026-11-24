@@ -18,18 +18,25 @@ const IMAGE_ASSETS: ImageAsset[] = [
 ];
 
 const UI_IMAGES: Array<[string, string]> = [
+  [UiKeys.Cover, 'cover-v1.png'],
+  [UiKeys.DifficultyEasy, 'difficulty-easy-v1.png'],
+  [UiKeys.DifficultyNormal, 'difficulty-normal-v1.png'],
+  [UiKeys.DifficultyHard, 'difficulty-hard-v1.png'],
+  [TitleKeys.Start, '../titles/start-v1.png'], [TitleKeys.Difficulty, '../titles/difficulty-v1.png'],
+  [TitleKeys.Easy, '../titles/easy-v1.png'], [TitleKeys.Normal, '../titles/normal-v1.png'],
+  [TitleKeys.Hard, '../titles/hard-v1.png'], [TitleKeys.Forest, '../titles/forest-v1.png'],
+  [TitleKeys.Volcano, '../titles/volcano-v1.png'], [TitleKeys.Polar, '../titles/polar-v1.png'],
   [UiKeys.PanelLarge, 'panel-large.png'], [UiKeys.PanelSmall, 'panel-small.png'],
   [UiKeys.BarTrough, 'bar-trough.png'], [UiKeys.BarFrame, 'bar-frame.png'], [UiKeys.BarFill, 'bar-fill.png'],
-  [UiKeys.IconGold, 'icon-gold.png'], [UiKeys.IconBase, 'icon-base.png'], [UiKeys.IconHeart, 'icon-heart.png'],
+  [UiKeys.IconGold, 'icon-gold.png'], [UiKeys.IconHeart, 'icon-heart.png'],
   [UiKeys.IconDamage, 'icon-damage.png'], [UiKeys.IconSpeed, 'icon-speed.png'], [UiKeys.IconTime, 'icon-time.png'],
   [UiKeys.IconWave, 'icon-wave.png'], [UiKeys.FrameCommon, 'frame-common.png'], [UiKeys.FrameRare, 'frame-rare.png'],
-  [UiKeys.FrameEpic, 'frame-epic.png'], [UiKeys.Crosshair, 'ui-crosshair.png'],
-  [UiKeys.AimDash, 'ui-aim-dash.png'], [UiKeys.AimTip, 'ui-aim-tip.png'], [UiKeys.Cooldown, 'ui-cooldown.png'],
+  [UiKeys.FrameEpic, 'frame-epic.png'], [UiKeys.Cooldown, 'ui-cooldown.png'],
   [UiKeys.IconDefense, 'icon_defense.png'], [UiKeys.DmgCritBurst, 'dmg_crit_burst.png'],
   [UiKeys.DmgTakenArrow, 'dmg_taken_arrow.png'],
-  [TitleKeys.Game, '../titles/game-v1.png'], [TitleKeys.Reward, '../titles/reward-v1.png'],
-  [TitleKeys.Victory, '../titles/victory-v1.png'], [TitleKeys.Defeat, '../titles/defeat-v1.png'],
-  [TitleKeys.Pause, '../titles/pause-v1.png'], [TitleKeys.Help, '../titles/help-v1.png'],
+  [TitleKeys.Game, '../titles/game-v1.png'], [TitleKeys.Reward, '../titles/reward-v2.png'],
+  [TitleKeys.Victory, '../titles/victory-v2.png'], [TitleKeys.Defeat, '../titles/defeat-v2.png'],
+  [TitleKeys.Pause, '../titles/pause-v1.png'], [TitleKeys.Help, '../titles/help-v2.png'],
   [TitleKeys.Upgrade, '../titles/upgrade-v1.png'], [TitleKeys.Boss, '../titles/boss-v1.png'],
   [TitleKeys.Record, '../titles/record-v1.png']
 ];
@@ -40,14 +47,14 @@ const UI_FONTS: Array<[string, string]> = [
 
 const MIN_DISPLAY_MS = 500;
 
-/**
- * Sole external-resource entry point. The scene owns only the loading
- * presentation and hands off to MainMenu once assets and placeholders exist.
- */
+/** Public art only. Selected-map assets belong exclusively to RunLoadingScene. */
 export class PreloadScene extends Phaser.Scene {
   private loadingBar: LoadingBar | null = null;
   private startedAt = 0;
   private loadFailed = false;
+  private entering = false;
+  private enterTimer: Phaser.Time.TimerEvent | null = null;
+  private retryKeys: ((event: KeyboardEvent) => void) | null = null;
 
   constructor() {
     super(SceneKeys.Preload);
@@ -55,49 +62,81 @@ export class PreloadScene extends Phaser.Scene {
 
   preload(): void {
     this.startedAt = performance.now();
+    this.loadFailed = false;
+    this.entering = false;
     this.drawBackdrop();
     this.loadingBar = new LoadingBar(this);
 
-    const handleProgress = (value: number) => this.loadingBar?.setProgress(value);
-    const handleFileComplete = () => this.loadingBar?.useLoadedTextures();
+    const handleFileComplete = () => {
+      this.loadingBar?.useLoadedTextures();
+      const images = [...IMAGE_ASSETS, ...UI_IMAGES.map(([key, file]) => ({ key, file }))];
+      const ready = images.filter(({ key }) => this.textures.exists(key)).length + UI_FONTS.filter(([key]) => this.cache.bitmapFont.exists(key)).length;
+      this.loadingBar?.setProgress(ready / (images.length + UI_FONTS.length));
+    };
     const handleLoadError = () => {
       this.loadFailed = true;
-      this.loadingBar?.setStatus('部分素材加载失败，已使用安全样式', '#f5c26b');
+      this.loadingBar?.setStatus('公共素材加载失败，请稍后重试', '#f5c26b');
     };
     const handleComplete = () => {
-      this.loadingBar?.setProgress(1);
-      if (!this.loadFailed) this.loadingBar?.setStatus('资源准备完成');
+      handleFileComplete();
+      if (!this.loadFailed) this.loadingBar?.setReady('公共资源已就绪');
     };
 
-    this.load.on('progress', handleProgress);
+    handleFileComplete();
     this.load.on('filecomplete', handleFileComplete);
     this.load.on('loaderror', handleLoadError);
     this.load.once('complete', handleComplete);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      this.load.off('progress', handleProgress);
+      this.entering = true;
       this.load.off('filecomplete', handleFileComplete);
       this.load.off('loaderror', handleLoadError);
+      this.load.off('complete', handleComplete);
+      this.enterTimer?.remove(false);
+      this.enterTimer = null;
+      if (this.retryKeys) window.removeEventListener('keydown', this.retryKeys);
+      this.retryKeys = null;
       this.loadingBar?.destroy();
       this.loadingBar = null;
     });
 
     for (const { key, file } of IMAGE_ASSETS) {
-      this.load.image(key, assetUrl('images', file));
+      if (!this.textures.exists(key)) this.load.image(key, assetUrl('images', file));
     }
     for (const [key, file] of UI_IMAGES) {
-      this.load.image(key, assetUrl('images', `ui/${file}`));
+      if (!this.textures.exists(key)) this.load.image(key, assetUrl('images', `ui/${file}`));
     }
     for (const [key, base] of UI_FONTS) {
-      this.load.bitmapFont(key, assetUrl('images', `ui/${base}.png`), assetUrl('fonts', `${base}.xml`));
+      if (!this.cache.bitmapFont.exists(key)) this.load.bitmapFont(key, assetUrl('images', `ui/${base}.png`), assetUrl('fonts', `${base}.xml`));
     }
   }
 
   create(): void {
-    createWorldTextures(this);
-
-    const elapsed = performance.now() - this.startedAt;
-    const remaining = Math.max(0, MIN_DISPLAY_MS - elapsed);
-    this.time.delayedCall(remaining, () => this.scene.start(SceneKeys.MainMenu));
+    const allReady = IMAGE_ASSETS.every(({ key }) => this.textures.exists(key)) &&
+      UI_IMAGES.every(([key]) => this.textures.exists(key)) && UI_FONTS.every(([key]) => this.cache.bitmapFont.exists(key));
+    if (this.loadFailed || !allReady) {
+      this.loadingBar?.setTitle('素材尚未就绪');
+      this.loadingBar?.setStatus('公共资源未全部加载成功，不会使用替代图片进入游戏', '#f5c26b');
+      const retry = (): void => {
+        if (this.entering) return;
+        this.entering = true;
+        this.scene.restart();
+      };
+      this.add.text(480, 460, '重试加载  ·  Enter', { fontFamily: '"Microsoft YaHei", sans-serif', fontSize: '20px', color: '#ffe8b0', backgroundColor: '#3a2b1b', padding: { x: 32, y: 12 } })
+        .setOrigin(0.5).setName('retry-preload').setInteractive({ useHandCursor: true }).on('pointerup', retry);
+      this.retryKeys = (event: KeyboardEvent): void => {
+        if (event.key === 'Enter' && !event.repeat) { event.preventDefault(); retry(); }
+      };
+      window.addEventListener('keydown', this.retryKeys);
+      return;
+    }
+    this.loadingBar?.setReady('公共资源已就绪');
+    if (!this.textures.exists(AssetKeys.Player)) createWorldTextures(this);
+    const remaining = Math.max(0, MIN_DISPLAY_MS - (performance.now() - this.startedAt));
+    this.enterTimer = this.time.delayedCall(remaining, () => {
+      if (this.entering) return;
+      this.entering = true;
+      this.scene.start(SceneKeys.MainMenu);
+    });
   }
 
   private drawBackdrop(): void {

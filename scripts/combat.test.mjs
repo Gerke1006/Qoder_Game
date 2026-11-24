@@ -3,466 +3,289 @@ import { after, before, beforeEach, describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 
-// 仅验证纯模块和静态配置；不证明 Phaser 实体、场景时序或完整战斗循环。
 const root = fileURLToPath(new URL('../', import.meta.url));
-const difficulties = [
-  { id: 'easy', baseHp: 130, enemyHpMult: 0.75, enemySpeedMult: 0.85 },
-  { id: 'normal', baseHp: 100, enemyHpMult: 1, enemySpeedMult: 1 },
-  { id: 'hard', baseHp: 80, enemyHpMult: 1.35, enemySpeedMult: 1.15 }
-];
-const waves = [
-  { spawns: { grunt: 5 }, breakMs: 4000 },
-  { spawns: { grunt: 6, runner: 2 }, breakMs: 4000 },
-  { spawns: { grunt: 7, runner: 5 }, breakMs: 4500 },
-  { spawns: { grunt: 9, runner: 7 }, breakMs: 5000 },
-  { spawns: { grunt: 6, runner: 4, boss: 1 }, breakMs: 0 }
-];
+let server, state, combat, waves, upgrades, rewards, rewardConfig, waveConfig, playerConfig, enemyConfig, maps, environment, pickups, pickupConfig, geometry, records;
 
-let server;
-let state;
-let combat;
-let waveSystem;
-let upgrades;
-let difficultyConfig;
-let waveConfig;
-let playerConfig;
-let rewardConfig;
-let rewards;
-let enemyConfig;
-
-function initialState(difficulty) {
-  const { baseHp } = difficulties.find(({ id }) => id === difficulty);
-  return {
-    phase: 'idle',
-    difficulty,
-    currentWave: -1,
-    totalWaves: 5,
-    baseHp,
-    baseMaxHp: baseHp,
-    baseDefense: 0,
-    gold: 0,
-    kills: 0,
-    elapsedMs: 0,
-    attackDamageBonus: 0,
-    fireRateBonus: 0,
-    takenRewardIds: []
-  };
-}
-
-function withRandom(t, value, check) {
-  const original = Math.random;
-  const random = t.mock.method(Math, 'random', () => value);
-  try {
-    return check(random);
-  } finally {
-    random.mock.restore();
-    assert.equal(Math.random, original, 'restore randomness even after an assertion fails');
-  }
-}
-
-function countEnemies(queue) {
-  return Object.fromEntries(
-    ['grunt', 'runner', 'boss'].map((type) => [
-      type, queue.filter((entry) => entry === type).length
-    ])
-  );
-}
-
-function populateRun() {
-  state.setPhase('finished');
-  state.setCurrentWave(4);
-  state.setBaseMaxHp(200);
-  state.healBase(200);
-  state.damageBase(33);
-  state.addGold(123);
-  state.addKill();
-  state.addKill();
-  state.addElapsed(12345);
-  state.addAttackDamageBonus(17);
-  state.addFireRateBonus(1.2);
-  state.addBaseDefense(3);
-  state.recordReward('sharpened-tips');
-  state.recordReward('quick-draw');
-}
-
-// 共享同一个模块图并串行运行，避免状态实例分叉或随机数 mock 重叠。
-describe('G2/G3 pure combat and progression modules', { concurrency: false }, () => {
+describe('Survival combat, rounds and environment', { concurrency: false }, () => {
   before(async () => {
-    server = await createServer({
-      root,
-      configFile: false,
-      server: { middlewareMode: true, hmr: false },
-      appType: 'custom',
-      optimizeDeps: { noDiscovery: true, include: [] }
-    });
-    [state, combat, waveSystem, upgrades, difficultyConfig, waveConfig, playerConfig, rewardConfig, rewards, enemyConfig] =
-      await Promise.all([
-        '/src/game/state/GameState.ts',
-        '/src/game/systems/CombatSystem.ts',
-        '/src/game/systems/WaveSystem.ts',
-        '/src/game/systems/UpgradeSystem.ts',
-        '/src/game/data/DifficultyConfig.ts',
-        '/src/game/data/WaveConfig.ts',
-        '/src/game/data/PlayerConfig.ts',
-        '/src/game/data/RewardConfig.ts',
-        '/src/game/systems/RewardSystem.ts',
-        '/src/game/data/EnemyConfig.ts'
-      ].map((path) => server.ssrLoadModule(path)));
+    server = await createServer({ root, configFile: false, server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error' });
+    const load = path => server.ssrLoadModule(`/src/game/${path}.ts`);
+    [state, combat, waves, upgrades, rewards, rewardConfig, waveConfig, playerConfig, enemyConfig, maps, environment, pickups, pickupConfig, geometry, records] = await Promise.all([
+      'state/GameState', 'systems/CombatSystem', 'systems/WaveSystem', 'systems/UpgradeSystem', 'systems/RewardSystem',
+      'data/RewardConfig', 'data/WaveConfig', 'data/PlayerConfig', 'data/EnemyConfig', 'data/MapConfig',
+      'systems/EnvironmentSystem', 'systems/PickupSystem', 'data/PickupConfig', 'utils/Geometry', 'utils/BestRecord'
+    ].map(load));
   });
+  after(async () => { await server?.close(); });
+  beforeEach(() => state.resetRun('normal', 'forest'));
 
-  after(async () => {
-    await server?.close();
-  });
-
-  beforeEach(() => {
-    state.resetRun('normal');
-  });
-
-  for (const { id, baseHp, enemyHpMult, enemySpeedMult } of difficulties) {
-    test(`${id}: initial state and configured difficulty multipliers`, () => {
-      state.resetRun(id);
-      assert.deepEqual(state.getRunState(), initialState(id));
-      const profile = difficultyConfig.DIFFICULTY_CONFIGS[id];
-      assert.equal(profile.baseHp, baseHp);
-      assert.equal(profile.enemyHpMult, enemyHpMult);
-      assert.equal(profile.enemySpeedMult, enemySpeedMult);
-      assert.deepEqual(difficultyConfig.DIFFICULTY_ORDER, ['easy', 'normal', 'hard']);
+  for (const [difficulty, hp] of [['easy',130],['normal',100],['hard',80]]) {
+    test(`${difficulty}: initializes player instead of base`, () => {
+      state.resetRun(difficulty, 'polar');
+      const s = state.getRunState();
+      assert.equal(s.playerHp, hp); assert.equal(s.playerMaxHp, hp); assert.equal(s.mapId, 'polar');
+      assert.equal(s.difficulty, difficulty); assert.equal(s.shield, 0); assert.equal(s.phase, 'idle');
+      assert.equal('baseHp' in s, false);
     });
   }
-
-  test('shared player base damage and fire-rate configuration', () => {
-    assert.equal(playerConfig.PLAYER_CONFIG.baseDamage, 12);
-    assert.equal(playerConfig.PLAYER_CONFIG.fireRate, 2.4);
-    assert.equal(playerConfig.PLAYER_CONFIG.skillDamage, 10);
-    assert.equal(combat.resolveDamage(playerConfig.PLAYER_CONFIG.baseDamage), 12);
+  test('map selection updates shared state without resetting combat progress', () => {
+    state.addKill(); state.setPhase('survival');
+    state.setMapId('volcano');
+    assert.equal(state.getRunState().mapId, 'volcano');
+    assert.equal(state.getRunState().kills, 1); assert.equal(state.getRunState().phase, 'survival');
+    state.setPhase('loading'); assert.equal(state.getRunState().phase, 'loading');
+    state.setPhase('idle'); assert.equal(state.getRunState().phase, 'idle');
   });
-
-  for (const [index, expected] of waves.entries()) {
-    test(`wave ${index + 1}: composition, boss last, fresh queue and unchanged config`, (t) => {
-      const snapshot = structuredClone(waveConfig.WAVE_CONFIGS);
-      assert.equal(waveConfig.TOTAL_WAVES, 5);
-      assert.equal(waveConfig.WAVE_CONFIGS.length, 5);
-      assert.deepEqual(waveConfig.WAVE_CONFIGS[index].spawns, expected.spawns);
-      assert.equal(waveSystem.getBreakMs(index), expected.breakMs);
-      const counts = { grunt: 0, runner: 0, boss: 0, ...expected.spawns };
-      const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
-      for (const random of [0, 0.5, 1 - Number.EPSILON]) {
-        withRandom(t, random, () => {
-          const queue = waveSystem.buildSpawnQueue(index);
-          assert.equal(queue.length, total);
-          assert.deepEqual(countEnemies(queue), counts);
-          const nonBossCount = total - counts.boss;
-          assert.ok(queue.slice(0, nonBossCount).every((type) => type !== 'boss'));
-          assert.deepEqual(queue.slice(nonBossCount), Array(counts.boss).fill('boss'));
-          const second = waveSystem.buildSpawnQueue(index);
-          assert.notEqual(queue, second);
-          assert.deepEqual(queue, second, 'fixed randomness makes the queue reproducible');
-          queue.length = 0;
-          assert.equal(second.length, total, 'queues must not share storage');
-          assert.deepEqual(countEnemies(waveSystem.buildSpawnQueue(index)), counts);
-        });
-      }
-      assert.deepEqual(waveConfig.WAVE_CONFIGS, snapshot);
-    });
-  }
-
-  test('out-of-range waves have no spawns or break time', () => {
-    for (const index of [-1, 5, 100]) {
-      assert.deepEqual(waveSystem.buildSpawnQueue(index), []);
-      assert.equal(waveSystem.getBreakMs(index), 0);
+  test('reset removes every buff, shield, timer and reward', () => {
+    state.addShield(40); state.addMaxHealth(50); state.addPlayerDefense(2); state.setHaste(8000);
+    state.setInvulnerability(600); state.setRoundRemaining(123); state.setSkillRemaining(456);
+    state.addAttackDamageBonus(4); state.addFireRateBonus(1); state.recordReward('test'); state.addElapsed(20);
+    state.addGold(50); state.addKill(); state.setPhase('boss');
+    state.resetRun('hard','volcano'); const s=state.getRunState();
+    assert.deepEqual([s.playerHp,s.playerMaxHp,s.shield,s.playerDefense,s.hasteRemainingMs,s.invulnerableMs,s.roundRemainingMs,s.skillRemainingMs], [80,80,0,0,0,0,0,0]);
+    assert.deepEqual(s.takenRewardIds,[]); assert.equal(s.currentWave,-1); assert.equal(s.kills,0); assert.equal(s.gold,0);
+    assert.equal(s.attackDamageBonus,0); assert.equal(s.fireRateBonus,0); assert.equal(s.elapsedMs,0);
+  });
+  test('summary snapshots map, difficulty and reward array', () => {
+    state.resetRun('easy','polar'); state.recordReward('oak-heart'); const summary=state.getRunSummary(true);
+    state.recordReward('wind-feather'); state.resetRun('hard','forest');
+    assert.equal(summary.mapId,'polar'); assert.equal(summary.difficulty,'easy'); assert.deepEqual(summary.takenRewardIds,['oak-heart']);
+  });
+  test('survival records isolate legacy data and use summary snapshots', () => {
+    const descriptor=Object.getOwnPropertyDescriptor(globalThis,'localStorage'), store=new Map([['qoder-defense-best', '{"kills":9999}']]);
+    Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:key=>store.get(key)??null,setItem:(key,value)=>store.set(key,value)}});
+    try {
+      assert.equal(records.loadBest(),null);
+      state.resetRun('easy','polar');state.addKill();state.addElapsed(300000);const win=state.getRunSummary(true);
+      state.resetRun('hard','volcano');assert.equal(records.submitWin(win),true);
+      assert.deepEqual(records.loadBest(),{mapId:'polar',difficulty:'easy',kills:1,elapsedMs:300000,wins:1});
+      assert.equal(records.submitWin({...win,win:false,kills:999}),false);assert.equal(records.loadBest().wins,1);
+      assert.equal(records.submitWin({...win,mapId:'forest',elapsedMs:290000}),true);
+      assert.equal(records.submitWin({...win,mapId:'volcano',elapsedMs:400000}),false);
+      assert.equal(records.loadBest().mapId,'forest');assert.equal(records.loadBest().wins,3);
+      assert.equal(store.get('qoder-defense-best'),'{"kills":9999}');
+      store.set('qoder-survival-best-v1','{"mapId":"bogus"}');assert.equal(records.loadBest(),null);
+      store.set('qoder-survival-best-v1','not-json');assert.equal(records.loadBest(),null);
+    } finally { if(descriptor)Object.defineProperty(globalThis,'localStorage',descriptor);else delete globalThis.localStorage; }
+  });
+  test('diagonal movement has the same speed as straight movement', () => {
+    assert.equal(Math.hypot(...Object.values(combat.movementVector(1,1))),1);
+    assert.deepEqual(combat.movementVector(0,0),{x:0,y:0}); assert.deepEqual(combat.movementVector(-1,0),{x:-1,y:0});
+  });
+  test('target selection excludes dead, spawning and distant enemies', () => {
+    const dead={x:1,y:0,alive:false}, spawning={x:2,y:0,alive:true,targetable:false}, live={x:30,y:0,alive:true};
+    assert.equal(combat.nearestTarget({x:0,y:0},[dead,spawning,live],50),live);
+    assert.equal(combat.nearestTarget({x:0,y:0},[dead,spawning,live],20),null);
+    assert.equal(combat.nearestTarget({x:0,y:0},[],500),null);
+  });
+  test('defense precedes shield; overflow alone reaches HP', () => {
+    state.addPlayerDefense(3); state.addShield(10);
+    const hit=combat.hurtPlayer(20);
+    assert.deepEqual(hit,{amount:17,absorbed:10,hpDamage:7}); assert.equal(state.getRunState().playerHp,93); assert.equal(state.getRunState().shield,0);
+  });
+  test('shield absorption starts immunity and cannot heal', () => {
+    state.addShield(30); const hit=combat.hurtPlayer(9);
+    assert.equal(hit.hpDamage,0); assert.equal(state.getRunState().playerHp,100); assert.equal(state.getRunState().shield,21);
+    assert.equal(combat.hurtPlayer(100),null); assert.equal(state.getRunState().shield,21);
+    state.tickPlayerTimers(600); assert.equal(combat.hurtPlayer(100).hpDamage,79);
+  });
+  test('minimum incoming damage is one and fatal damage clamps once', () => {
+    state.addPlayerDefense(200); assert.equal(combat.hurtPlayer(4).amount,1);
+    state.tickPlayerTimers(600); combat.hurtPlayer(9999); assert.equal(state.getRunState().playerHp,0); assert.equal(combat.hurtPlayer(12),null);
+  });
+  test('damage and deterministic critical roll include permanent bonus', () => {
+    state.addAttackDamageBonus(6); assert.deepEqual(combat.rollDamage(12,()=>0),{amount:36,crit:true});
+    assert.deepEqual(combat.rollDamage(12,()=>0.99),{amount:18,crit:false});
+    let calls=0; assert.deepEqual(combat.applyDamage({alive:false,hp:0,maxHp:20,takeDamage(){calls++;}},12),{amount:0,crit:false}); assert.equal(calls,0);
+  });
+  test('timers respect elapsed time partition and clamp to zero', () => {
+    state.setHaste(8000); state.setSkillRemaining(6000); state.setInvulnerability(600);
+    for(let i=0;i<60;i++) state.tickPlayerTimers(100);
+    assert.deepEqual([state.getRunState().hasteRemainingMs,state.getRunState().skillRemainingMs,state.getRunState().invulnerableMs],[2000,0,0]);
+    state.tickPlayerTimers(9000); assert.equal(state.getRunState().hasteRemainingMs,0);
+  });
+  test('temporary cleanup preserves permanent stats, shield and skill cooldown', () => {
+    state.addShield(30); state.addPlayerDefense(2); state.setHaste(500); state.setInvulnerability(600); state.setSkillRemaining(1000);
+    state.clearTemporaryEffects(); const s=state.getRunState();
+    assert.deepEqual([s.shield,s.playerDefense,s.skillRemainingMs,s.hasteRemainingMs,s.invulnerableMs],[30,2,1000,0,0]);
+  });
+  for(let index=0;index<5;index++) test(`round ${index+1} has duration, progressive cap and persistent spawning`,()=>{
+    const c=waveConfig.WAVE_CONFIGS[index]; assert.equal(c.durationMs,[45000,50000,55000,60000,60000][index]);
+    assert.ok(c.maxAlive>0); assert.equal('spawns' in c,false); assert.equal(waves.chooseEnemy(index,()=>0),'grunt');
+    assert.equal(waves.isLastWave(index),index===4); assert.ok(waves.getBreakMs(index)>=0);
+    assert.equal(waves.advanceWave(c.durationMs,c.durationMs+1),0);
+    let ms=c.durationMs; for(let i=0;i<100;i++)ms=waves.advanceWave(ms,c.durationMs/100); assert.equal(ms,0);
+  });
+  test('spawn candidates stay in arena and far from player',()=>{
+    let seed=42;const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+    const p={x:480,y:282}; const a=playerConfig.ARENA;
+    for(let i=0;i<100;i++) {const point=waves.findSpawnPoint(p,()=>false,20,rand);assert.ok(point);assert.ok(point.x>=a.left+20&&point.x<=a.right-20&&point.y>=a.top+20&&point.y<=a.bottom-20); assert.ok(Math.hypot(point.x-p.x,point.y-p.y)>=230);}
+    assert.equal(waves.findSpawnPoint(p,()=>true,20,rand),null);
+  });
+  test('Boss has finite summons and telegraphed attacks',()=>{
+    assert.ok(enemyConfig.BOSS_CONFIG.summonBudget>=enemyConfig.BOSS_CONFIG.maxSummonsAlive);
+    assert.ok(enemyConfig.ENEMY_CONFIGS.boss.windupMs>=600);assert.equal('baseAttackIntervalMs' in enemyConfig.BOSS_CONFIG,false);
+  });
+  for(const id of ['hearty-meal','trail-armor','sharpened-tips','quick-draw','oak-heart','war-horn','wind-feather','vitality','sun-blessing','bark-guard','iron-bark'])test(`reward ${id} applies only once`,()=>{
+    const reward=rewardConfig.REWARD_CONFIGS.find(r=>r.id===id); assert.ok(reward); assert.equal(upgrades.applyReward(reward),true);
+    const saved=JSON.stringify(state.getRunState()); assert.equal(upgrades.applyReward(reward),false); assert.equal(JSON.stringify(state.getRunState()),saved);
+  });
+  test('four rounds always offer three unique unowned permanent cards',()=>{
+    for(let round=0;round<4;round++) { const choices=rewards.rollRewards();assert.equal(choices.length,3);assert.equal(new Set(choices.map(c=>c.id)).size,3);
+      for(const choice of choices) {assert.ok(!state.getRunState().takenRewardIds.includes(choice.id));assert.notEqual(choice.effect.kind,'gold');}
+      upgrades.applyReward(choices[0]);
     }
   });
-
-  test('last-wave boundary uses zero-based indices and remains true beyond the end', () => {
-    for (const index of [-1, 0, 1, 2, 3]) {
-      assert.equal(waveSystem.isLastWave(index), false);
+  test('max-health reward restores exactly the added maximum',()=>{
+    state.damagePlayer(60); upgrades.applyReward(rewardConfig.REWARD_CONFIGS.find(r=>r.id==='oak-heart'));
+    assert.equal(state.getRunState().playerMaxHp,150);assert.equal(state.getRunState().playerHp,90);
+  });
+  test('pickup probability supports no-drop and all three types',()=>{
+    assert.equal(pickups.rollPickup(()=>0.999),null);
+    const seen=new Set();for(let i=0;i<1000;i++){let n=0;const value=pickups.rollPickup(()=>n++===0?0:i/1000);if(value)seen.add(value);}
+    assert.deepEqual([...seen].sort(),['haste','heal','shield']);
+  });
+  test('healing pickup remains when full and clamps recovery',()=>{
+    assert.equal(pickups.applyPickup('heal'),false);state.damagePlayer(10);assert.equal(pickups.applyPickup('heal'),true);assert.equal(state.getRunState().playerHp,100);
+  });
+  test('shield pickup clamps and remains when full',()=>{
+    assert.equal(pickups.applyPickup('shield'),true);assert.equal(state.getRunState().shield,30);pickups.applyPickup('shield');assert.equal(state.getRunState().shield,60);assert.equal(pickups.applyPickup('shield'),false);
+  });
+  test('haste refreshes instead of stacking, and dead players cannot loot',()=>{
+    state.addFireRateBonus(1);pickups.applyPickup('haste');const rate=state.getEffectiveFireRate();state.tickPlayerTimers(1000);pickups.applyPickup('haste');
+    assert.equal(state.getRunState().hasteRemainingMs,pickupConfig.PICKUP_CONFIG.hasteMs);assert.equal(state.getEffectiveFireRate(),rate);
+    assert.equal(rate,(playerConfig.PLAYER_CONFIG.fireRate+1)*1.5);state.damagePlayer(999);for(const kind of ['heal','shield','haste'])assert.equal(pickups.applyPickup(kind),false);
+  });
+  test('map catalog and assets are complete and no initial hazard is active',()=>{
+    assert.deepEqual(maps.MAP_IDS,['forest','volcano','polar']);
+    for(const id of maps.MAP_IDS){const c=maps.MAP_CONFIGS[id];assert.equal(c.id,id);assert.ok(c.description&&c.tip);assert.ok(maps.mapAssets(id).some(asset=>asset.key===c.texture));const e=new environment.EnvironmentSystem(id);assert.equal(e.phase,'calm');assert.equal(e.affect({x:480,y:282},environment.createColdStatus(),16).damage,0);}
+  });
+  test('all polar arena points can reach warmth within exposure plus warning',()=>{
+    const fires=maps.MAP_CONFIGS.polar.campfires;assert.ok(fires.length>=2);
+    const a=playerConfig.ARENA;let farthest=0;
+    for(let x=a.left+16;x<=a.right-16;x+=20)for(let y=a.top+16;y<=a.bottom-16;y+=20){farthest=Math.max(farthest,Math.min(...fires.map(f=>Math.max(0,Math.hypot(x-f.x,y-f.y)-f.radius))));}
+    assert.ok(farthest/playerConfig.PLAYER_CONFIG.moveSpeed<1.5,`farthest safe-distance=${farthest}`);
+  });
+  test('polar warning and wind retain distant legal edge spawns',()=>{
+    for(const phase of ['warning','active'])for(const type of ['grunt','runner','boss'])for(const p of [{x:44,y:148},{x:480,y:282},{x:916,y:434},{x:182,y:224},{x:480,y:354}]){
+      const e=new environment.EnvironmentSystem('polar');e.phase=phase;
+      let seed=19,point=null;const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+      for(let attempt=0;attempt<10&&!point;attempt++)point=waves.findSpawnPoint(p,v=>e.isUnsafe(v),enemyConfig.ENEMY_CONFIGS[type].size/2,random);
+      assert.ok(point,`${phase}/${type}/${JSON.stringify(p)} no safe edge spawn`);assert.equal(e.isUnsafe(point),false);
+      assert.ok(Math.hypot(point.x-p.x,point.y-p.y)>=230);
     }
-    for (const index of [4, 5, 100]) {
-      assert.equal(waveSystem.isLastWave(index), true);
+  });
+  test('fire protects both actor statuses during active cold',()=>{
+    const e=new environment.EnvironmentSystem('polar');e.phase='active';e.remainingMs=10000;
+    const fire=maps.MAP_CONFIGS.polar.campfires[0];
+    for(let i=0;i<2;i++){const cold=environment.createColdStatus();cold.exposureMs=1400;const effect=e.affect(fire,cold,1000);assert.equal(effect.warm,true);assert.equal(effect.frozen,false);assert.equal(cold.exposureMs,0);}
+  });
+  test('cold eventually freezes then thaws with a protection period',()=>{
+    const e=new environment.EnvironmentSystem('polar');e.phase='active';e.remainingMs=20000;const cold=environment.createColdStatus();const point={x:30,y:134};
+    let froze=false,thawed=false;
+    for(let i=0;i<300;i++){const before=cold.frozenMs;const fx=e.affect(point,cold,10);if(fx.frozen)froze=true;if(before>0&&cold.frozenMs===0){thawed=true;assert.ok(cold.immunityMs>0);break;}}
+    assert.equal(froze,true);assert.equal(thawed,true);
+    const protectedMs=cold.immunityMs;e.affect(point,cold,protectedMs/2);assert.equal(cold.frozenMs,0);
+  });
+  test('swept collision selects entry, handles tangency and relative crossing',()=>{
+    const hit=geometry.segmentCircleFraction;
+    assert.equal(hit({x:0,y:0},{x:100,y:0},{x:50,y:0},10),0.4);
+    assert.equal(hit({x:0,y:0},{x:100,y:0},{x:50,y:10},10),0.5);
+    assert.equal(hit({x:0,y:0},{x:100,y:0},{x:50,y:11},10),null);
+    assert.equal(hit({x:50,y:0},{x:50,y:0},{x:50,y:0},10),0);
+    assert.equal(hit({x:0,y:0},{x:0,y:0},{x:50,y:0},10),null);
+    assert.equal(hit({x:0,y:0},{x:-100,y:0},{x:50,y:0},10),null);
+    assert.ok(hit({x:-50,y:50},{x:50,y:-50},{x:0,y:0},10)<0.5);
+    assert.ok(hit({x:0,y:0},{x:100,y:0},{x:30,y:0},5)<hit({x:0,y:0},{x:100,y:0},{x:70,y:0},5));
+  });
+  test('pickup random thresholds use exact chance and weight boundaries',()=>{
+    assert.equal(pickups.rollPickup(()=>0.25),null);
+    for(const [roll,expected] of [[0,'heal'],[0.449999,'heal'],[0.45,'haste'],[0.749999,'haste'],[0.75,'shield'],[0.9999,'shield']]){
+      let count=0;assert.equal(pickups.rollPickup(()=>count++===0?0.249999:roll),expected);
     }
   });
-
-  test('damage bonuses accumulate for both basic and skill damage', () => {
-    state.addAttackDamageBonus(6);
-    state.addAttackDamageBonus(14);
-    assert.equal(state.getRunState().attackDamageBonus, 20);
-    assert.equal(combat.resolveDamage(playerConfig.PLAYER_CONFIG.baseDamage), 32);
-    assert.equal(combat.resolveDamage(playerConfig.PLAYER_CONFIG.skillDamage), 30);
+  test('pickup lifetime and field cap stay bounded', () => {
+    assert.equal(pickupConfig.PICKUP_CONFIG.lifetimeMs, 15000);
+    assert.equal(pickupConfig.PICKUP_CONFIG.maxAlive, 32);
+    assert.equal(Number.isInteger(pickupConfig.PICKUP_CONFIG.maxAlive), true);
+    assert.ok(pickupConfig.PICKUP_CONFIG.maxAlive > 0);
   });
-
-  test('resolved damage rounds after adding the bonus and never falls below one', () => {
-    assert.equal(combat.resolveDamage(12.49), 12);
-    assert.equal(combat.resolveDamage(12.5), 13);
-    assert.equal(combat.resolveDamage(0), 1);
-    assert.equal(combat.resolveDamage(-100), 1);
-    state.addAttackDamageBonus(0.25);
-    assert.equal(combat.resolveDamage(12.25), 13);
-    assert.equal(combat.resolveDamage(-100), 1);
+  test('volcano warnings lock zones and never damage before activation',()=>{
+    const e=new environment.EnvironmentSystem('volcano',()=>0.9), p={x:480,y:282};
+    e.step(environment.ENVIRONMENT_CONFIG.volcano.calmMs,p);assert.equal(e.phase,'warning');
+    const locked=JSON.stringify(e.zones);assert.ok(e.zones.length>=2&&e.zones.length<=3);
+    e.step(100,{x:850,y:400});assert.equal(JSON.stringify(e.zones),locked);
+    assert.equal(e.affect(p,environment.createColdStatus(),100).damage,0);
+    e.step(e.remainingMs,p);e.step(1,p);
+    const zone=e.zones[0];
+    assert.equal(e.affect(zone,environment.createColdStatus(),1).damage,18);
+    assert.equal(e.affect({x:zone.x+zone.radius,y:zone.y},environment.createColdStatus(),1).damage,18);
+    assert.equal(e.affect({x:zone.x+zone.radius+0.01,y:zone.y},environment.createColdStatus(),1).damage,0);
+    assert.equal(e.isUnsafe(zone),true);
+    const area=e.zones.reduce((sum,z)=>sum+Math.PI*z.radius*z.radius,0),a=playerConfig.ARENA;
+    assert.ok(area/((a.right-a.left)*(a.bottom-a.top))<0.15);
   });
-
-  for (const [label, value, crit] of [
-    ['zero', 0, true],
-    ['just below 15%', 0.15 - Number.EPSILON, true],
-    ['exactly 15%', 0.15, false],
-    ['just above 15%', 0.15 + Number.EPSILON, false],
-    ['near one', 1 - Number.EPSILON, false]
-  ]) {
-    test(`critical roll at ${label}`, (t) => {
-      assert.equal(combat.CRIT_CHANCE, 0.15);
-      assert.equal(combat.CRIT_MULTIPLIER, 2);
-      state.addAttackDamageBonus(6.5);
-      withRandom(t, value, (random) => {
-        assert.deepEqual(combat.rollDamage(12), { amount: crit ? 38 : 19, crit });
-        assert.equal(random.mock.callCount(), 1);
-      });
-    });
-  }
-
-  test('Damageable contract: a live target receives one rolled damage value', (t) => {
-    // Interface spy only: this does not model Enemy, Boss, death or collision logic.
-    const target = { hp: 100, maxHp: 100, alive: true, takeDamage: t.mock.fn() };
-    state.addAttackDamageBonus(6);
-    withRandom(t, 0, (random) => {
-      assert.deepEqual(combat.applyDamage(target, 12), { amount: 36, crit: true });
-      assert.equal(target.takeDamage.mock.callCount(), 1);
-      assert.deepEqual(target.takeDamage.mock.calls[0].arguments, [36]);
-      assert.equal(random.mock.callCount(), 1);
-    });
-  });
-
-  test('Damageable contract: an already-dead target is not damaged or rolled again', (t) => {
-    const target = { hp: 0, maxHp: 100, alive: false, takeDamage: t.mock.fn() };
-    withRandom(t, 0, (random) => {
-      for (let attempt = 0; attempt < 2; attempt += 1) {
-        assert.deepEqual(combat.applyDamage(target, 12), { amount: 0, crit: false });
-      }
-      assert.equal(target.takeDamage.mock.callCount(), 0);
-      assert.equal(random.mock.callCount(), 0);
-    });
-  });
-
-  test('base damage subtracts HP and clamps overkill to zero', () => {
-    state.damageBase(25);
-    assert.equal(state.getRunState().baseHp, 75);
-    state.damageBase(1000);
-    assert.equal(state.getRunState().baseHp, 0);
-    state.damageBase(1);
-    assert.equal(state.getRunState().baseHp, 0);
-    assert.equal(state.getRunState().baseMaxHp, 100);
-  });
-
-  test('base healing adds HP and clamps to the current maximum', () => {
-    state.damageBase(70);
-    state.healBase(20);
-    assert.equal(state.getRunState().baseHp, 50);
-    state.healBase(1000);
-    assert.equal(state.getRunState().baseHp, 100);
-    state.healBase(1);
-    assert.equal(state.getRunState().baseHp, 100);
-  });
-
-  test('lowering max HP clamps current HP; raising it does not automatically heal', () => {
-    state.setBaseMaxHp(60);
-    assert.equal(state.getRunState().baseHp, 60);
-    assert.equal(state.getRunState().baseMaxHp, 60);
-    state.setBaseMaxHp(150);
-    assert.equal(state.getRunState().baseHp, 60);
-    assert.equal(state.getRunState().baseMaxHp, 150);
-    state.healBase(1000);
-    assert.equal(state.getRunState().baseHp, 150);
-    state.setBaseMaxHp(0);
-    assert.equal(state.getRunState().baseHp, 0);
-    assert.equal(state.getRunState().baseMaxHp, 0);
-  });
-
-  for (const { kind, ids, changes } of [
-    { kind: 'baseHp', ids: ['repair-plate', 'oak-heart'], changes: { baseHp: 145, baseMaxHp: 175 } },
-    { kind: 'gold', ids: ['gold-cache', 'dragon-hoard'], changes: { gold: 165 } },
-    { kind: 'damage', ids: ['sharpened-tips', 'war-horn', 'sun-blessing'], changes: { attackDamageBonus: 42 } },
-    { kind: 'speed', ids: ['quick-draw', 'wind-feather'], changes: { fireRateBonus: 0.6 + 1.2 } }
-  ]) {
-    test(`${kind} rewards apply cumulatively, record IDs and leave unrelated state/config intact`, () => {
-      state.damageBase(30);
-      state.addGold(5);
-      const beforeState = structuredClone(state.getRunState());
-      const beforeConfig = structuredClone(rewardConfig.REWARD_CONFIGS);
-      const rewards = rewardConfig.REWARD_CONFIGS.filter((reward) => reward.effect.kind === kind);
-      assert.deepEqual(rewards.map((reward) => reward.id), ids);
-      for (const reward of rewards) upgrades.applyReward(reward);
-      assert.deepEqual(state.getRunState(), { ...beforeState, ...changes, takenRewardIds: ids });
-      assert.deepEqual(rewardConfig.REWARD_CONFIGS, beforeConfig);
-      if (kind === 'damage') {
-        assert.equal(combat.resolveDamage(playerConfig.PLAYER_CONFIG.baseDamage), 54);
-        assert.equal(combat.resolveDamage(playerConfig.PLAYER_CONFIG.skillDamage), 52);
-      }
-    });
-  }
-
-  test('recordReward retains first-acquisition order without duplicate IDs', () => {
-    state.recordReward('quick-draw');
-    state.recordReward('sharpened-tips');
-    state.recordReward('quick-draw');
-    assert.deepEqual(state.getRunState().takenRewardIds, ['quick-draw', 'sharpened-tips']);
-  });
-
-  test('gold clamps to zero, while kills and elapsed time accumulate', () => {
-    state.addGold(40);
-    state.addGold(-15);
-    assert.equal(state.getRunState().gold, 25);
-    state.addGold(-100);
-    assert.equal(state.getRunState().gold, 0);
-    state.addKill();
-    state.addKill();
-    state.addElapsed(16.5);
-    state.addElapsed(33.5);
-    assert.equal(state.getRunState().kills, 2);
-    assert.equal(state.getRunState().elapsedMs, 50);
-  });
-
-  test('summaries are stable snapshots with independent reward arrays', () => {
-    populateRun();
-    const summary = state.getRunSummary(true);
-    const lossSummary = state.getRunSummary(false);
-    const expected = {
-      win: true,
-      wave: 4,
-      totalWaves: 5,
-      kills: 2,
-      gold: 123,
-      elapsedMs: 12345,
-      takenRewardIds: ['sharpened-tips', 'quick-draw']
+  test('expired lava still damages from its active slice when a step ends calm', () => {
+    const run=steps=>{
+      state.resetRun('normal','volcano');
+      const e=new environment.EnvironmentSystem('volcano',()=>0),p={x:480,y:282};
+      e.step(6000,p);e.step(2600,p);e.remainingMs=5;
+      for(const delta of steps){state.tickPlayerTimers(delta);e.step(delta,p);const fx=e.affect(p,environment.createColdStatus(),delta);if(fx.damage)combat.hurtPlayer(fx.damage);}
+      return state.getRunState().playerHp;
     };
-    assert.deepEqual(summary, expected);
-    assert.deepEqual(lossSummary, { ...expected, win: false });
-    assert.notEqual(summary.takenRewardIds, state.getRunState().takenRewardIds);
-    assert.notEqual(summary.takenRewardIds, lossSummary.takenRewardIds);
-    lossSummary.takenRewardIds.push('summary-only');
-    assert.deepEqual(state.getRunState().takenRewardIds, expected.takenRewardIds);
-    state.addGold(10);
-    state.addKill();
-    state.addElapsed(50);
-    state.setCurrentWave(2);
-    state.recordReward('gold-cache');
-    assert.deepEqual(summary, expected);
-    assert.deepEqual(lossSummary.takenRewardIds, [...expected.takenRewardIds, 'summary-only']);
-    state.resetRun('easy');
-    assert.deepEqual(summary, expected);
+    assert.equal(run([16]),82);assert.equal(run([5,11]),82);
+    state.resetRun('normal','volcano');state.setInvulnerability(600);
+    const e=new environment.EnvironmentSystem('volcano',()=>0),p={x:480,y:282};
+    e.step(6000,p);e.step(2600,p);e.remainingMs=5;e.step(16,p);
+    const effect=e.affect(p,environment.createColdStatus(),16);
+    assert.equal(effect.damage,18);assert.equal(combat.hurtPlayer(effect.damage),null);assert.equal(state.getRunState().playerHp,100);
   });
-
-  for (const { id } of difficulties) {
-    test(`resetRun(${id}) clears all run progress and uses the requested difficulty`, () => {
-      populateRun();
-      const previousRewards = state.getRunState().takenRewardIds;
-      state.resetRun(id);
-      assert.deepEqual(state.getRunState(), initialState(id));
-      assert.notEqual(state.getRunState().takenRewardIds, previousRewards);
-      assert.deepEqual(previousRewards, ['sharpened-tips', 'quick-draw']);
-      assert.equal(combat.resolveDamage(12), 12);
-    });
-  }
-
-  test('G3-02/03: growing wave HP, denser early waves and a final boss', () => {
-    const configs = waveConfig.WAVE_CONFIGS;
-    const totalHp = configs.map(wave => Object.entries(wave.spawns)
-      .reduce((total, [type, count]) => total + count * enemyConfig.ENEMY_CONFIGS[type].maxHp, 0));
-    assert.deepEqual(totalHp, [150, 216, 300, 396, 632]);
-    for (let i = 1; i < configs.length; i++) assert.ok(totalHp[i] > totalHp[i - 1]);
-    for (let i = 1; i < configs.length - 1; i++) {
-      assert.ok(waveSystem.buildSpawnQueue(i).length > waveSystem.buildSpawnQueue(i - 1).length);
-      assert.ok(configs[i].spawnIntervalMs < configs[i - 1].spawnIntervalMs);
+  test('thorns slow both actor statuses only inside active boundaries',()=>{
+    const e=new environment.EnvironmentSystem('forest'),zone=e.zones[0];
+    e.step(e.remainingMs,zone);assert.equal(e.affect(zone,environment.createColdStatus(),1).speedMult,1);
+    e.step(e.remainingMs,zone);
+    for(let i=0;i<2;i++)assert.equal(e.affect(zone,environment.createColdStatus(),16).speedMult,0.55);
+    assert.equal(e.affect({x:zone.x+zone.radius,y:zone.y},environment.createColdStatus(),16).speedMult,0.55);
+    assert.equal(e.affect({x:zone.x+zone.radius+0.01,y:zone.y},environment.createColdStatus(),16).speedMult,1);
+  });
+  test('forest slow weights active time across warning and calm boundaries', () => {
+    const config = environment.ENVIRONMENT_CONFIG.forest;
+    for (const [boundary, activeMs] of [[config.calmMs + config.warningMs - 5, 11], [config.calmMs + config.warningMs + config.activeMs - 5, 5]]) {
+      const e = new environment.EnvironmentSystem('forest'), point = e.zones[0];
+      e.step(boundary, point); assert.equal(e.remainingMs, 5); e.step(16, point);
+      const effect = e.affect(point, environment.createColdStatus(), 0);
+      assert.ok(Math.abs(effect.speedMult - (1 - (1 - config.speedMult) * activeMs / 16)) < 1e-10);
     }
-    assert.equal(waveSystem.buildSpawnQueue(configs.length - 1).at(-1), 'boss');
   });
-
-  test('G3-05: random offers have no duplicates and do not mutate state or config', (t) => {
-    state.recordReward('bark-guard');
-    const before = structuredClone(state.getRunState());
-    const config = structuredClone(rewardConfig.REWARD_CONFIGS);
-    for (const value of [0, 0.5, 1 - Number.EPSILON]) {
-      withRandom(t, value, () => {
-        const offered = rewards.rollRewards();
-        assert.equal(offered.length, rewardConfig.REWARD_OFFER_COUNT);
-        assert.equal(new Set(offered.map(item => item.id)).size, offered.length);
-        assert.ok(offered.every(item => !before.takenRewardIds.includes(item.id)));
-      });
-    }
-    assert.deepEqual(state.getRunState(), before);
-    assert.deepEqual(rewardConfig.REWARD_CONFIGS, config);
+  test('volcano damage retains active slices when the step ends calm', () => {
+    const config = environment.ENVIRONMENT_CONFIG.volcano;
+    const e = new environment.EnvironmentSystem('volcano', () => 0), point = { x: 480, y: 282 };
+    e.step(config.calmMs + config.warningMs, point);
+    e.remainingMs = 5; e.step(16, point);
+    assert.equal(e.phase, 'calm');
+    assert.equal(e.affect(point, environment.createColdStatus(), 16).damage, config.damage);
   });
-
-  test('G3-05: different random rolls produce different choices', (t) => {
-    const first = withRandom(t, 0, () => rewards.rollRewards().map(item => item.id));
-    const last = withRandom(t, 1 - Number.EPSILON, () => rewards.rollRewards().map(item => item.id));
-    assert.notDeepEqual(first, last);
+  test('cold and environment transitions are invariant to elapsed partition',()=>{
+    const point={x:40,y:150};
+    const run=steps=>{const e=new environment.EnvironmentSystem('polar'),cold=environment.createColdStatus();for(const delta of steps){e.step(delta,point);e.affect(point,cold,delta);}return {phase:e.phase,remaining:e.remainingMs,...cold};};
+    assert.deepEqual(run([13750]),run(Array(550).fill(25)));
+    assert.deepEqual(run([21000]),run(Array(840).fill(25)));
   });
-
-  for (const remaining of [0, 1, 2]) {
-    test(`G3-05: pool with ${remaining} remaining rewards terminates without repeats`, () => {
-      const ids = rewardConfig.REWARD_CONFIGS.map(item => item.id);
-      const exclude = ids.slice(remaining);
-      const snapshot = [...exclude];
-      assert.deepEqual(rewards.rollRewards(3, exclude).map(item => item.id).sort(), ids.slice(0, remaining).sort());
-      assert.deepEqual(exclude, snapshot);
-      for (const id of exclude) state.recordReward(id);
-      assert.deepEqual(rewards.rollRewards().map(item => item.id).sort(), ids.slice(0, remaining).sort());
-    });
-  }
-
-  test('G3-05: zero offers and drawing more than the pool size are bounded', () => {
-    assert.deepEqual(rewards.rollRewards(0), []);
-    const all = rewards.rollRewards(rewardConfig.REWARD_CONFIGS.length + 10);
-    assert.equal(all.length, rewardConfig.REWARD_CONFIGS.length);
-    assert.equal(new Set(all.map(item => item.id)).size, all.length);
+  test('zero-delta movement queries never advance cold status',()=>{
+    const e=new environment.EnvironmentSystem('polar');e.phase='active';e.remainingMs=8000;
+    const fire=maps.MAP_CONFIGS.polar.campfires[0],outside={x:fire.x-fire.radius-0.1,y:fire.y};
+    const cold={exposureMs:environment.ENVIRONMENT_CONFIG.polar.exposureMs-10,frozenMs:0,immunityMs:0};
+    e.step(16,outside);const before={...cold};const effect=e.affect(outside,cold,0);
+    assert.deepEqual(cold,before);assert.equal(effect.frozen,false);assert.equal(effect.warm,false);
+    assert.equal(e.affect(fire,cold,16).warm,true);assert.equal(cold.exposureMs,0);assert.equal(cold.frozenMs,0);
   });
-
-  for (const [kind, id, changes] of [
-    ['baseHp', 'repair-plate', { baseHp: 95, baseMaxHp: 125 }],
-    ['gold', 'gold-cache', { gold: 40 }],
-    ['damage', 'sharpened-tips', { attackDamageBonus: 6 }],
-    ['speed', 'quick-draw', { fireRateBonus: 0.6 }],
-    ['defense', 'bark-guard', { baseDefense: 1 }]
-  ]) {
-    test(`G3-06/07: ${kind} effect and reward ID apply exactly once`, () => {
-      state.damageBase(30);
-      const initial = structuredClone(state.getRunState());
-      const reward = rewardConfig.REWARD_CONFIGS.find(item => item.id === id);
-      assert.equal(upgrades.applyReward(reward), true);
-      assert.deepEqual(state.getRunState(), { ...initial, ...changes, takenRewardIds: [id] });
-      const applied = structuredClone(state.getRunState());
-      assert.equal(upgrades.applyReward(reward), false);
-      assert.equal(upgrades.applyReward({ ...reward }), false);
-      assert.deepEqual(state.getRunState(), applied);
-    });
-  }
-
-  test('G3-07: defense stacks across distinct cards, mitigates all attackers and caps at one damage', () => {
-    assert.equal(combat.resolveBaseDamage(6), 6);
-    upgrades.applyReward(rewardConfig.REWARD_CONFIGS.find(item => item.id === 'bark-guard'));
-    assert.equal(combat.resolveBaseDamage(6), 5);
-    upgrades.applyReward(rewardConfig.REWARD_CONFIGS.find(item => item.id === 'iron-bark'));
-    assert.equal(state.getRunState().baseDefense, 3);
-    const before = structuredClone(state.getRunState());
-    assert.equal(combat.resolveBaseDamage(6), 3);
-    assert.equal(combat.resolveBaseDamage(5), 2);
-    assert.equal(combat.resolveBaseDamage(22), 19);
-    assert.equal(combat.resolveBaseDamage(1), 1);
-    assert.equal(combat.resolveBaseDamage(6.5), 4);
-    assert.deepEqual(state.getRunState(), before);
-    state.resetRun();
-    assert.equal(state.getRunState().baseDefense, 0);
-    assert.equal(combat.resolveBaseDamage(6), 6);
+  test('warm boundary clears exposure and thaws without damage for both sides',()=>{
+    const e=new environment.EnvironmentSystem('polar');e.phase='active';e.remainingMs=8000;
+    const fire=maps.MAP_CONFIGS.polar.campfires[0],edge={x:fire.x+fire.radius,y:fire.y};
+    for(let i=0;i<2;i++){const cold={exposureMs:1200,frozenMs:500,immunityMs:0};const fx=e.affect(edge,cold,16);assert.equal(fx.warm,true);assert.equal(fx.frozen,false);assert.equal(cold.exposureMs,0);assert.ok(cold.immunityMs>0);}
+    assert.equal(e.affect({x:edge.x+0.01,y:edge.y},environment.createColdStatus(),16).warm,false);
   });
-
-  test('G3-09: boss cadence and kill reward are configured independently of difficulty', () => {
-    assert.equal(enemyConfig.BOSS_CONFIG.summonIntervalMs, 6500);
-    assert.equal(enemyConfig.BOSS_CONFIG.baseAttackIntervalMs, 2000);
-    assert.equal(enemyConfig.ENEMY_CONFIGS.boss.goldReward, 60);
-  });
-
-  test('resetRun without an argument preserves the currently selected difficulty', () => {
-    state.resetRun('hard');
-    populateRun();
-    state.resetRun();
-    assert.deepEqual(state.getRunState(), initialState('hard'));
+  test('environment reset clears warnings and active hazards',()=>{
+    for(const id of maps.MAP_IDS){const e=new environment.EnvironmentSystem(id);for(let i=0;i<1800&&e.phase==='calm';i++)e.step(16,{x:480,y:282});assert.notEqual(e.phase,'calm');e.reset();assert.equal(e.phase,'calm');assert.equal(e.isUnsafe({x:480,y:282}),false);}
   });
 });

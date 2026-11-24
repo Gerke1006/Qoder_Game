@@ -1,13 +1,10 @@
-import type { Difficulty, RunSummary } from '../types';
+import type { Difficulty, MapId, RunSummary } from '../types';
 
-/**
- * 最佳纪录持久化：与一局状态解耦，只存"赢局里最快通关 / 最高击杀"。
- * localStorage 不可用（隐私模式等）时静默降级为不记录。
- */
-
-const STORAGE_KEY = 'qoder-defense-best';
+/** Survival records are versioned separately; legacy defense records are never read or removed. */
+const STORAGE_KEY = 'qoder-survival-best-v1';
 
 export interface BestRecord {
+  mapId: MapId;
   difficulty: Difficulty;
   kills: number;
   elapsedMs: number;
@@ -17,48 +14,41 @@ export interface BestRecord {
 export function loadBest(): BestRecord | null {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
-      return null;
-    }
-    const parsed = JSON.parse(raw) as Partial<BestRecord>;
-    if (typeof parsed.kills !== 'number' || typeof parsed.elapsedMs !== 'number') {
-      return null;
-    }
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<BestRecord> | null;
+    if (!parsed || !['forest', 'volcano', 'polar'].includes(parsed.mapId ?? '') ||
+      !['easy', 'normal', 'hard'].includes(parsed.difficulty ?? '') ||
+      typeof parsed.kills !== 'number' || !Number.isFinite(parsed.kills) || parsed.kills < 0 ||
+      typeof parsed.elapsedMs !== 'number' || !Number.isFinite(parsed.elapsedMs) || parsed.elapsedMs < 0 ||
+      typeof parsed.wins !== 'number' || !Number.isInteger(parsed.wins) || parsed.wins < 1) return null;
     return {
-      difficulty: parsed.difficulty ?? 'normal',
+      mapId: parsed.mapId as MapId,
+      difficulty: parsed.difficulty as Difficulty,
       kills: parsed.kills,
       elapsedMs: parsed.elapsedMs,
-      wins: parsed.wins ?? 1
+      wins: parsed.wins
     };
-  } catch {
-    return null;
-  }
+  } catch { return null; }
 }
 
-/** 胜利时尝试刷新纪录；返回是否创造了新纪录（用于结算展示）。 */
-export function submitWin(summary: RunSummary, difficulty: Difficulty): boolean {
+/** Rank won runs by kills, then shortest combat time; metadata comes only from the snapshot. */
+export function submitWin(summary: RunSummary): boolean {
+  if (!summary.win) return false;
   const prev = loadBest();
-  const better =
-    !prev ||
-    summary.kills > prev.kills ||
+  const better = !prev || summary.kills > prev.kills ||
     (summary.kills === prev.kills && summary.elapsedMs < prev.elapsedMs);
   const next: BestRecord = {
-    difficulty: better ? difficulty : (prev?.difficulty ?? difficulty),
-    kills: better ? summary.kills : (prev?.kills ?? summary.kills),
-    elapsedMs: better ? summary.elapsedMs : (prev?.elapsedMs ?? summary.elapsedMs),
+    mapId: better ? summary.mapId : prev!.mapId,
+    difficulty: better ? summary.difficulty : prev!.difficulty,
+    kills: better ? summary.kills : prev!.kills,
+    elapsedMs: better ? summary.elapsedMs : prev!.elapsedMs,
     wins: (prev?.wins ?? 0) + 1
   };
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-  } catch {
-    /* 忽略持久化失败 */
-  }
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch { /* Storage may be unavailable. */ }
   return better;
 }
 
 export function formatTime(ms: number): string {
-  const total = Math.floor(ms / 1000);
-  const m = Math.floor(total / 60);
-  const s = total % 60;
-  return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+  const total = Math.floor(Math.max(0, ms) / 1000);
+  return `${Math.floor(total / 60).toString().padStart(2, '0')}:${(total % 60).toString().padStart(2, '0')}`;
 }

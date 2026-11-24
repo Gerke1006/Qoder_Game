@@ -48,7 +48,7 @@ export function spawnDamageFloat(scene: Phaser.Scene, x: number, y: number, amou
   floatUp(scene, group, crit ? 62 : 44, crit ? 900 : 700);
 }
 
-export function spawnBaseHitFloat(scene: Phaser.Scene, x: number, y: number, amount: number): void {
+export function spawnPlayerHitFloat(scene: Phaser.Scene, x: number, y: number, amount: number): void {
   const text = scene.add.bitmapText(0, 0, FontKeys.Hit, `-${amount}`).setOrigin(0.5).setFontSize(32);
   const arrow = scene.add.image(0, text.height / 2 + 8, UiKeys.DmgTakenArrow).setDisplaySize(30, 12);
   const group = scene.add.container(x, y, [text, arrow]);

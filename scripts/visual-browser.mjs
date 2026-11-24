@@ -1,596 +1,340 @@
-import * as Phaser from 'phaser';
-import * as state from '../src/game/state/GameState.ts';
-import { AssetKeys, TitleKeys } from '../src/game/types/index.ts';
-import { DIFFICULTY_CONFIGS } from '../src/game/data/DifficultyConfig.ts';
-import { PLAYER_CONFIG, BASE_LINE_X } from '../src/game/data/PlayerConfig.ts';
-import { REWARD_CONFIGS } from '../src/game/data/RewardConfig.ts';
-import { Projectile } from '../src/game/entities/Projectile.ts';
-import { audio } from '../src/game/systems/AudioSystem.ts';
+import { createHarness, Phaser, state, SceneKeys, MAP_IDS, MAP_CONFIGS, mapAssets, PLAYER_CONFIG, audio,
+  objects, visible, inCanvas, recordStorageKey, realDelay } from './survival-browser-helper.mjs';
+import { TitleKeys, UiKeys, AssetKeys } from '../src/game/types/index.ts';
+import { ARENA } from '../src/game/data/PlayerConfig.ts';
+import { ENVIRONMENT_CONFIG } from '../src/game/data/MapConfig.ts';
+import { BOSS_CONFIG } from '../src/game/data/EnemyConfig.ts';
+import { loadBest } from '../src/game/utils/BestRecord.ts';
 
-// Browser-side companion to combat-browser.mjs. Invoke with CDP userGesture: true;
-// WebAudio runs on real time, independently of the manually advanced Phaser clock.
+const sparks = scene => objects(scene).filter(item => item.type === 'ParticleEmitter' && item.texture?.key === AssetKeys.Spark);
+const luminance = rgb => rgb.map(v => v / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+  .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+const contrast = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+
+function inspectPresentation(h, root, seen) {
+  for (const item of objects(root).filter(visible)) {
+    if (item.texture?.key === '__MISSING') h.check('assets: no missing texture in actual display list', false, { name: item.name });
+    if (item instanceof Phaser.GameObjects.Text) {
+      h.check('layout: visible text fits canvas and has no stale defense copy', inCanvas(item) && !/基地|攻城|守卫用时|五波全清/.test(item.text),
+        { name: item.name, text: item.text, bounds: item.getBounds() });
+    }
+    if (!Object.values(TitleKeys).includes(item.texture?.key)) continue;
+    const key = item.texture.key;
+    const image = item.texture.getSourceImage();
+    h.check(`heading: ${key} is real, contained, aspect-preserving art`, item instanceof Phaser.GameObjects.Image &&
+      image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0 && inCanvas(item) &&
+      Math.abs(item.scaleX - item.scaleY) < 1e-6 && Math.abs(item.displayWidth / item.displayHeight - image.naturalWidth / image.naturalHeight) < 1e-6,
+      { bounds: item.getBounds(), sourceSize: [image.width, image.height] });
+    seen.add(key);
+  }
+}
+function inspectHud(h) {
+  const root = h.named(h.battle, 'battle-hud');
+  const leaves = objects(root).filter(item => visible(item) &&
+    (item instanceof Phaser.GameObjects.Text || item instanceof Phaser.GameObjects.Image || item.input?.enabled));
+  for (const item of leaves) {
+    const b = item.getBounds();
+    h.check('HUD: chrome leaves playable arena unobscured', b.bottom <= ARENA.top + 1 || b.top >= ARENA.bottom - 1,
+      { name: item.name, text: item.text, bounds: b });
+  }
+  h.check('HUD: live map and player HP are present', h.named(root, 'hud-map').text === MAP_CONFIGS[h.s.mapId].name &&
+    h.named(root, 'player-health').text.includes(`${Math.ceil(h.s.playerHp)} / ${h.s.playerMaxHp}`));
+}
+function inspectButton(h, object) {
+  const hit = object.input?.hitArea;
+  h.check(`hit area: ${object.name} matches authored button size`, !!hit && hit.width === object.width && hit.height === object.height &&
+    inCanvas(object), { visibleSize: [object.width, object.height], hit: hit && [hit.width, hit.height] });
+}
+function canvasPixels(h) {
+  h.render();
+  const probe = document.createElement('canvas'); probe.width = 960; probe.height = 540;
+  const ctx = probe.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(h.game.canvas, 0, 0, 960, 540);
+  return ctx.getImageData(0, 0, 960, 540).data;
+}
+function sample(pixels, x, y) {
+  const index = (Math.round(y) * 960 + Math.round(x)) * 4;
+  return [pixels[index], pixels[index + 1], pixels[index + 2]];
+}
+function fitCheck(h) {
+  h.game.scale.refresh(); h.render();
+  const rect = h.game.canvas.getBoundingClientRect();
+  h.check('FIT: canvas retains 16:9 inside actual viewport', Math.abs(rect.width / rect.height - 960 / 540) < 0.01 &&
+    rect.width > 0 && rect.height > 0 && rect.left >= -1 && rect.top >= -1 && rect.right <= innerWidth + 1 && rect.bottom <= innerHeight + 1,
+    { viewport: [innerWidth, innerHeight], canvasRect: rect.toJSON() });
+}
+
+async function audioChecks(h, watchMood, watched) {
+  const waveformEvidence = [];
+  for (const mood of ['menu', 'battle', 'boss', 'reward', 'victory', 'defeat']) {
+    const buffer = audio.musicBuffers.get(mood);
+    h.check(`audio: ${mood} has native stereo PCM`, buffer instanceof AudioBuffer && buffer.numberOfChannels === 2 && buffer.duration > 1);
+    let peak = 0, energy = 0, stereoDifference = 0, finite = true, positive = false, negative = false, hash = 2166136261;
+    const left = buffer.getChannelData(0), right = buffer.getChannelData(1);
+    for (let i = 0; i < left.length; i++) {
+      const l = left[i], r = right[i];
+      finite &&= Number.isFinite(l) && Number.isFinite(r);
+      peak = Math.max(peak, Math.abs(l), Math.abs(r)); energy += l * l + r * r;
+      stereoDifference += Math.abs(l - r); positive ||= l > 0.001; negative ||= l < -0.001;
+      hash = Math.imul(hash ^ Math.round(l * 1e6), 16777619) >>> 0;
+    }
+    const rms = Math.sqrt(energy / (left.length * 2));
+    const evidence = { mood, frames: buffer.length, duration: buffer.duration, sampleRate: buffer.sampleRate, peak, rms, hash };
+    waveformEvidence.push(evidence);
+    h.check(`audio: ${mood} is finite, non-silent, stereo, unclipped`, finite && positive && negative && peak > 0.01 && peak <= 0.83 &&
+      rms > 0.001 && stereoDifference / left.length > 0.0001, evidence);
+  }
+  h.check('audio: six moods have different PCM', new Set(waveformEvidence.map(item => item.hash)).size === 6);
+  await h.wait('audio: replaced sources really ended', () => [...watched].every(([source, record]) => source === audio.musicSource || record.ended), 5000);
+  const before = new Set(audio.voices.keys()); audio.play('reward');
+  const voices = [...audio.voices.keys()].filter(source => !before.has(source));
+  h.check('audio: reward cue schedules four finite native voices', voices.length === 4 && voices.every(v => v instanceof OscillatorNode));
+  await h.wait('audio: completed voices are released', () => voices.every(v => !audio.voices.has(v)), 5000);
+  for (const [cue, count] of [['warning', 2], ['heal', 3], ['haste', 1], ['shield', 2]]) {
+    const existing = new Set(audio.voices.keys());
+    audio.play(cue);
+    const created = [...audio.voices.keys()].filter(source => !existing.has(source));
+    h.check(`audio: ${cue} schedules native synthesized voices`, created.length === count && created.every(v => v instanceof OscillatorNode));
+    await h.wait(`audio: ${cue} voices release after playback`, () => created.every(v => !audio.voices.has(v)), 5000);
+  }
+  audio.play('skill'); audio.setMuted(true);
+  h.check('audio: mute clears voices and master immediately', audio.isMuted() && audio.master.gain.value === 0 && audio.voices.size === 0);
+  // A new instance reads persisted mute state; do not overwrite/revive the singleton for dispose testing.
+  const probe = new audio.constructor();
+  try { h.check('audio: mute persists across instances', probe.isMuted()); } finally { probe.dispose(); }
+  audio.setMuted(false);
+  await h.wait('audio: unmute restores master', () => audio.master.gain.value > 0.8, 5000);
+  const music = audio.musicSource, ambience = audio.ambienceSource;
+  h.hidden(true);
+  await h.wait('audio: actual visibility listener suspends context/voices/birds', () => audio.ctx.state === 'suspended' &&
+    audio.master.gain.value === 0 && audio.voices.size === 0 && audio.birdTimer === null, 5000);
+  h.hidden(false);
+  await h.wait('audio: visible resumes without duplicate loops', () => audio.ctx.state === 'running' && audio.master.gain.value > 0.8 &&
+    audio.musicSource === music && audio.ambienceSource === ambience && audio.birdTimer !== null, 5000);
+  watchMood(audio.mood);
+
+  const isolated = new audio.constructor();
+  let ctx;
+  try {
+    isolated.setMood('battle'); isolated.setMuted(false); isolated.play('shoot');
+    h.check('audio: no implicit context creation without unlock', isolated.ctx === null);
+    isolated.unlock();
+    await h.wait('audio: independent lifecycle context unlocks', () => isolated.ctx?.state === 'running', 5000);
+    ctx = isolated.ctx; isolated.play('reward'); isolated.setHidden(true);
+    isolated.dispose(); isolated.dispose(); isolated.setHidden(false); isolated.unlock();
+    await h.wait('audio: dispose closes even a pending suspend/resume', () => ctx.state === 'closed', 5000);
+    h.check('audio: dispose releases all resources and cannot resurrect', isolated.ctx === null && isolated.musicSource === null &&
+      isolated.ambienceSource === null && isolated.ambienceLfo === null && isolated.birdTimer === null && isolated.voices.size === 0 &&
+      isolated.musicBuffers.size === 0 && isolated.ambienceNodes.length === 0 && isolated.master === null && isolated.musicGain === null);
+  } finally { isolated.dispose(); }
+  return waveformEvidence;
+}
+
+// Invoked with CDP userGesture:true. Audio uses real time, simulation uses headlessStep.
 export async function runVisualChecks() {
-  const checks = [];
-  const screenshots = {};
-  window.__visualChecks = checks;
-  const game = window.game;
-  const originalNow = Date.now;
-  const originalRandom = Math.random;
-  const originalMatchMedia = window.matchMedia;
-  const matchMediaDescriptor = Object.getOwnPropertyDescriptor(window, 'matchMedia');
-  const rngState = Phaser.Math.RND.state();
-  const originalAudio = { muted: audio.isMuted(), paused: audio.paused, hidden: audio.hidden };
-  const savedStorage = new Map(['qoder-defense-best', 'qoder-defense-muted'].map(key => [key, localStorage.getItem(key)]));
-  const wasRunning = game?.loop.running;
-  const loopCallback = game?.loop.callback;
-  let time = performance.now();
-  let wall = originalNow();
-  let seed = 20261125;
-  let reducedMotion = false;
-  let battle;
-  const watchedSources = new Map();
-  const seenHeadings = new Set();
-  const removers = [];
-  const check = (name, pass, evidence = {}) => {
-    checks.push({ name, pass: Boolean(pass), ...evidence });
-    if (!pass) throw new Error(`${name}: ${JSON.stringify(evidence)}`);
+  const h = createHarness('visual'), seen = new Set(), watched = new Map();
+  const capture = h.capture;
+  h.capture = name => {
+    h.render();
+    for (const scene of h.game.scene.getScenes(true)) inspectPresentation(h, scene, seen);
+    capture(name);
   };
-  const step = (count = 1, delta = 1000 / 60) => {
-    for (let i = 0; i < count; i++) {
-      time += delta;
-      wall += delta;
-      game.headlessStep(time, delta);
-    }
-  };
-  const settle = async (name, predicate, evidence = () => ({}), timeout = 4000) => {
-    const deadline = performance.now() + timeout;
-    while (!predicate() && performance.now() < deadline) {
-      await new Promise(resolve => window.setTimeout(resolve, 20));
-    }
-    check(name, predicate(), evidence());
-  };
-  const mouse = (type, x, y, buttons = type === 'mouseup' ? 0 : 1) => {
-    const rect = game.canvas.getBoundingClientRect();
-    game.canvas.dispatchEvent(new MouseEvent(type, {
-      clientX: rect.left + x * rect.width / 960,
-      clientY: rect.top + y * rect.height / 540,
-      button: 0, buttons, bubbles: true
-    }));
-  };
-  const click = (x, y) => {
-    // headlessStep does not render: refresh the display list/hit-test transforms first.
-    game.step(time, 0);
-    mouse('mousemove', x, y, 0);
-    mouse('mousedown', x, y);
-    step();
-    mouse('mouseup', x, y);
-    step(2);
-  };
-  const keyEvent = (type, value, repeat = false) => {
-    const keyCode = { Enter: 13, Escape: 27, ' ': 32 }[value] ?? value.charCodeAt(0);
-    const code = { Enter: 'Enter', Escape: 'Escape', ' ': 'Space' }[value] ?? `Digit${value}`;
-    window.dispatchEvent(new KeyboardEvent(type, { key: value, code, keyCode, which: keyCode, repeat, bubbles: true }));
-  };
-  const key = (value, repeat = false) => {
-    keyEvent('keydown', value, repeat);
-    step();
-    keyEvent('keyup', value);
-    step();
-  };
-  const objects = root => {
-    const result = [];
-    const visit = item => {
-      if (!item) return;
-      result.push(item);
-      if (Array.isArray(item.list)) item.list.forEach(visit);
-    };
-    if (root?.children?.list) root.children.list.forEach(visit);
-    else visit(root);
-    return result;
-  };
-  const visible = object => {
-    if (!object?.active || !object.visible || !object.scene?.sys.isActive()) return false;
-    for (let item = object; item; item = item.parentContainer) {
-      if (item.visible === false || item.alpha <= 0.01) return false;
-    }
-    return true;
-  };
-  const inCanvas = object => {
-    const b = object.getBounds();
-    return b.width > 0 && b.height > 0 && b.left >= -1 && b.top >= -1 && b.right <= 961 && b.bottom <= 541;
-  };
-  const heading = (root, texture, maxWidth = 960, maxHeight = 540) => {
-    const image = objects(root).find(item => item.name === texture);
-    check(`visual: visible, aspect-preserving ${texture}`, image instanceof Phaser.GameObjects.Image &&
-      image.texture.key === texture && visible(image) && inCanvas(image) &&
-      Math.abs(image.scaleX - image.scaleY) < 1e-6 &&
-      Math.abs(image.displayWidth / image.displayHeight - image.width / image.height) < 1e-6 &&
-      image.displayWidth <= maxWidth + 0.1 && image.displayHeight <= maxHeight + 0.1,
-    { type: image?.type, texture: image?.texture?.key, size: image && [image.displayWidth, image.displayHeight] });
-    seenHeadings.add(texture);
-    return image;
-  };
-  const button = (root, label) => {
-    const text = objects(root).find(item => item.text === label && item.parentContainer?.input?.enabled);
-    check(`input: rendered button ${label}`, !!text && visible(text) && inCanvas(text));
-    const bounds = text.parentContainer.getBounds();
-    click(bounds.centerX, bounds.centerY);
-  };
-  const capture = name => {
-    game.step(time, 0);
-    // Inspect actual rendered pixels as well as retaining the full PNG, not a DOM placeholder.
-    const probe = document.createElement('canvas');
-    probe.width = 96;
-    probe.height = 54;
-    const ctx = probe.getContext('2d', { willReadFrequently: true });
-    ctx.drawImage(game.canvas, 0, 0, 96, 54);
-    const pixels = ctx.getImageData(0, 0, 96, 54).data;
-    const colors = new Set();
-    let opaque = 0;
-    for (let i = 0; i < pixels.length; i += 4) {
-      colors.add((pixels[i] >> 3) * 1024 + (pixels[i + 1] >> 3) * 32 + (pixels[i + 2] >> 3));
-      if (pixels[i + 3] > 240) opaque++;
-    }
-    const png = game.canvas.toDataURL('image/png');
-    screenshots[`visual-${name}`] = png;
-    check(`snapshot: visual-${name} contains rendered canvas pixels`,
-      png.startsWith('data:image/png;base64,') && opaque > 96 * 54 * 0.9 && colors.size > 30,
-      { canvas: [game.canvas.width, game.canvas.height], colors: colors.size });
-  };
-  const start = (scene, data) => {
-    for (const active of game.scene.getScenes(true)) game.scene.stop(active.sys.settings.key);
-    game.scene.processQueue();
-    game.scene.start(scene, data);
-    game.scene.processQueue();
-    step(2);
-    return game.scene.keys[scene];
-  };
-  const fresh = (difficulty = 'normal') => {
-    state.resetRun(difficulty);
-    battle = start('Battle');
-    return battle;
-  };
-  const arena = () => {
-    fresh();
-    battle.beginWave();
-    battle.spawnQueue = [];
-    battle.spawnClock = -1e9;
-  };
-  const spawn = (type, x, y) => {
-    battle.spawnEnemy(type, { x, y });
-    return battle.enemies.at(-1);
-  };
-  const sparks = scene => objects(scene).filter(item => item.type === 'ParticleEmitter' && item.texture?.key === AssetKeys.Spark);
-  const rewardState = () => {
-    const s = state.getRunState();
-    return { baseHp: s.baseHp, baseMaxHp: s.baseMaxHp, baseDefense: s.baseDefense, gold: s.gold,
-      attackDamageBonus: s.attackDamageBonus, fireRateBonus: s.fireRateBonus, takenRewardIds: [...s.takenRewardIds] };
-  };
-  const expectedReward = (before, reward) => {
-    const after = { ...before, takenRewardIds: [...before.takenRewardIds, reward.id] };
-    const { kind, value } = reward.effect;
-    if (kind === 'baseHp') {
-      after.baseMaxHp += value;
-      after.baseHp = Math.min(after.baseMaxHp, after.baseHp + value);
-    } else {
-      const field = { damage: 'attackDamageBonus', speed: 'fireRateBonus', defense: 'baseDefense', gold: 'gold' }[kind];
-      after[field] += value;
-    }
-    return after;
-  };
-  const cards = () => battle.rewardPanel.root.list.filter(item => typeof item.getData('choose') === 'function');
   const watchMood = mood => {
     const source = audio.musicSource;
-    check(`audio: ${mood} scene uses its real looping buffer`, audio.mood === mood && audio.ctx?.state === 'running' &&
-      source instanceof AudioBufferSourceNode && source.loop && source.buffer === audio.musicBuffers.get(mood),
-    { mood: audio.mood, state: audio.ctx?.state, duration: source?.buffer?.duration });
-    if (!watchedSources.has(source)) {
-      const record = { mood, ended: false };
+    h.check(`audio: real scene mood ${mood}`, audio.mood === mood && audio.ctx?.state === 'running' &&
+      source instanceof AudioBufferSourceNode && source.loop && source.buffer === audio.musicBuffers.get(mood));
+    if (!watched.has(source)) {
+      const record = { mood, ended: false }; watched.set(source, record);
       const ended = () => { record.ended = true; };
-      source.addEventListener('ended', ended);
-      removers.push(() => source.removeEventListener('ended', ended));
-      watchedSources.set(source, record);
+      h.on(source, 'ended', ended);
     }
     audio.setMood(mood);
-    check(`audio: repeated ${mood} mood retains source`, audio.musicSource === source);
+    h.check(`audio: repeated ${mood} reuses source`, audio.musicSource === source);
   };
-
   try {
-    check('visual: live 960x540 Phaser game', !!game?.renderer && game.scale.gameSize.width === 960 && game.scale.gameSize.height === 540);
-    game.loop.stop();
-    Date.now = () => wall;
-    Math.random = () => {
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-      return seed / 4294967296;
-    };
-    Phaser.Math.RND.sow(['visual-checks']);
-    window.matchMedia = function (query) {
-      const media = originalMatchMedia.call(this, query);
-      if (!String(query).includes('prefers-reduced-motion')) return media;
-      return new Proxy(media, {
-        get(target, property) {
-          if (property === 'matches') return String(query).includes('no-preference') ? !reducedMotion : reducedMotion;
-          const value = Reflect.get(target, property, target);
-          return typeof value === 'function' ? value.bind(target) : value;
-        }
-      });
-    };
-    audio.setHidden(false);
-    audio.setMuted(false);
-    audio.setPaused(false);
-    // This direct call is intentionally within the CDP evaluation's user gesture.
-    audio.unlock();
-    await settle('audio: real AudioContext unlocks under CDP user gesture', () => audio.ctx?.state === 'running',
-      () => ({ state: audio.ctx?.state ?? 'missing', userActivation: navigator.userActivation?.isActive }));
-    check('audio: native context and independent ambience are live',
-      audio.ctx instanceof (window.AudioContext ?? window.webkitAudioContext) &&
-      audio.master instanceof GainNode && audio.musicGain instanceof GainNode &&
+    audio.setHidden(false); audio.setPaused(false); audio.setMuted(false); audio.unlock();
+    await h.wait('audio: CDP user gesture unlocks native AudioContext', () => audio.ctx?.state === 'running', 5000);
+    h.check('audio: music and ambience are native independent nodes', audio.master instanceof GainNode && audio.musicGain instanceof GainNode &&
       audio.ambienceSource instanceof AudioBufferSourceNode && audio.ambienceSource.loop && audio.birdTimer !== null);
-
-    for (const [name, texture] of Object.entries(TitleKeys)) {
-      const loaded = game.textures.exists(texture);
-      const source = loaded ? game.textures.get(texture).getSourceImage() : null;
-      check(`assets: ${name} title is a decoded image`, loaded && source instanceof HTMLImageElement &&
-        source.complete && source.naturalWidth > 0 && source.naturalHeight > 0,
-      { key: texture, size: source && [source.width, source.height] });
+    await h.preloadMaps();
+    for (const key of [...Object.values(TitleKeys), UiKeys.Cover, UiKeys.DifficultyEasy, UiKeys.DifficultyNormal, UiKeys.DifficultyHard,
+      ...MAP_IDS.flatMap(id => mapAssets(id).map(a => a.key))]) {
+      const exists = h.game.textures.exists(key);
+      const source = exists ? h.game.textures.get(key).getSourceImage() : null;
+      h.check(`assets: ${key} decoded from an actual image`, exists && source instanceof HTMLImageElement && source.complete && source.naturalWidth > 0 && source.naturalHeight > 0);
     }
-    check('assets: all nine distinct AI title keys are present', Object.keys(TitleKeys).length === 9 && new Set(Object.values(TitleKeys)).size === 9);
+    fitCheck(h);
+    state.resetRun('normal', 'forest');
+    const menu = h.start(SceneKeys.MainMenu); watchMood('menu');
+    const start = h.named(menu, 'start-run'), title = h.named(menu, TitleKeys.Game), cover = h.named(menu, 'menu-cover');
+    inspectButton(h, start);
+    h.check('title: only cover, brand art and start control', objects(menu).filter(item => visible(item) && item.input?.enabled).length === 1 &&
+      !objects(menu).some(item => visible(item) && item instanceof Phaser.GameObjects.Text) && title.getBounds().bottom < start.getBounds().top &&
+      cover.getBounds().left <= 0 && cover.getBounds().right >= 960 && cover.getBounds().top <= 0 && cover.getBounds().bottom >= 540);
+    h.capture('visual-title'); h.clickObject(start);
+    const difficulty = h.game.scene.keys[SceneKeys.Difficulty];
+    const cards = ['easy', 'normal', 'hard'].map(id => h.named(difficulty, `difficulty-${id}`));
+    h.check('difficulty: three equal, separated cards', cards.every(card => inCanvas(card) && card.width === cards[0].width && card.height === cards[0].height) &&
+      cards[0].getBounds().right < cards[1].getBounds().left && cards[1].getBounds().right < cards[2].getBounds().left);
+    inspectButton(h, h.named(difficulty, 'confirm-run'));
+    h.capture('visual-difficulty');
+    h.button(difficulty, '玩法说明');
+    const help = h.named(difficulty, 'help-panel');
+    const copy = objects(help).filter(o => typeof o.text === 'string').map(o => o.text).join('\n');
+    h.check('help: survival controls and all environment mechanisms explained', ['WASD', '自动', '空格', 'Boss', '护盾', '火堆', '倒计时'].every(word => copy.includes(word)));
+    h.key('Enter'); h.key('3');
+    h.check('help: modal blocks confirm and difficulty keys', h.game.scene.isActive(SceneKeys.Difficulty) && h.s.difficulty === 'normal');
+    h.capture('visual-help'); h.key('Escape');
+    h.check('help: ESC removes modal', !help.active);
 
-    state.resetRun('normal');
-    const menu = start('MainMenu');
-    watchMood('menu');
-    const menuTitle = heading(menu, TitleKeys.Game, 560, 150);
-    check('menu: title is centered above controls', menuTitle.x === 480 && menuTitle.y === 106 && menuTitle.getBounds().bottom < 198);
-    for (const [index, difficulty] of ['easy', 'normal', 'hard'].entries()) {
-      key(String(index + 1));
-      check(`menu: key ${index + 1} selects ${difficulty} and updates explanation`,
-        state.getRunState().difficulty === difficulty && menu.descriptionText.text === DIFFICULTY_CONFIGS[difficulty].description && visible(menu.descriptionText));
-    }
-    key('1', true);
-    check('menu: held/repeated difficulty key is ignored', state.getRunState().difficulty === 'hard');
-    key('2');
-    capture('menu');
-    click(480, 448);
-    step(15);
-    const help = menu.howto;
-    heading(help, TitleKeys.Help, 250, 62);
-    check('help: real instructions are legible within the canvas', objects(help).some(item =>
-      typeof item.text === 'string' && item.text.includes('Boss') && item.text.includes('1 / 2 / 3') && visible(item) && inCanvas(item)));
-    key('Enter');
-    key('3');
-    check('help: modal blocks menu Enter and difficulty shortcuts', game.scene.isActive('MainMenu') && menu.howto === help && state.getRunState().difficulty === 'normal');
-    capture('help');
-    key('Escape');
-    check('help: ESC destroys modal and unregisters its handler', menu.howto === null && menu.howtoKeys === null && !help.active);
-    key('Enter');
-    battle = game.scene.keys.Battle;
-    check('menu: Enter starts a fresh normal battle', game.scene.isActive('Battle') && state.getRunState().baseHp === DIFFICULTY_CONFIGS.normal.baseHp && !menu.menuKeys);
-    watchMood('battle');
-    battle.beginWave();
-    battle.spawnQueue = [];
-    battle.spawnClock = -1e9;
-    const marching = spawn('grunt', 690, 258);
-    spawn('runner', 805, 345);
-    spawn('grunt', 905, 185);
-    step(32);
-    capture('battle');
-
-    await settle('audio: normal music level settles', () => audio.musicGain.gain.value > 0.3);
-    const normalMusicLevel = audio.musicGain.gain.value;
-    const battleMusic = audio.musicSource;
-    click(912, 28);
-    step(15);
-    const pause = battle.pausePanel.root;
-    heading(pause, TitleKeys.Pause, 230, 60);
-    const frozen = JSON.stringify({ x: marching.x, elapsed: state.getRunState().elapsedMs, hp: state.getRunState().baseHp, cooldown: battle.skillRemaining });
-    step(45);
-    check('pause: real HUD pointer freezes simulation and blocks shooting', battle.paused && battle.pausePanel.visible && !battle.pointerHeld &&
-      frozen === JSON.stringify({ x: marching.x, elapsed: state.getRunState().elapsedMs, hp: state.getRunState().baseHp, cooldown: battle.skillRemaining }));
-    await settle('audio: pause lowers music without replacing its source', () => audio.paused && audio.musicSource === battleMusic && audio.musicGain.gain.value < normalMusicLevel / 2,
-      () => ({ paused: audio.paused, gain: audio.musicGain.gain.value }));
-    watchMood('battle');
-    capture('pause');
-    const muteBounds = battle.pausePanel.muteButton.container.getBounds();
-    click(muteBounds.centerX, muteBounds.centerY);
-    await settle('audio: pause mute silences master and all voices', () => audio.isMuted() && Math.abs(audio.master.gain.value) < 0.0001 && audio.voices.size === 0);
-    check('pause: mute label tracks actual audio state', objects(pause).some(item => item.text === '♪ 声音已静音' && visible(item)));
-    click(muteBounds.centerX, muteBounds.centerY);
-    await settle('audio: unmute restores master gain', () => !audio.isMuted() && audio.master.gain.value > 0.8);
-    key('Escape');
-    step(5);
-    check('pause: ESC resumes movement and destroys overlay', !battle.paused && !battle.pausePanel.visible && !pause.active && marching.x < JSON.parse(frozen).x);
-    await settle('audio: resume restores full music level', () => !audio.paused && audio.musicGain.gain.value > 0.3);
-    key('Escape');
-    step(15);
-    button(battle.pausePanel.root, '继续战斗');
-    check('pause: canvas continue button resumes without firing through', !battle.paused && !battle.pointerHeld);
-    click(806, 28);
-    check('battle: HUD mute is interactive and does not shoot', audio.isMuted() && !battle.pointerHeld && battle.projectiles.length === 0);
-    click(806, 28);
-    check('battle: HUD unmute is interactive', !audio.isMuted());
-
-    arena();
-    const victim = spawn('grunt', 600, 270);
-    spawn('grunt', 925, 420); // Keep the arena active while transient effects expire.
-    const playerSprite = battle.player.sprite;
-    battle.player.recoil();
-    step(3);
-    check('effects: recoil actually displaces the player sprite', playerSprite.x < -0.1);
-    step(12);
-    check('effects: recoil returns to its original position', Math.abs(playerSprite.x) < 0.001);
-    const beforeSpark = new Set(sparks(battle));
-    battle.hitSpark(victim.x, victim.y, true);
-    const hitBursts = sparks(battle).filter(item => !beforeSpark.has(item));
-    check('effects: critical hit emits living particles', hitBursts.length > 0 && hitBursts.every(item => item.getAliveParticleCount() > 0));
-    victim.takeDamage(1);
-    check('effects: nonfatal damage flashes the real enemy', victim.hp === victim.maxHp - 1 && victim.sprite.isTinted);
-    step(6);
-    check('effects: hit tint is cleared after its lifetime', !victim.sprite.isTinted);
-    const sprite = victim.sprite;
-    const oldScale = sprite.scaleX;
-    const beforeDeath = new Set(sparks(battle));
-    victim.takeDamage(victim.hp);
-    const deathBursts = sparks(battle).filter(item => !beforeDeath.has(item));
-    step(5);
-    check('effects: death shrinks/fades its sprite and emits particles', !victim.alive && victim.active &&
-      sprite.scaleX < oldScale && sprite.alpha < 1 && deathBursts.some(item => item.getAliveParticleCount() > 0));
-    step(35);
-    check('effects: hit/death bursts and corpse clean up', !victim.active && !battle.enemies.includes(victim) &&
-      [...hitBursts, ...deathBursts].every(item => !item.active && !objects(battle).includes(item)));
-
-    for (const digit of ['1', '2', '3']) {
-      arena();
-      state.damageBase(20);
-      battle.hud.refresh();
-      battle.waveCleared();
-      step(48);
-      watchMood('reward');
-      heading(battle.rewardPanel.root, TitleKeys.Reward, 320, 76);
-      const options = cards();
-      const ids = options.map(card => card.getData('rewardId'));
-      check(`rewards: key ${digit} round offers three real unique cards`, options.length === 3 && new Set(ids).size === 3 &&
-        ids.every(id => REWARD_CONFIGS.some(reward => reward.id === id)) && options.every(card => visible(card) && inCanvas(card)), { ids });
-      options.forEach((card, index) => {
-        const reward = REWARD_CONFIGS.find(item => item.id === ids[index]);
-        const preview = card.getByName('reward-preview');
-        const s = state.getRunState();
-        const { kind, value } = reward.effect;
-        const current = { baseHp: s.baseMaxHp, gold: s.gold, damage: PLAYER_CONFIG.baseDamage + s.attackDamageBonus,
-          speed: PLAYER_CONFIG.fireRate + s.fireRateBonus, defense: s.baseDefense }[kind];
-        const format = number => kind === 'speed' ? number.toFixed(1) : String(number);
-        const expectedPreview = `${format(current)} → ${format(current + value)}`;
-        check(`rewards: ${reward.id} has accurate visible preview and key ${index + 1}`, preview instanceof Phaser.GameObjects.Text &&
-          visible(preview) && inCanvas(preview) && preview.text.includes(expectedPreview) &&
-          objects(card).some(item => item.text === reward.title && visible(item)) &&
-          objects(card).some(item => item.text === String(index + 1) && visible(item)), { preview: preview?.text, expectedPreview });
-      });
-      if (digit === '1') capture('rewards');
-      const before = rewardState();
-      const elapsed = state.getRunState().elapsedMs;
-      key(digit, true);
-      check(`rewards: repeated ${digit} cannot select`, !battle.rewardPanel.locked && JSON.stringify(rewardState()) === JSON.stringify(before));
-      const existingVoices = new Set(audio.voices.keys());
-      const selected = REWARD_CONFIGS.find(item => item.id === ids[Number(digit) - 1]);
-      const expected = expectedReward(before, selected);
-      const root = battle.rewardPanel.root;
-      key(digit);
-      check(`rewards: ${digit} locks immediately but waits for selection animation`, battle.rewardPanel.locked && battle.rewardPanel.visible &&
-        JSON.stringify(rewardState()) === JSON.stringify(before) && state.getRunState().elapsedMs === elapsed);
-      key(digit === '3' ? '1' : '3');
-      click(options[0].x, options[0].y);
-      key('Escape');
-      step(22);
-      check(`rewards: ${digit} applies exactly its effect once despite competing inputs`,
-        JSON.stringify(rewardState()) === JSON.stringify(expected) && battle.waveIndex === 1 && battle.mode === 'break' &&
-        !battle.rewardPanel.visible && battle.rewardPanel.keyHandler === null && !root.active && !battle.pointerHeld,
-      { expected, actual: rewardState() });
-      const selectionVoices = [...audio.voices.keys()].filter(source => !existingVoices.has(source));
-      check(`audio: successful reward ${digit} plays once, not once per competing input`, selectionVoices.length === 4 &&
-        selectionVoices.every(source => source instanceof OscillatorNode && source.context === audio.ctx));
+    for (const [index, mapId] of MAP_IDS.entries()) {
+      if (index > 0) { h.start(SceneKeys.MainMenu); h.key('Enter'); }
+      h.key('2');
+      await h.loadFrom(() => h.key('Enter'), mapId, 'normal', `visual-loading-${mapId}`);
+      const b = h.battle; b.beginWave(); b.spawnClock = -1e9;
       watchMood('battle');
-      const toast = battle.hud.upgradeToast;
-      heading(toast, TitleKeys.Upgrade);
-      check(`upgrade: ${selected.id} is shown in the actual HUD toast`, visible(toast) &&
-        objects(toast).some(item => typeof item.text === 'string' && item.text.includes(selected.title) && visible(item)));
-      if (digit === '1') {
-        capture('upgrade');
-        step(55);
-        check('upgrade: toast remains visible before its 2600ms expiry', battle.hud.upgradeToast === toast && visible(toast));
-        step(125);
-        check('upgrade: toast and its children are destroyed after expiry', battle.hud.upgradeToast === null && !toast.active);
-      }
-    }
-    for (const dismiss of ['blank', 'Escape']) {
-      arena();
-      battle.waveCleared();
-      step(48);
-      const root = battle.rewardPanel.root;
-      const before = rewardState();
-      if (dismiss === 'blank') click(16, 270);
-      else key('Escape');
-      check(`rewards: ${dismiss} skips without award, pause or firing through`, !battle.rewardPanel.visible && !root.active &&
-        battle.waveIndex === 1 && battle.mode === 'break' && !battle.paused && !battle.pointerHeld &&
-        JSON.stringify(rewardState()) === JSON.stringify(before));
-      key('1');
-      step(15);
-      check(`rewards: ${dismiss} leaves no stale selection callback`, JSON.stringify(rewardState()) === JSON.stringify(before) && battle.waveIndex === 1);
+      h.spawn('grunt', 750, 240); h.spawn('runner', 850, 380);
+      state.addShield(30); state.setHaste(8000); h.ms(800);
+      inspectHud(h); h.capture(`visual-battle-${mapId}`);
+      b.clearField(); b.spawnClock = -1e9;
+      h.ms(ENVIRONMENT_CONFIG[mapId].calmMs + 1);
+      h.capture(`visual-${mapId}-warning`);
+      h.ms(b.environment.remainingMs + 1);
+      h.capture(`visual-${mapId}-active`);
     }
 
-    fresh();
-    battle.waveIndex = 4;
-    battle.beginWave();
-    battle.spawnQueue = [];
-    battle.spawnClock = -1e9;
-    const boss = spawn('boss', 760, 305);
-    step(30);
+    let b = h.arena(); b.fireClock = 1e9;
+    const victim = h.spawn('grunt', 650, 320, true);
+    const playerPosition = [b.player.x, b.player.y];
+    b.player.recoil(); h.ms(50);
+    h.check('effects: recoil affects only child art, never world coordinates', Math.abs(b.player.sprite.x) > 0.1 &&
+      b.player.x === playerPosition[0] && b.player.y === playerPosition[1]);
+    h.ms(150);
+    h.check('effects: recoil returns to origin', Math.abs(b.player.sprite.x) < 0.001);
+    b.hitSpark(victim.x, victim.y, true); victim.takeDamage(1);
+    h.check('effects: native hit particles and tint are present', sparks(b).some(p => p.getAliveParticleCount() > 0) && victim.sprite.isTinted);
+    h.ms(100);
+    h.check('effects: hit tint expires by simulation', !victim.sprite.isTinted);
+    victim.takeDamage(victim.hp);
+    const transient = sparks(b); h.ms(750);
+    h.check('effects: corpse and all hit/death emitters are disposed', !victim.active && !b.enemies.includes(victim) && transient.every(p => !p.active));
+
+    b = h.arena('normal', 'polar'); b.fireClock = 1e9;
+    b.player.setPosition(480, 240);
+    const items = ['heal', 'haste', 'shield'].map((kind, i) => h.pickup(kind, 330 + i * 150, 335));
+    const plain = canvasPixels(h);
+    // Compare each native rendered pickup against its actual snowy background, not a mock DOM label.
+    items.forEach(p => p.setVisible(false)); const backdrop = canvasPixels(h); items.forEach(p => p.setVisible(true));
+    const pickupContrast = items.map(item => {
+      const points = [[16, 0], [-16, 0], [0, 16], [0, -16]];
+      const ratios = points.map(([dx, dy]) => contrast(luminance(sample(plain, item.x + dx, item.y + dy)), luminance(sample(backdrop, item.x + dx, item.y + dy))));
+      h.check(`polar: ${item.kind} has visible backing, icon and readable label`, Math.max(...ratios) > 1.4 &&
+        objects(item).some(o => o instanceof Phaser.GameObjects.Text && visible(o) && inCanvas(o)) &&
+        objects(item).some(o => o instanceof Phaser.GameObjects.Image && visible(o)), { sampleContrast: ratios });
+      return { kind: item.kind, ratios };
+    });
+    const noShield = canvasPixels(h); state.addShield(60); h.step(1, 0); const withShield = canvasPixels(h);
+    const px = b.player.x + PLAYER_CONFIG.radius + 7, py = b.player.y;
+    h.check('polar: shield ring changes actual snow pixels', contrast(luminance(sample(noShield, px, py)), luminance(sample(withShield, px, py))) > 1.4);
+    inspectHud(h); h.capture('visual-polar-pickups-shield');
+    h.pickup('haste'); h.step();
+    h.check('HUD: haste and effective rate match pickup state', h.named(b, 'haste-status').text.includes('1.5') &&
+      objects(b.hud.root).some(o => typeof o.text === 'string' && o.text.includes(`${state.getEffectiveFireRate().toFixed(1)} 发/秒`)));
+    h.capture('visual-polar-haste');
+
+    await h.wait('audio: full battle music level settles', () => audio.musicGain.gain.value > 0.3, 5000);
+    const music = audio.musicSource;
+    h.button(b.hud.root, '暂停 / ESC'); h.ms(250);
+    inspectButton(h, objects(b.pausePanel.root).find(o => o.getData?.('label') === '继续冒险'));
+    await h.wait('audio: pause lowers gain without replacing source', () => audio.paused && audio.musicSource === music && audio.musicGain.gain.value < 0.15, 5000);
+    h.capture('visual-pause');
+    h.clickObject(b.pausePanel.muteButton.container);
+    h.check('audio: pause mute works through real UI', audio.isMuted() && audio.master.gain.value === 0);
+    h.clickObject(b.pausePanel.muteButton.container);
+    h.button(b.pausePanel.root, '继续冒险');
+    await h.wait('audio: continue restores music', () => !audio.paused && audio.musicGain.gain.value > 0.3, 5000);
+
+    b = h.arena(); b.endSurvival(); h.ms(800); watchMood('reward');
+    h.capture('visual-rewards'); h.key('1'); h.ms(250);
+    h.check('visual: permanent upgrade appears in HUD', h.s.takenRewardIds.length === 1 && !!b.hud.upgradeToast);
+    h.capture('visual-upgrade'); watchMood('battle');
+    state.setCurrentWave(4); b.beginWave(); b.endSurvival();
+    h.capture('visual-boss-intro');
+    await h.until('visual: Boss is truly in boss phase', () => h.s.phase === 'boss', BOSS_CONFIG.introMs + 100);
     watchMood('boss');
-    heading(battle.hud.banner, TitleKeys.Boss);
-    boss.takeDamage(Math.floor(boss.maxHp / 4));
-    step(6);
-    check('boss: live HUD health follows actual boss damage', boss.alive && battle.hud.bossRoot.visible &&
-      visible(battle.hud.bossHpText) && battle.hud.bossHpText.text.includes(`${boss.hp} / ${boss.maxHp}`),
-    { hp: boss.hp, maxHp: boss.maxHp, label: battle.hud.bossHpText.text });
-    const bossFill = battle.hud.bossBar.container.list.find(item => item.isCropped);
-    check('boss: health bar crop reflects damaged HP', !!bossFill &&
-      Math.abs(bossFill._crop.width / bossFill.width - boss.hp / boss.maxHp) < 0.01);
-    capture('boss');
-    localStorage.removeItem('qoder-defense-best'); // Guarantee a real record heading; restored below.
-    const lethal = new Projectile(battle, boss.x, boss.y, boss.maxHp);
-    lethal.launch(0, 0);
-    battle.projectiles.push(lethal);
-    battle.stepProjectiles(0);
-    step(120);
-    let result = game.scene.keys.Result;
-    check('victory: actual boss death transitions into a winning result', game.scene.isActive('Result') && result.summary.win &&
-      result.summary.wave === 4 && result.summary.kills === 1 && result.summary.gold === boss.goldReward);
-    watchMood('victory');
-    heading(result, TitleKeys.Victory, 310, 82);
-    heading(result, TitleKeys.Record, 105, 40);
-    const victorySummary = { ...result.summary, takenRewardIds: [...result.summary.takenRewardIds] };
-    const celebrations = sparks(result);
-    check('victory: real celebration particles are alive', celebrations.some(item => item.getAliveParticleCount() > 0));
-    capture('victory');
-    step(105);
-    check('victory: celebration emitters expire instead of accumulating', celebrations.every(item => !item.active));
-    key('Escape');
-    check('result: ESC returns to menu and removes result key handlers', game.scene.isActive('MainMenu') &&
-      result.input.keyboard.listenerCount('keydown-ESC') === 0 && result.input.keyboard.listenerCount('keydown-ENTER') === 0);
-    watchMood('menu');
+    const boss = b.enemies.find(e => e.stats.type === 'boss');
+    b.fireClock = 1e9; h.ms(750); boss.takeDamage(1); h.step();
+    h.check('boss: live HP bar reflects entity', b.hud.bossRoot.visible && b.hud.bossHpText.text.includes(`${boss.hp} / ${boss.maxHp}`));
+    inspectHud(h); h.capture('visual-boss');
+    const recordKey = recordStorageKey();
+    const legacy = JSON.stringify({ difficulty: 'hard', kills: 999999, elapsedMs: 1, wins: 99 });
+    localStorage.setItem('qoder-defense-best', legacy); localStorage.removeItem(recordKey);
+    h.check('record: old defense record is ignored', loadBest() === null);
+    h.arrow(boss.x, boss.y, boss.maxHp); b.stepProjectiles(0);
+    await h.until('visual: real Boss death reaches victory', () => h.game.scene.isActive(SceneKeys.Result), 1800);
+    watchMood('victory'); h.capture('visual-victory');
+    h.check('record: new survival snapshot persists without overwriting legacy', loadBest()?.mapId === h.s.mapId && loadBest()?.difficulty === h.s.difficulty &&
+      localStorage.getItem('qoder-defense-best') === legacy);
+    h.key('Escape'); watchMood('menu');
+    b = h.arena(); b.fireClock = 1e9; state.damagePlayer(h.s.playerHp - 1);
+    h.spawn('grunt', b.player.x + 10, b.player.y, true);
+    await h.until('visual: actual attack reaches defeat', () => h.game.scene.isActive(SceneKeys.Result), 2500);
+    watchMood('defeat'); h.capture('visual-defeat');
 
-    arena();
-    state.damageBase(state.getRunState().baseHp - 1);
-    spawn('grunt', BASE_LINE_X, 270);
-    step(100);
-    result = game.scene.keys.Result;
-    check('defeat: fatal contact transitions into a losing result', game.scene.isActive('Result') && !result.summary.win && state.getRunState().baseHp === 0);
-    watchMood('defeat');
-    heading(result, TitleKeys.Defeat, 310, 82);
-    capture('defeat');
-    key('Enter');
-    battle = game.scene.keys.Battle;
-    check('result: Enter restarts with fresh state and one input handler', game.scene.isActive('Battle') &&
-      state.getRunState().baseHp === 100 && state.getRunState().takenRewardIds.length === 0 &&
-      battle.input.keyboard.listenerCount('keydown-ESC') === 1 && result.input.keyboard.listenerCount('keydown-ENTER') === 0);
-    watchMood('battle');
-
-    reducedMotion = true;
-    arena();
-    const reducedBoss = spawn('boss', 900, 400);
-    const reducedEnemy = spawn('grunt', 790, 160);
-    const reducedSprite = battle.player.sprite;
-    const stationary = { x: reducedSprite.x, scaleX: reducedSprite.scaleX, scaleY: reducedSprite.scaleY };
-    const enemyScale = [reducedEnemy.sprite.scaleX, reducedEnemy.sprite.scaleY];
-    battle.player.recoil();
-    battle.hitSpark(700, 230, true);
-    key(' ');
-    check('reduced motion: skill still fires real projectiles', battle.projectiles.length === PLAYER_CONFIG.skillArrows && battle.skillRemaining > 0);
-    let quiet = true;
-    for (let frame = 0; frame < 12; frame++) {
-      step();
-      quiet &&= !battle.cameras.main.shakeEffect.isRunning && !battle.cameras.main.flashEffect.isRunning && sparks(battle).length === 0 &&
-        reducedSprite.x === stationary.x && reducedSprite.scaleX === stationary.scaleX && reducedSprite.scaleY === stationary.scaleY &&
-        reducedEnemy.sprite.scaleX === enemyScale[0] && reducedEnemy.sprite.scaleY === enemyScale[1];
-    }
-    check('reduced motion: boss, skill, hit and recoil cause no shakes, scales or bursts', quiet);
-    reducedEnemy.takeDamage(reducedEnemy.maxHp);
-    let deathQuiet = sparks(battle).length === 0;
-    for (let frame = 0; frame < 36; frame++) {
-      if (reducedEnemy.active) deathQuiet &&= reducedEnemy.sprite.scaleX === enemyScale[0] && reducedEnemy.sprite.scaleY === enemyScale[1];
-      step();
-      deathQuiet &&= sparks(battle).length === 0;
-    }
-    check('reduced motion: death cleans up without shrink or particles', deathQuiet && !reducedEnemy.active && reducedBoss.alive);
-    key('Escape');
-    check('reduced motion: pause appears at full scale and opacity', battle.pausePanel.root.scaleX === 1 && battle.pausePanel.root.scaleY === 1 && battle.pausePanel.root.alpha === 1);
-    key('Escape');
-    arena();
-    battle.waveCleared();
-    const reducedCards = cards();
-    check('reduced motion: rewards are immediately readable at full scale', reducedCards.length === 3 &&
-      reducedCards.every(card => card.alpha === 1 && card.scaleX === 1 && card.scaleY === 1));
-    heading(battle.rewardPanel.root, TitleKeys.Reward, 320, 76);
-    game.step(time, 0);
-    mouse('mousemove', reducedCards[2].x, reducedCards[2].y, 0);
-    step(2);
-    check('reduced motion: card hover does not enlarge it', reducedCards[2].scaleX === 1 && reducedCards[2].scaleY === 1);
-    capture('reduced-motion');
-    const reducedBefore = rewardState();
-    const reducedReward = REWARD_CONFIGS.find(item => item.id === reducedCards[2].getData('rewardId'));
-    keyEvent('keydown', '3');
-    check('reduced motion: keyboard selection applies immediately without 180ms delay', battle.mode === 'break' &&
-      !battle.rewardPanel.visible && JSON.stringify(rewardState()) === JSON.stringify(expectedReward(reducedBefore, reducedReward)));
-    keyEvent('keyup', '3');
-    key('1');
-    check('reduced motion: rapid follow-up key cannot award twice', state.getRunState().takenRewardIds.join() === reducedReward.id);
-    heading(battle.hud.upgradeToast, TitleKeys.Upgrade);
-    const reducedResult = start('Result', victorySummary);
-    check('reduced motion: victory omits celebration bursts but keeps its art', sparks(reducedResult).length === 0);
-    heading(reducedResult, TitleKeys.Victory, 310, 82);
-
-    const waveformEvidence = [];
-    for (const mood of ['menu', 'battle', 'boss', 'reward', 'victory', 'defeat']) {
-      const buffer = audio.musicBuffers.get(mood);
-      check(`audio: ${mood} has a native stereo PCM loop`, buffer instanceof AudioBuffer && buffer.numberOfChannels === 2 && buffer.duration > 1);
-      let peak = 0, energy = 0, stereoDifference = 0, finite = true, positive = false, negative = false, hash = 2166136261;
-      const left = buffer.getChannelData(0), right = buffer.getChannelData(1);
-      for (let i = 0; i < left.length; i++) {
-        const l = left[i], r = right[i];
-        finite &&= Number.isFinite(l) && Number.isFinite(r);
-        peak = Math.max(peak, Math.abs(l), Math.abs(r));
-        energy += l * l + r * r;
-        stereoDifference += Math.abs(l - r);
-        positive ||= l > 0.001;
-        negative ||= l < -0.001;
-        hash = Math.imul(hash ^ Math.round(l * 1e6), 16777619) >>> 0;
+    h.reduced(true);
+    h.check('reduced motion: matchMedia retains native methods', window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: no-preference)').matches && typeof window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener === 'function');
+    for (const mapId of MAP_IDS) {
+      b = h.arena('normal', mapId); b.fireClock = 1e9;
+      h.ms(ENVIRONMENT_CONFIG[mapId].calmMs + 1);
+      const mapWorld = h.named(b, `map-world-${mapId}`);
+      h.check(`reduced/${mapId}: static hazard geometry and countdown survive`, b.mapRenderer.graphics.commandBuffer.length > 0 &&
+        objects(mapWorld).some(o => o instanceof Phaser.GameObjects.Text && visible(o) && /预警/.test(o.text)));
+      const enemy = h.spawn('grunt', 850, 220, true);
+      b.player.recoil(); b.hitSpark(400, 240, true); h.key(' ');
+      h.check(`reduced/${mapId}: skill still creates real radial arrows`, h.s.skillRemainingMs > 0 && b.projectiles.length === PLAYER_CONFIG.skillArrows,
+        { phase: h.s.phase, paused: b.paused, skillRemainingMs: h.s.skillRemainingMs, projectiles: b.projectiles.length, requested: b.skillRequested,
+          playerHp: h.s.playerHp, frozenMs: b.player.cold.frozenMs });
+      const scale = [enemy.sprite.scaleX, enemy.sprite.scaleY];
+      let quiet = true;
+      for (let i = 0; i < 10; i++) {
+        h.step(); quiet &&= !b.cameras.main.shakeEffect.isRunning && !b.cameras.main.flashEffect.isRunning && sparks(b).length === 0 &&
+          b.player.sprite.x === 0 && b.player.sprite.y === 0 && enemy.sprite.scaleX === scale[0] && enemy.sprite.scaleY === scale[1];
       }
-      const rms = Math.sqrt(energy / (left.length * 2));
-      const evidence = { mood, frames: buffer.length, duration: buffer.duration, sampleRate: buffer.sampleRate, peak, rms, hash };
-      waveformEvidence.push(evidence);
-      check(`audio: ${mood} waveform is finite, non-silent, stereo and unclipped`, finite && positive && negative &&
-        peak > 0.01 && peak <= 0.83 && rms > 0.001 && stereoDifference / left.length > 0.0001, evidence);
+      h.check(`reduced/${mapId}: no camera shake, recoil, pulse or particle bursts`, quiet);
+      h.capture(`visual-reduced-${mapId}`);
     }
-    check('audio: all six generated music loops have distinct PCM', new Set(waveformEvidence.map(item => item.hash)).size === 6,
-      { scope: 'Waveform and lifecycle only; headless execution cannot verify auditory quality.', loops: waveformEvidence });
-    await settle('audio: every replaced music source has actually ended', () =>
-      [...watchedSources].every(([source, record]) => source === audio.musicSource || record.ended),
-    () => ({ pendingMoods: [...watchedSources].filter(([source, record]) => source !== audio.musicSource && !record.ended).map(([, record]) => record.mood) }));
-    const voicesBefore = new Set(audio.voices.keys());
-    audio.play('reward');
-    const sound = [...audio.voices.keys()].filter(source => !voicesBefore.has(source));
-    check('audio: reward cue schedules real finite voices', sound.length === 4 && sound.every(source => source instanceof OscillatorNode));
-    await settle('audio: completed reward voices release their nodes', () => sound.every(source => !audio.voices.has(source)));
-    const retainedMusic = audio.musicSource;
-    const retainedAmbience = audio.ambienceSource;
-    audio.setHidden(true);
-    await settle('audio: hidden suspends context, mutes and clears voices/timer', () => audio.ctx.state === 'suspended' &&
-      audio.master.gain.value === 0 && audio.voices.size === 0 && audio.birdTimer === null,
-    () => ({ state: audio.ctx.state, hidden: audio.hidden, gain: audio.master.gain.value, voices: audio.voices.size, birdTimer: audio.birdTimer }));
-    audio.setHidden(false);
-    await settle('audio: visible resumes real context without duplicating loops', () => audio.ctx.state === 'running' &&
-      audio.master.gain.value > 0.8 && audio.musicSource === retainedMusic && audio.ambienceSource === retainedAmbience && audio.birdTimer !== null);
-    check('visual: all nine title images appeared in real scenes', Object.values(TitleKeys).every(texture => seenHeadings.has(texture)));
-    const required = ['menu', 'help', 'battle', 'pause', 'rewards', 'upgrade', 'boss', 'victory', 'defeat', 'reduced-motion'];
-    check('visual: all ten required snapshots are distinct', required.every(name => screenshots[`visual-${name}`]) &&
-      new Set(required.map(name => screenshots[`visual-${name}`])).size === required.length);
-    return { checks, screenshots };
-  } catch (error) {
-    if (checks.at(-1)?.pass !== false) checks.push({ name: 'visual: unexpected browser exception', pass: false, error: error?.stack ?? String(error) });
-    throw error;
-  } finally {
-    removers.forEach(remove => remove());
-    Date.now = originalNow;
-    Math.random = originalRandom;
-    Phaser.Math.RND.state(rngState);
-    if (matchMediaDescriptor) Object.defineProperty(window, 'matchMedia', matchMediaDescriptor);
-    else delete window.matchMedia;
-    audio.setMuted(originalAudio.muted);
-    audio.setPaused(originalAudio.paused);
-    audio.setHidden(originalAudio.hidden);
-    for (const [key, value] of savedStorage) {
-      if (value === null) localStorage.removeItem(key);
-      else localStorage.setItem(key, value);
-    }
-    if (game?.renderer) game.step(time, 0);
-    if (wasRunning) game.loop.start(loopCallback);
-  }
+    b.endSurvival();
+    const reducedCards = objects(b.rewardPanel.root).filter(o => typeof o.getData?.('choose') === 'function');
+    h.check('reduced: rewards immediately readable at full scale', reducedCards.length === 3 && reducedCards.every(c => c.alpha === 1 && c.scaleX === 1 && c.scaleY === 1));
+    h.capture('visual-reduced-reward');
+    h.keyEvent('keydown', '3');
+    h.check('reduced: choice commits without animated delay', h.s.phase === 'prepare' && h.s.takenRewardIds.length === 1 && !b.rewardPanel.visible);
+    h.keyEvent('keyup', '3'); h.reduced(false);
+
+    const pcm = await audioChecks(h, watchMood, watched);
+    h.check('titles: every registered art title appeared in a real scene', Object.values(TitleKeys).every(key => seen.has(key)),
+      { seen: [...seen], missing: Object.values(TitleKeys).filter(key => !seen.has(key)) });
+    h.check('snapshots: all captured scene images are distinct', new Set(Object.values(h.screenshots)).size === Object.keys(h.screenshots).length);
+    return { suite: 'survival-visual-audio', checks: h.checks, screenshots: h.screenshots, captures: h.captures, pcm, pickupContrast,
+      coverage: ['title-difficulty-three-map-loading', 'HUD-layout-live-state', 'all-registered-art-headings', 'snow-pickup-shield-pixels',
+        'reduced-motion-static-hazards', 'six-mood-native-PCM', 'mute-hidden-resume-dispose'],
+      limitations: ['Pixel/geometry checks are not a human review of readability or AI image text.', 'Native PCM checks do not verify subjective auditory quality.'] };
+  } catch (error) { h.exception(error); throw error; }
+  finally { h.dispose(); }
+}
+
+/** Additional real viewport pass; no duplicate audio or five-minute soak. */
+export async function runViewportChecks() {
+  const h = createHarness('viewport'), seen = new Set();
+  try {
+    await realDelay(50); fitCheck(h);
+    h.start(SceneKeys.MainMenu); inspectPresentation(h, h.game.scene.keys[SceneKeys.MainMenu], seen); h.capture('viewport-960-title');
+    h.key('Enter'); inspectPresentation(h, h.game.scene.keys[SceneKeys.Difficulty], seen); h.capture('viewport-960-difficulty');
+    await h.preloadMaps();
+    h.arena('normal', 'polar'); state.addShield(30); h.step(); inspectHud(h);
+    inspectPresentation(h, h.battle, seen); h.capture('viewport-960-polar');
+    return { suite: 'survival-fit-viewport', checks: h.checks, screenshots: h.screenshots, captures: h.captures };
+  } catch (error) { h.exception(error); throw error; }
+  finally { h.dispose(); }
 }

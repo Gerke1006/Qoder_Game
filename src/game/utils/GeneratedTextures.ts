@@ -22,6 +22,7 @@ function mulberry32(seed: number): () => number {
 type Draw = (g: Phaser.GameObjects.Graphics) => void;
 
 function bake(scene: Phaser.Scene, key: string, w: number, h: number, draw: Draw): void {
+  if (scene.textures.exists(key)) return;
   const g = scene.make.graphics({ x: 0, y: 0 }, false);
   draw(g);
   g.generateTexture(key, w, h);

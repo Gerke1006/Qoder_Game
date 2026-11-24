@@ -1,4 +1,8 @@
 {
+  "schemaVersion": 1,
+  "status": "legacy-reference",
+  "currentManifest": "../maps/artwork.json",
+  "note": "本文件保留首版标题素材来源；当前生存版新增标题及最终处理记录以 maps/artwork.json 为准，game-v1.png 仍作为品牌字使用。",
   "generator": "ImageGen",
   "promptSummary": "精确简体中文，横排手绘奇幻美术字；羊皮纸与古金字面、木刻棕色描边、林叶装饰；绿底色强调成长与胜利，铜红强调失败、紫色强调首领；正面可读轮廓，纯洋红背景方便去底，无额外文字或水印。",
   "assets": [

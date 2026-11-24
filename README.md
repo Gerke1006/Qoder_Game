@@ -1,149 +1,105 @@
-# Roguelite 波次防守（Qoder_Game）
+# 林地守卫战
 
-面向 2026 Qoder 高校创造力大赛的 2D Roguelite 波次防守游戏，由三名成员协作开发。
+面向 2026 Qoder 高校创造力大赛的 2D Roguelite 限时生存游戏，使用 TypeScript、Phaser 3 与 Vite 构建。玩家在随机地图中自由移动、自动攻击，完成五回合生存试炼并击败当前地图的首领。
 
-玩家守护基地，逐波抵御来袭敌人；每波结束后从随机奖励中选择一项强化，构建本局独特打法，失败后从头再来。
+## 玩法
 
-当前仓库处于**工程初始化阶段**：五个场景可以完整跑通，架构与数据配置已就位，战斗玩法尚未开发。
+- 流程：公共预加载 → 极简首页 → 难度选择 → 本局随机地图加载 → 战斗 → 结算。
+- 操作：`WASD` / 方向键移动，自动瞄准最近敌人；`空格` 释放环形箭雨；`Esc` 暂停，奖励阶段可按 `Esc` 跳过。
+- 难度：轻松、标准、困难；分别调整玩家生命、敌人生命与移动速度。
+- 回合：`45 / 50 / 55 / 60 / 60` 秒，共五轮；每轮结束清场，前四轮提供三项永久强化，随后进入首领试炼。
+- 战斗：防御先于护盾吸收伤害，生命归零立即结算；同一模拟步内玩家死亡优先于拾取和击杀。
+- 地图：翠影林地（荆棘减速）、熔火裂谷（预警锁定喷发圈）、凛冬雪原（寒风暴露、冻结与火堆）。
+- 拾取：有效击杀有 25% 概率掉落生命恢复、护盾或急速；满状态不浪费，地面最多同时存在 32 个，15 秒未拾取会消失。
+- 首领：追击、前摇提示、近战伤害与有数量上限的召唤；本局地图和难度保持不变。
 
 ## 技术栈
 
-| 用途 | 选型 | 版本 |
-| --- | --- | --- |
-| 开发语言 | TypeScript | ^5.9 |
-| 2D 游戏框架 | Phaser 3 | ^3.90 |
-| 构建 / 开发服务器 | Vite | ^8.3 |
-| 入口与样式 | HTML5 + CSS | — |
-| 版本控制 | Git | — |
+| 用途 | 选型 |
+| --- | --- |
+| 语言 | TypeScript ^5.9 |
+| 游戏框架 | Phaser 3 ^3.90 |
+| 开发与构建 | Vite ^8.3 |
+| 测试 | Node 内置测试运行器 + 原生 CDP 浏览器脚本 |
 
-说明：npm 上 `phaser` 的 `latest` 已经是 Phaser 4，本项目通过 `^3.90.0` 显式锁定 Phaser 3，请勿直接升级到 Phaser 4。
-
-无后端、无数据库、无登录，产物是纯静态站点，可直接部署到 Qoder Sites。
-
-## 目录结构
-
-```text
-.
-├── public/assets/            # 静态素材（Vite 原样拷贝到站点根目录）
-│   ├── images/
-│   ├── audio/
-│   └── fonts/
-├── src/
-│   ├── main.ts               # 应用入口：引样式 + new Phaser.Game
-│   ├── styles/main.css       # 页面级样式（画布居中与铺满）
-│   └── game/
-│       ├── config/gameConfig.ts      # Phaser 配置与场景注册表
-│       ├── scenes/                   # Boot / Preload / MainMenu / Battle / Result
-│       ├── entities/                 # Player / Enemy / Boss / Projectile
-│       ├── systems/                  # Combat / Wave / Reward / Upgrade
-│       ├── state/GameState.ts        # 一局游戏的共享运行状态
-│       ├── data/                     # EnemyConfig / WaveConfig / RewardConfig
-│       ├── ui/                       # HUD / RewardPanel / UpgradePanel / Button
-│       ├── types/index.ts            # 公共类型 + 场景 key + 资源 key
-│       └── utils/                    # 占位纹理生成、资源路径等通用函数
-├── index.html
-├── vite.config.ts
-├── tsconfig.json
-└── package.json
-```
+项目显式锁定 Phaser 3，请勿直接升级到 Phaser 4。没有后端、数据库、登录或新增第三方运行依赖，构建产物为纯静态站点。全部游戏美术为项目内原创生成素材，没有下载网络游戏素材。
 
 ## 本地开发
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173/
+npm run dev
 ```
+
+生产构建与预览：
 
 ```bash
-npm run build      # 先 tsc --noEmit 全量类型检查，再产出 dist/
-npm run preview    # 本地起静态服务器验证 dist/ 产物
+npm run build      # tsc --noEmit + vite build，输出 dist/
+npm run preview
 ```
 
-`npm run dev` 时会在浏览器挂上 `window.game`（Phaser 实例），可直接在控制台排查场景与状态；该句柄不会出现在 `npm run build` 的产物里。
+开发环境会暴露 `window.game` 供调试；生产构建不会暴露该句柄。
 
-## 模块职责
+## 验证
 
-### 场景（scenes/）
+```bash
+npm test           # 纯规则测试
+npm run test:combat # 真实浏览器战斗、视觉与窗口尺寸回归
+node scripts/prepare-survival-assets.mjs check
+```
 
-| 场景 | 职责 |
-| --- | --- |
-| `BootScene` | 游戏唯一入口，只做全局一次性初始化，立刻转入 Preload |
-| `PreloadScene` | 所有外部资源的唯一加载入口；无正式素材时生成占位纹理 |
-| `MainMenuScene` | 标题 + 开始游戏；开局前重置一局状态 |
-| `BattleScene` | 玩法主场景。目前只有场地、实体占位、HUD 与调试用结算入口 |
-| `ResultScene` | 结算展示与返回主菜单；只读状态，不产生玩法副作用 |
+浏览器脚本会优先使用 `BROWSER_PATH`，否则查找本机 Chrome / Edge。战斗回归覆盖真实资源加载、冷/热缓存、失败重试与取消、三地图三难度、目标选择、伤害、技能、环境、拾取、暂停、重启、完整通关和自然死亡。正常速度实玩与生产验收可分别运行：
 
-场景之间只用 `SceneKeys` 互相引用，`gameConfig.ts` 集中注册，切换一律走 `this.scene.start()`。
+```bash
+node scripts/check-play.mjs forest
+node scripts/check-play.mjs volcano
+node scripts/check-play.mjs polar
+node scripts/check-play.mjs production
+```
 
-### 实体（entities/）
+报告与截图写入 `validation/`。加速模拟用于验证规则和边界，不等同于人工平衡性测试；正常速度实玩报告用于补充完整流程证据。
 
-只做"这个对象长什么样、有多少血"。数值来自 `data/EnemyConfig`，不在实体里写死。`Boss extends Enemy`，差异只有纹理与后续技能。`Projectile` 只负责飞行与越界自毁，命中判定不属于它。
+## 目录结构
 
-### 系统（systems/）
+```text
+.
+├── public/assets/images/   # 原创地图、标题、封面与 UI 素材
+├── src/game/
+│   ├── config/             # Phaser 配置与场景注册
+│   ├── scenes/             # Boot / Preload / MainMenu / Difficulty / RunLoading / Battle / Result
+│   ├── entities/           # Player / Enemy / Boss / Projectile / Pickup
+│   ├── systems/            # Combat / Wave / Environment / Pickup / Reward / Upgrade / Audio
+│   ├── state/GameState.ts  # 一局运行的唯一共享状态
+│   ├── data/               # 地图、敌人、玩家、回合、难度、奖励与拾取配置
+│   ├── ui/                 # HUD、地图、奖励、暂停、帮助、加载与主题组件
+│   ├── types/              # 公共类型与资源/场景 key
+│   └── utils/              # 几何、资源路径、纪录存储等
+├── scripts/                # 规则测试、浏览器回归、实玩与素材处理脚本
+├── validation/             # 验证报告和截图
+└── dist/                   # 生产构建产物
+```
 
-| 系统 | 负责 | 明确不负责 |
-| --- | --- | --- |
-| `CombatSystem` | 伤害计算与结算（纯函数，只依赖 `Damageable` 接口） | 碰撞检测、开火时机 |
-| `WaveSystem` | 把 `WaveConfig` 展开成生成队列、判断是否最后一波 | 创建实体、计时 |
-| `RewardSystem` | 从奖励池挑候选，自动排除本局已获得项 | 修改任何状态 |
-| `UpgradeSystem` | 全项目唯一允许写"奖励效果如何生效"的地方 | 挑选奖励、渲染 UI |
+## 模块边界
 
-调用链固定为 `RewardSystem（选）→ RewardPanel（问）→ UpgradeSystem（改）→ GameState（记）→ HUD（显）`。
+- `GameState` 保存玩家生命、护盾、金币、计时与强化；场景退出时清理临时状态。
+- `BattleScene` 按约 `16.67ms` 固定子步推进模拟，再刷新表现；暂停、隐藏和长帧不会离线补算。
+- `EnvironmentSystem` 是无 Phaser 依赖的阶段时间片模拟；零时长移动查询只读效果，玩家与敌人的寒冷状态每个模拟步各结算一次。
+- `CombatSystem` 负责伤害、最近目标与横扫碰撞；实体不自行开火。
+- `WaveSystem` 负责安全出生点与按时间持续生成，不再使用固定击杀队列。
+- `RewardSystem` 只挑选候选，`UpgradeSystem` 只应用已选效果，UI 只展示并回调。
+- 非 Phaser 托管的键盘、窗口与文档监听必须在场景 `SHUTDOWN` 时清理。
 
-### 状态（state/GameState.ts）
+## 配置与素材
 
-一局运行的共享状态：阶段、当前波次、基地血量、金币、伤害加成、已选奖励。只提供读写函数，不含玩法判断、不依赖 Phaser，因此任何模块都能安全导入。当前不做存档。
+玩法数值集中在 `src/game/data/`。地图加载按 `mapAssets()` 申请背景与地标，缓存命中时仍展示最短可见预览；失败重试保持同一地图，返回难度选择时不重置既有战绩。
 
-### 数据配置（data/）
+最终生存版素材的生成、裁剪、透明背景与校验记录见 `public/assets/images/maps/artwork.json`。`public/assets/images/titles/artwork.json` 仅保留首版标题来源，当前新增标题以地图素材清单为准。
 
-敌人属性、波次构成、奖励效果全部集中在 `EnemyConfig` / `WaveConfig` / `RewardConfig`。调数值只改这三处，不碰系统与场景代码。
+## 协作约定
 
-### UI（ui/）
-
-`HUD` 读状态渲染战况；`RewardPanel` 展示候选并回调选择结果；`UpgradePanel` 展示本局已获得强化；`Button` 是三者共用的文本按钮工厂。UI 一律不改状态、不做玩法判断。
-
-## 美术资源接入方式
-
-1. 把图片放进 `public/assets/images/`；
-2. 在 `src/game/scenes/PreloadScene.ts` 的 `IMAGE_ASSETS` 数组里登记一行 `{ key, file }`；
-3. `key` 复用 `AssetKeys`（同 key 会自动覆盖占位纹理），场景代码零改动。
-
-素材路径统一由 `utils/assetUrl.ts` 拼接，保持相对路径，本地开发、构建产物与 Qoder Sites 子路径部署都能正确解析。
-
-请勿从互联网直接抓取有版权风险的游戏素材。当前全部视觉元素由 Phaser Graphics 生成的占位色块构成。
-
-## 三人协作约定
-
-**目录归属**：一个人主改一个区域（例如 A 负责 scenes + systems，B 负责 entities + data，C 负责 ui + 素材），跨区改动先在对齐后再合并，减少冲突。
-
-**分支**：`main` 保持可运行；功能分支命名 `feat/<模块>-<简述>`，例如 `feat/wave-spawn`。合并前本地必须通过 `npm run build`。
-
-**改数值的正确位置**：敌人血量、速度、波次构成、奖励效果一律改 `data/*`。在场景或系统里出现硬编码数字视为需要修掉的问题。
-
-**新增内容的正确位置**：
-
-- 新敌人 → `data/EnemyConfig` 加条目，需要新行为才加 `entities/`；
-- 新波次 → `data/WaveConfig` 加一条；
-- 新奖励 → `data/RewardConfig` 加一条，若是新效果类型再给 `UpgradeSystem` 补一个分支；
-- 新场景 → 写类 + 在 `types/index.ts` 的 `SceneKeys` 补 key + 在 `gameConfig.ts` 注册。
-
-**事件与内存**：场景内自建的非 Phaser 托管监听（键盘、全局事件）必须在 `create` 里登记 `this.events.once(Phaser.Scenes.Events.SHUTDOWN, ...)` 做收尾；挂在游戏对象自身的 `pointerdown` 随对象销毁，不需要额外处理。禁止只加监听不加清理。
-
-**类型**：公共类型只放 `src/game/types/index.ts`；禁止使用 `any`，确实需要未知类型时使用 `unknown` 再收窄。
-
-**依赖**：新增第三方库需要先说明理由。当前依赖只有 `phaser` + `vite` + `typescript`。
-
-**代码风格**：一个文件一个职责，不写"上帝文件"；注释只解释职责边界与非直观约束，不逐行翻译代码。
-
-## 当前进度
-
-已完成：工程配置与四个命令、五个场景的完整切换与清理、占位纹理、共享状态、三套数据配置、四个系统与调用边界、HUD 与两个面板、构建产物可静态部署。
-
-未实现（下一步里程碑）：
-
-1. 敌人移动与基地碰撞；
-2. 玩家开火、弹道与命中判定（`Projectile.step` 与 `CombatSystem.applyDamage` 已就位，缺发射与碰撞检测）；
-3. 波次时间轴推进（`WaveSystem.buildSpawnQueue` 已可产出队列，缺按 `spawnIntervalMs` 定时生成）；
-4. 波次结束 → 奖励选择流程接入（`RewardPanel` 已可用但尚未接入 `BattleScene`）；
-5. 胜负判定与结算内容；
-6. 正式美术、音效与手感反馈。
+- `main` 保持可运行；功能分支使用 `feat/<模块>-<简述>`。
+- 合并前至少通过 `npm test` 与 `npm run build`；涉及玩法时运行完整浏览器回归。
+- 新敌人、地图、奖励和场景先加数据配置，再补对应系统与 UI；避免在场景中散落硬编码数值。
+- 公共类型集中在 `src/game/types/index.ts`，禁止使用 `any`。
+- 注释只解释非直观约束，不逐行描述代码。
+- 不自动提交或推送；提交前检查差异与敏感文件。

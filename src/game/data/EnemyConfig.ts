@@ -1,48 +1,11 @@
 import type { EnemyStats, EnemyType } from '../types';
 
-/**
- * 敌人属性表。
- *
- * 后续所有敌人数值只在这里维护，实体与系统只读取、不写死数字。
- * 数值按 960 宽战场调过：从右侧出生到左侧基地约 820px。
- */
 export const ENEMY_CONFIGS: Record<EnemyType, EnemyStats> = {
-  grunt: {
-    type: 'grunt',
-    name: '史莱姆',
-    maxHp: 30,
-    speed: 42,
-    damage: 6,
-    goldReward: 3,
-    size: 40
-  },
-  runner: {
-    type: 'runner',
-    name: '疾行史莱姆',
-    maxHp: 18,
-    speed: 88,
-    damage: 5,
-    goldReward: 4,
-    size: 32
-  },
-  boss: {
-    type: 'boss',
-    name: '史莱姆王',
-    maxHp: 380,
-    speed: 22,
-    damage: 22,
-    goldReward: 60,
-    size: 92
-  }
+  grunt: { type: 'grunt', name: '史莱姆', maxHp: 30, speed: 62, damage: 9, goldReward: 3, size: 34, attackRange: 35, windupMs: 400, attackIntervalMs: 1100 },
+  runner: { type: 'runner', name: '疾行史莱姆', maxHp: 22, speed: 110, damage: 7, goldReward: 4, size: 28, attackRange: 31, windupMs: 320, attackIntervalMs: 900 },
+  boss: { type: 'boss', name: '史莱姆王', maxHp: 780, speed: 57, damage: 24, goldReward: 60, size: 76, attackRange: 90, windupMs: 900, attackIntervalMs: 2300 }
 };
 
-export const BOSS_CONFIG = {
-  summonIntervalMs: 6500,
-  summonOffsetX: 30,
-  summonOffsetY: 46,
-  baseAttackIntervalMs: 2000
-} as const;
+export const BOSS_CONFIG = { summonIntervalMs: 6500, maxSummonsAlive: 6, summonBudget: 12, introMs: 1800 } as const;
 
-export function getEnemyStats(type: EnemyType): EnemyStats {
-  return ENEMY_CONFIGS[type];
-}
+export function getEnemyStats(type: EnemyType): EnemyStats { return ENEMY_CONFIGS[type]; }

@@ -1,0 +1,568 @@
+{
+  "mode": "production",
+  "startedAt": "2026-11-24T03:42:47.650Z",
+  "pass": true,
+  "errors": [],
+  "resources": [
+    {
+      "url": "http://127.0.0.1:59824/",
+      "status": 200,
+      "mimeType": "text/html"
+    },
+    {
+      "url": "http://127.0.0.1:59824/static/index-BnF3DiEc.css",
+      "status": 200,
+      "mimeType": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:59824/static/index-DMjYNMqe.js",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAABAQMAAADD8p2OAAAAA1BMVEX/AP804Oa6AAAACklEQVQI12NgAAAAAgAB4iG8MwAAAABJRU5ErkJggg==",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgAQMAAABJtOi3AAAAA1BMVEX///+nxBvIAAAAAXRSTlMAQObYZgAAABVJREFUeF7NwIEAAAAAgKD9qdeocAMAoAABm3DkcAAAAABJRU5ErkJggg==",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAJ9JREFUeNq01ssOwyAMRFG46v//Mt1ESmgh+DFmE2GPOBARKb2NVjo+17PXLD8a1+pl5+A+wSgFygymWYHBb0FtsKhJDdZlncG2IzJ4ayoMDv20wTmSMzClEgbWYNTAkQ0Z+OJ+A/eWnAaR9+oxCF4Os0H8htsMUp+pwcgBBiMNnAwF8GqIgL2hAzaGFFgZauDPKABmowZ4GL369/0rwACp2yA/ttmvsQAAAABJRU5ErkJggg==",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAABdJREFUeNpi/P//PwMMMDEgAdwcgAADAJZuAwXJYZOzAAAAAElFTkSuQmCC",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAABAQMAAADD8p2OAAAAA1BMVEX//wCKxvRFAAAACklEQVQI12NgAAAAAgAB4iG8MwAAAABJRU5ErkJggg==",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/preload/bar-track.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/preload/bar-fill.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/preload/bar-frame.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/preload/loading-icon.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/cover-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/difficulty-easy-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/826b72a0-4907-49b6-acfe-99394d6bab3e",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/65f4ee27-b39b-45ff-aefb-379f5cce3d9d",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/7553c02a-caef-44a3-a51b-0edf86253bea",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/d5ea3c96-c7ab-478d-bb29-5aaf36ad6903",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/difficulty-normal-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/difficulty-hard-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/titles/start-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/titles/difficulty-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/9466f264-7305-4020-909b-0a5532848253",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/titles/easy-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/f54da400-43dd-4946-a602-d5826f3d4fd7",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/titles/normal-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/79406f3d-9862-4665-9ed0-3714498bb68d",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/titles/hard-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/ddabd282-7380-4da4-8fa0-48f144832dda",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/3a1ef18e-fff2-40a3-8a76-326171375763",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/2f62bc64-6998-470c-84c2-1d67d214172f",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/d40866ae-ce79-4f8e-9757-0d39be624cd8",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/titles/forest-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/titles/volcano-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/titles/polar-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/panel-large.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/panel-small.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/bar-trough.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/bar-frame.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/e1ff095b-5345-456e-a42b-278346386ec9",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/bar-fill.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/icon-gold.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/icon-damage.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/icon-heart.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/icon-time.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/frame-common.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/icon-speed.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/icon-wave.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/frame-rare.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/preload/loading-icon.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/frame-epic.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/ui-cooldown.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/icon_defense.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/dmg_crit_burst.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/dmg_taken_arrow.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/titles/game-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/titles/reward-v2.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/titles/victory-v2.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/titles/defeat-v2.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/titles/pause-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/titles/help-v2.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/titles/upgrade-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/fbda034a-170c-4d9d-8be0-e06b2ed3903d",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/1f68e5d9-276d-44d1-b262-1cfaa9bcb610",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/4d4a15dd-dfbc-44ad-90de-aae430e420cf",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/cfa43b9a-6aea-447c-8fee-9e6e5bffaa03",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/2e5c6cfd-6654-4573-aab7-58a02c3332ba",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/fce8dd62-74e8-48f0-9f50-1b787f158389",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/ef851a46-21f7-4228-863b-f549be588339",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/c7c4dad3-2c19-46f0-a2d7-074eca6a7f66",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/422725c4-2dfa-4a9c-b1f2-08ac34fb8616",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/c69bc382-0e9f-401e-85d3-36caf6fd9969",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/2e389726-d946-4ae0-86fd-65c73d72f385",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/2fe7a729-96c0-48d4-9d4f-0474947ac176",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/c3d9e5e0-8789-4503-a481-b895afa9220d",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/206968e8-67f4-4316-84fa-d48e8a44dd30",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/6e4c9a85-a3a1-4fa3-acdf-01f03deccd39",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/0862847e-f8c3-483c-927d-2ba226e7d9c1",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/25e426cd-041d-4566-aebc-4309a774d539",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/abb29995-00b4-47fb-ba44-7df3d53f9f8d",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/72093e7f-68a4-4276-8252-352cc8959e33",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/09f302eb-aca8-4a37-bdf3-029ca736d71d",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/52c74ca7-8876-42c2-8d65-90315466a160",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/64508ed5-d0bd-440e-b8f9-384f547bc9f9",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/3e365864-49eb-4abd-a541-d0d33cc99eb9",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/88d366d3-82a9-4f72-a051-5483e2cea58f",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/e9440006-2a73-4114-960d-e014a8398497",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/e02fa3ba-fa8a-4f72-b3ef-8b2aada70259",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/b2baffa7-b4a7-4f9a-a6bc-1651d7ddd7dd",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/84f330b4-594f-4757-99bf-3ebcedf11a18",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/dd117357-8f64-423c-9c3e-de2727dbdc43",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/titles/boss-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/titles/record-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/dmg-normal.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/dmg-hit.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/ui/dmg-crit.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/fonts/dmg-normal.xml",
+      "status": 200,
+      "mimeType": "text/xml"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/fonts/dmg-crit.xml",
+      "status": 200,
+      "mimeType": "text/xml"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/fonts/dmg-hit.xml",
+      "status": 200,
+      "mimeType": "text/xml"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/1f183df0-4af7-4b60-bcb6-eb5d02996bde",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/2e54f886-275d-481a-8bed-a9c7ba92718a",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/ad7856ec-ee05-49de-a2a2-9114afe8f3a2",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/2bbc1982-217d-4460-819f-09daf0e56ec5",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/4cbd73ca-7ac4-4bde-bd4f-ac02d85eb086",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/preload/loading-icon.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/maps/volcano-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:59824/assets/images/maps/vent-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/2b4a31e4-64c9-48b1-84cc-3881cf5a2bbf",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:59824/02691190-c30b-4aaf-8e9f-7d8f3ef86794",
+      "status": 200,
+      "mimeType": "image/png"
+    }
+  ],
+  "screenshots": [
+    "production-survival-menu.png",
+    "production-survival-difficulty.png",
+    "production-survival-battle.png",
+    "production-survival-pause.png"
+  ],
+  "dom": {
+    "title": "林地守卫战 · 多地图生存",
+    "exposedGame": false,
+    "size": [
+      960,
+      540
+    ]
+  },
+  "finishedAt": "2026-11-24T03:43:01.756Z"
+}

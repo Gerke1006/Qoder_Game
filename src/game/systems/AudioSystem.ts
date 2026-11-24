@@ -18,7 +18,11 @@ export type SfxName =
   | 'lose'
   | 'click'
   | 'skill'
-  | 'pause';
+  | 'pause'
+  | 'warning'
+  | 'heal'
+  | 'haste'
+  | 'shield';
 
 const MUTE_STORAGE_KEY = 'qoder-defense-muted';
 const MUSIC_LEVEL = 0.38;
@@ -381,6 +385,20 @@ class AudioSystem {
         break;
       case 'pause':
         this.tone(t, 'sine', 440, 220, 0.12, 0.09);
+        break;
+      case 'warning':
+        this.tone(t, 'triangle', 330, 440, 0.18, 0.13);
+        this.tone(t + 0.24, 'triangle', 330, 440, 0.18, 0.13);
+        break;
+      case 'heal':
+        [523, 784, 1046].forEach((f, i) => this.tone(t + i * 0.06, 'sine', f, f, 0.14, 0.09));
+        break;
+      case 'haste':
+        this.tone(t, 'triangle', 440, 1760, 0.22, 0.1);
+        break;
+      case 'shield':
+        this.tone(t, 'sine', 260, 520, 0.28, 0.13);
+        this.tone(t, 'triangle', 780, 1040, 0.22, 0.06);
         break;
     }
   }

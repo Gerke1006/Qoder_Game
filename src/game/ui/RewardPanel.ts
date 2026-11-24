@@ -2,7 +2,7 @@ import * as Phaser from 'phaser';
 import { DESIGN_SIZE, TitleKeys, type RewardOption } from '../types';
 import { RARITY_LABEL, rarityFrame, rewardIcon } from '../data/RewardConfig';
 import { createArtHeading, creamStyle, inkStyle, Palette, prefersReducedMotion, RARITY_COLOR } from './Theme';
-import { getRunState } from '../state/GameState';
+import { getRunState, getEffectiveFireRate } from '../state/GameState';
 import { PLAYER_CONFIG } from '../data/PlayerConfig';
 
 /**
@@ -38,7 +38,11 @@ export class RewardPanel {
       .setInteractive();
     root.add(scrim);
     this.onDismiss = onDismiss ?? null;
-    if (onDismiss) scrim.on(Phaser.Input.Events.POINTER_DOWN, () => this.dismiss());
+    scrim.on(Phaser.Input.Events.POINTER_DOWN, (_pointer: Phaser.Input.Pointer, _x: number, _y: number, event: Phaser.Types.Input.EventData) => {
+      event.stopPropagation();
+      if (onDismiss) this.dismiss();
+    });
+    scrim.on(Phaser.Input.Events.POINTER_UP, (_pointer: Phaser.Input.Pointer, _x: number, _y: number, event: Phaser.Types.Input.EventData) => event.stopPropagation());
     if (reducedMotion) {
       scrim.setFillStyle(0x0c1206, 0.66);
     } else {
@@ -88,25 +92,13 @@ export class RewardPanel {
 
       let picked = false;
       const choose = (): void => {
-        if (picked || this.locked || !this.root) {
-          return;
-        }
+        if (picked || this.locked || this.root !== root) return;
+        // Lock and commit in the same input event. Presentation must never defer gameplay.
         picked = true;
         this.locked = true;
         this.scene.tweens.killTweensOf(card);
-        if (reducedMotion) {
-          card.setScale(1).setAlpha(0);
-          onPick(reward);
-        } else {
-          this.scene.tweens.add({
-            targets: card,
-            scale: 1.16,
-            alpha: 0,
-            duration: 220,
-            ease: 'Quad.easeIn'
-          });
-          this.scene.time.delayedCall(180, () => onPick(reward));
-        }
+        card.setScale(1).setAlpha(1);
+        onPick(reward);
       };
 
       card.setInteractive({ useHandCursor: true });
@@ -135,24 +127,30 @@ export class RewardPanel {
         if (reducedMotion) glow.setAlpha(0);
         else this.scene.tweens.add({ targets: glow, alpha: 0, duration: 140 });
       });
-      card.on(Phaser.Input.Events.POINTER_DOWN, () => {
+      card.on(Phaser.Input.Events.POINTER_DOWN, (_pointer: Phaser.Input.Pointer, _x: number, _y: number, event: Phaser.Types.Input.EventData) => {
+        event.stopPropagation();
         if (!picked && !this.locked) {
           if (!reducedMotion) card.setScale(0.98);
           choose();
         }
       });
+      card.on(Phaser.Input.Events.POINTER_UP, (_pointer: Phaser.Input.Pointer, _x: number, _y: number, event: Phaser.Types.Input.EventData) => event.stopPropagation());
       card.setData('choose', choose);
     });
 
     this.keyHandler = (event: KeyboardEvent): void => {
+      // Capture before Phaser queues the event; ESC/space cannot reach the new phase.
+      event.preventDefault();
+      event.stopImmediatePropagation();
       if (event.repeat) return;
+      if (event.key === 'Escape') { this.dismiss(); return; }
       const index = ['1', '2', '3'].indexOf(event.key);
-      if (index >= 0 && index < rewards.length && this.root && !this.locked) {
+      if (index >= 0 && index < rewards.length && this.root === root && !this.locked) {
         const card = root.list.filter((obj) => obj.getData('choose'))[index] as Phaser.GameObjects.Container;
         (card.getData('choose') as () => void)();
       }
     };
-    window.addEventListener('keydown', this.keyHandler);
+    window.addEventListener('keydown', this.keyHandler, true);
   }
 
   private buildCard(reward: RewardOption, w: number, h: number): Phaser.GameObjects.Container {
@@ -180,11 +178,12 @@ export class RewardPanel {
       .setOrigin(0.5);
     const state = getRunState();
     const { kind, value } = reward.effect;
-    const current = { baseHp: state.baseMaxHp, gold: state.gold, damage: PLAYER_CONFIG.baseDamage + state.attackDamageBonus,
-      speed: PLAYER_CONFIG.fireRate + state.fireRateBonus, defense: state.baseDefense }[kind];
-    const label = { baseHp: '生命上限', gold: '金币', damage: '攻击力', speed: '每秒射击', defense: '基地防御' }[kind];
-    const format = (number: number): string => kind === 'speed' ? number.toFixed(1) : `${number}`;
-    const preview = this.scene.add.text(0, 68, `${label}\n${format(current)} → ${format(current + value)}`, {
+    const current = { health: state.playerMaxHp, damage: PLAYER_CONFIG.baseDamage + state.attackDamageBonus,
+      fireRate: getEffectiveFireRate(), defense: state.playerDefense }[kind];
+    const label = { health: '生命上限', damage: '攻击力', fireRate: '每秒射击', defense: '角色防御' }[kind];
+    const increase = kind === 'fireRate' && state.hasteRemainingMs > 0 ? value * 1.5 : value;
+    const format = (number: number): string => kind === 'fireRate' ? number.toFixed(1) : `${number}`;
+    const preview = this.scene.add.text(0, 68, `${label}\n${format(current)} → ${format(current + increase)}`, {
       ...inkStyle(16, true), align: 'center', lineSpacing: 5
     }).setOrigin(0.5).setName('reward-preview');
     const container = this.scene.add.container(0, 0, [glow, fill, frame, icon, title, desc, preview, rarity]);
@@ -203,11 +202,18 @@ export class RewardPanel {
   hide(): void {
     this.onDismiss = null;
     if (this.keyHandler) {
-      window.removeEventListener('keydown', this.keyHandler);
+      window.removeEventListener('keydown', this.keyHandler, true);
       this.keyHandler = null;
     }
-    this.root?.destroy();
-    this.root = null;
+    if (this.root) {
+      const stopTweens = (object: Phaser.GameObjects.GameObject): void => {
+        this.scene.tweens.killTweensOf(object);
+        if (object instanceof Phaser.GameObjects.Container) object.list.forEach(stopTweens);
+      };
+      stopTweens(this.root);
+      this.root.destroy();
+      this.root = null;
+    }
   }
 
   destroy(): void {

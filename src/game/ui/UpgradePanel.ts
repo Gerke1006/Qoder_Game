@@ -14,7 +14,7 @@ export function createUpgradeSummary(
   takenIds: string[]
 ): Phaser.GameObjects.Container {
   const rows: Phaser.GameObjects.GameObject[] = [];
-  const header = scene.add.text(0, 0, `本局强化 · ${takenIds.length}`, inkStyle(17, true)).setOrigin(0, 0.5);
+  const header = scene.add.text(0, 0, `本局永久强化 · ${takenIds.length}`, inkStyle(17, true)).setOrigin(0, 0.5);
   rows.push(header);
 
   if (takenIds.length === 0) {
@@ -32,7 +32,10 @@ export function createUpgradeSummary(
     const rarity = scene.add
       .text(width, rowY, RARITY_LABEL[reward.rarity], { ...inkStyle(13, true), color: RARITY_COLOR[reward.rarity] })
       .setOrigin(1, 0.5);
-    rows.push(icon, title, rarity);
+    const { kind, value } = reward.effect;
+    const effect = `${{ health: '生命上限', damage: '攻击', defense: '防御', fireRate: '射速' }[kind]} +${kind === 'fireRate' ? value.toFixed(1) : value}${kind === 'fireRate' ? ' 发/秒' : ''}`;
+    const detail = scene.add.text(width - 70, rowY, effect, { ...inkStyle(12), color: Palette.inkSoft }).setOrigin(1, 0.5);
+    rows.push(icon, title, detail, rarity);
   });
 
   return scene.add.container(x, y, rows);

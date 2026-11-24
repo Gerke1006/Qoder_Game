@@ -1,43 +1,40 @@
-import type { Damageable } from '../types';
-import { getRunState } from '../state/GameState';
-
-/**
- * 战斗系统：伤害的"计算与结算"。
- *
- * 边界：不认识 Phaser 对象类型，只依赖 Damageable 接口；
- * 碰撞检测、发射时机由 BattleScene 负责，本系统只提供纯函数。
- */
+import type { Damageable, Vec2 } from '../types';
+import { damagePlayer, getRunState, setInvulnerability } from '../state/GameState';
+import { PLAYER_CONFIG } from '../data/PlayerConfig';
 
 export const CRIT_CHANCE = 0.15;
 export const CRIT_MULTIPLIER = 2;
-
-export function resolveBaseDamage(baseDamage: number): number {
-  return Math.max(1, Math.round(baseDamage - getRunState().baseDefense));
+export interface DamageRoll { amount: number; crit: boolean }
+export function resolveDamage(value: number): number { return Math.max(1, Math.round(value + getRunState().attackDamageBonus)); }
+export function rollDamage(value: number, random = Math.random): DamageRoll {
+  const crit = random() < CRIT_CHANCE;
+  return { amount: resolveDamage(value) * (crit ? CRIT_MULTIPLIER : 1), crit };
 }
-
-export interface DamageRoll {
-  amount: number;
-  crit: boolean;
-}
-
-/** 基础伤害 + 本局升级加成。 */
-export function resolveDamage(baseDamage: number): number {
-  return Math.max(1, Math.round(baseDamage + getRunState().attackDamageBonus));
-}
-
-/** 掷一次伤害，含暴击判定；飘字样式由 crit 决定。 */
-export function rollDamage(baseDamage: number): DamageRoll {
-  const crit = Math.random() < CRIT_CHANCE;
-  const amount = resolveDamage(baseDamage) * (crit ? CRIT_MULTIPLIER : 1);
-  return { amount, crit };
-}
-
-/** 对任意可受伤对象结算一次伤害；调用方负责判断"是否命中"。 */
-export function applyDamage(target: Damageable, baseDamage: number): DamageRoll {
-  if (!target.alive) {
-    return { amount: 0, crit: false };
-  }
-  const roll = rollDamage(baseDamage);
+export function applyDamage(target: Damageable, value: number): DamageRoll {
+  if (!target.alive) return { amount: 0, crit: false };
+  const roll = rollDamage(value);
   target.takeDamage(roll.amount);
   return roll;
+}
+export function hurtPlayer(value: number): { amount: number; absorbed: number; hpDamage: number } | null {
+  const s = getRunState();
+  if (s.playerHp <= 0 || s.invulnerableMs > 0) return null;
+  const amount = Math.max(1, Math.round(value - s.playerDefense));
+  const result = damagePlayer(amount);
+  setInvulnerability(PLAYER_CONFIG.invulnerabilityMs);
+  return { amount, ...result };
+}
+export function nearestTarget<T extends Vec2 & { alive: boolean; targetable?: boolean }>(origin: Vec2, targets: readonly T[], range: number): T | null {
+  let best: T | null = null;
+  let distance = range * range;
+  for (const target of targets) {
+    if (!target.alive || target.targetable === false) continue;
+    const d = (target.x - origin.x) ** 2 + (target.y - origin.y) ** 2;
+    if (d <= distance) { best = target; distance = d; }
+  }
+  return best;
+}
+export function movementVector(x: number, y: number): Vec2 {
+  const length = Math.hypot(x, y);
+  return length > 1 ? { x: x / length, y: y / length } : { x, y };
 }
