@@ -4,6 +4,7 @@ import { TitleKeys, UiKeys, AssetKeys } from '../src/game/types/index.ts';
 import { ARENA } from '../src/game/data/PlayerConfig.ts';
 import { ENVIRONMENT_CONFIG } from '../src/game/data/MapConfig.ts';
 import { BOSS_CONFIG } from '../src/game/data/EnemyConfig.ts';
+import { CHARACTERS } from '../src/game/data/CharacterConfig.ts';
 import { loadBest } from '../src/game/utils/BestRecord.ts';
 
 const sparks = scene => objects(scene).filter(item => item.type === 'ParticleEmitter' && item.texture?.key === AssetKeys.Spark);
@@ -157,6 +158,14 @@ export async function runVisualChecks() {
     h.check('audio: music and ambience are native independent nodes', audio.master instanceof GainNode && audio.musicGain instanceof GainNode &&
       audio.ambienceSource instanceof AudioBufferSourceNode && audio.ambienceSource.loop && audio.birdTimer !== null);
     await h.preloadMaps();
+    // Baked gameplay art must survive the delivered character PNGs sharing PreloadScene.
+    for (const key of [AssetKeys.Ground, AssetKeys.Leaf, AssetKeys.Spark, AssetKeys.CardFill,
+      AssetKeys.EnemyGrunt, AssetKeys.EnemyRunner, AssetKeys.Boss, AssetKeys.Projectile, AssetKeys.Arrow,
+      AssetKeys.PlayerBody, AssetKeys.PlayerBodySide, AssetKeys.PlayerBodyBack, AssetKeys.PlayerArm,
+      AssetKeys.NaidanBody, AssetKeys.NaidanBodySide, AssetKeys.NaidanBodyBack, AssetKeys.NaidanArm]) {
+      const source = h.game.textures.exists(key) ? h.game.textures.get(key).getSourceImage() : null;
+      h.check(`assets: ${key} is ready for gameplay rendering`, !!source && source.width > 0 && source.height > 0, { key });
+    }
     for (const key of [...Object.values(TitleKeys), UiKeys.Cover, UiKeys.DifficultyEasy, UiKeys.DifficultyNormal, UiKeys.DifficultyHard,
       ...MAP_IDS.flatMap(id => mapAssets(id).map(a => a.key))]) {
       const exists = h.game.textures.exists(key);
@@ -186,6 +195,24 @@ export async function runVisualChecks() {
     h.check('help: modal blocks confirm and difficulty keys', h.game.scene.isActive(SceneKeys.Difficulty) && h.s.difficulty === 'normal');
     h.capture('visual-help'); h.key('Escape');
     h.check('help: ESC removes modal', !help.active);
+
+    h.clickObject(objects(difficulty).find(item => String(item.getData?.('label') ?? '').startsWith('人物 · ')));
+    const roster = h.named(difficulty, 'character-selection');
+    for (const entry of CHARACTERS) {
+      const portrait = h.game.textures.get(entry.portrait).getSourceImage();
+      const body = h.game.textures.get(entry.side).getSourceImage();
+      h.check(`assets: ${entry.id} portrait, body and arm are real decoded art`,
+        portrait instanceof HTMLImageElement && portrait.complete && portrait.naturalWidth > 0 &&
+        body instanceof HTMLImageElement && body.complete && body.naturalWidth > 0 &&
+        [entry.front, entry.back, entry.arm, entry.projectile].every(key => h.game.textures.exists(key)),
+        { portrait: portrait?.width, body: body?.width });
+      h.check(`character: ${entry.id} card renders its own portrait, name and trait`,
+        objects(roster).some(item => item.texture?.key === entry.portrait && visible(item)) &&
+        objects(roster).some(item => item.text === entry.name && visible(item) && inCanvas(item)));
+    }
+    h.capture('visual-character-select');
+    h.key('Escape');
+    h.check('character: the roster modal closes without leaving Difficulty', !roster.active && h.game.scene.isActive(SceneKeys.Difficulty));
 
     for (const [index, mapId] of MAP_IDS.entries()) {
       if (index > 0) { h.start(SceneKeys.MainMenu); h.key('Enter'); }
@@ -218,6 +245,25 @@ export async function runVisualChecks() {
     victim.takeDamage(victim.hp);
     const transient = sparks(b); h.ms(750);
     h.check('effects: corpse and all hit/death emitters are disposed', !victim.active && !b.enemies.includes(victim) && transient.every(p => !p.active));
+
+    const rigImages = objects(b.player).filter(item => item instanceof Phaser.GameObjects.Image);
+    h.check('character: the battle rig composes real body, arm and held-art layers',
+      rigImages.some(item => item.texture.key === b.player.character.side && visible(item)) &&
+      rigImages.some(item => item.texture.key === b.player.character.arm && visible(item)) &&
+      rigImages.some(item => item.texture.key === b.player.character.projectile) &&
+      rigImages.every(item => item.texture.key !== '__MISSING'), { layers: [...new Set(rigImages.map(item => item.texture.key))] });
+    state.selectCharacter('naidan');
+    const archer = h.arena();
+    h.check('character: the archer rig draws a bow and never holds fruit',
+      archer.player.character.attack === 'bow' &&
+      objects(archer.player).filter(item => item instanceof Phaser.GameObjects.Graphics).some(item => item.commandBuffer.length > 0) &&
+      !objects(archer.player).some(item => item instanceof Phaser.GameObjects.Image && item.texture.key === AssetKeys.Projectile));
+    h.spawn('grunt', archer.player.x + 300, archer.player.y, true);
+    h.ms(320);
+    const shafts = archer.projectiles.filter(item => item.texture.key === AssetKeys.Arrow);
+    h.check('character: the released arrow renders as wide arrow art, not a spinning dot',
+      shafts.length > 0 && shafts.every(item => item.displayWidth > item.displayHeight), { arrows: shafts.length, live: archer.projectiles.length });
+    state.selectCharacter('lulu');
 
     b = h.arena('normal', 'polar'); b.fireClock = 1e9;
     b.player.setPosition(480, 240);
@@ -291,7 +337,7 @@ export async function runVisualChecks() {
       h.check(`reduced/${mapId}: static hazard geometry survives with no annotation text`, b.mapRenderer.graphics.commandBuffer.length > 0 &&
         !objects(mapWorld).some(o => o instanceof Phaser.GameObjects.Text && visible(o)));
       const enemy = h.spawn('grunt', 850, 220, true);
-      b.player.recoil(); b.hitSpark(400, 240, true); h.key(' ');
+      b.player.recoil(); b.hitSpark(400, 240, true); h.key(' '); h.ms(300);
       h.check(`reduced/${mapId}: skill still creates real radial arrows`, h.s.skillRemainingMs > 0 && b.projectiles.length === PLAYER_CONFIG.skillArrows,
         { phase: h.s.phase, paused: b.paused, skillRemainingMs: h.s.skillRemainingMs, projectiles: b.projectiles.length, requested: b.skillRequested,
           playerHp: h.s.playerHp, frozenMs: b.player.cold.frozenMs });

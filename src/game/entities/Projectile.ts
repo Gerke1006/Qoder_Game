@@ -1,25 +1,30 @@
 import * as Phaser from 'phaser';
-import { AssetKeys, DESIGN_SIZE } from '../types';
+import { AssetKeys, DESIGN_SIZE, type AssetKey } from '../types';
 import { segmentCircleFraction } from '../utils/Geometry';
 
 // 弹体只计算飞行与轨迹相交，目标选择、伤害和回收由场景结算。
 export class Projectile extends Phaser.GameObjects.Image {
   velocity = new Phaser.Math.Vector2(0, 0);
-  /** 命中时造成的基础伤害，最终伤害由 CombatSystem 叠加本局加成与暴击。 */
+  /** 命中时造成的基础伤害，最终伤害由 CombatSystem 叠加本局加成、角色倍率与暴击。 */
   damage = 10;
-  /** 轻微追踪：让按住连射能咬住移动目标；目标死亡后弹道保持直线。 */
+  /** 发射时确定的普攻特性倍率，技能弹体默认为 1。 */
+  damageMultiplier = 1;
+  /** 轻微追踪：让连射能咬住移动目标；目标死亡后弹道保持直线。 */
   target: { x: number; y: number; alive: boolean; targetable?: boolean } | null = null;
   previousX: number;
   previousY: number;
   private turnRate = 0;
+  private readonly spinning: boolean;
 
-  constructor(scene: Phaser.Scene, x: number, y: number, damage: number) {
-    super(scene, x, y, AssetKeys.Projectile);
+  constructor(scene: Phaser.Scene, x: number, y: number, damage: number, texture: AssetKey = AssetKeys.Projectile) {
+    super(scene, x, y, texture);
+    this.spinning = texture === AssetKeys.Projectile;
     this.previousX = x;
     this.previousY = y;
     this.damage = damage;
     scene.add.existing(this);
     this.setDepth(26);
+    this.setDisplaySize(this.spinning ? 16 : 36, this.spinning ? 16 : 9);
   }
 
   launch(angle: number, speed: number, turnRate = 0): void {
@@ -27,7 +32,7 @@ export class Projectile extends Phaser.GameObjects.Image {
     this.previousY = this.y;
     this.velocity.set(Math.cos(angle) * speed, Math.sin(angle) * speed);
     this.turnRate = Math.max(0, turnRate);
-    this.setRotation(angle);
+    this.setRotation(this.spinning ? 0 : angle);
   }
 
   step(deltaMs: number): void {
@@ -42,10 +47,10 @@ export class Projectile extends Phaser.GameObjects.Image {
       const next = current + Phaser.Math.Clamp(delta, -maxTurn, maxTurn);
       const speed = this.velocity.length();
       this.velocity.set(Math.cos(next) * speed, Math.sin(next) * speed);
-      this.setRotation(next);
     }
     this.x += (this.velocity.x * deltaMs) / 1000;
     this.y += (this.velocity.y * deltaMs) / 1000;
+    this.rotation = this.spinning ? this.rotation + deltaMs * 0.012 : this.velocity.angle();
   }
 
   /**

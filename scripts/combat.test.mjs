@@ -4,16 +4,16 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-let server, state, combat, waves, upgrades, rewards, rewardConfig, waveConfig, playerConfig, enemyConfig, maps, environment, pickups, pickupConfig, geometry, records;
+let server, state, combat, waves, upgrades, rewards, rewardConfig, waveConfig, playerConfig, enemyConfig, maps, environment, pickups, pickupConfig, geometry, records, characters;
 
 describe('Survival combat, rounds and environment', { concurrency: false }, () => {
   before(async () => {
     server = await createServer({ root, configFile: false, server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error' });
     const load = path => server.ssrLoadModule(`/src/game/${path}.ts`);
-    [state, combat, waves, upgrades, rewards, rewardConfig, waveConfig, playerConfig, enemyConfig, maps, environment, pickups, pickupConfig, geometry, records] = await Promise.all([
+    [state, combat, waves, upgrades, rewards, rewardConfig, waveConfig, playerConfig, enemyConfig, maps, environment, pickups, pickupConfig, geometry, records, characters] = await Promise.all([
       'state/GameState', 'systems/CombatSystem', 'systems/WaveSystem', 'systems/UpgradeSystem', 'systems/RewardSystem',
       'data/RewardConfig', 'data/WaveConfig', 'data/PlayerConfig', 'data/EnemyConfig', 'data/MapConfig',
-      'systems/EnvironmentSystem', 'systems/PickupSystem', 'data/PickupConfig', 'utils/Geometry', 'utils/BestRecord'
+      'systems/EnvironmentSystem', 'systems/PickupSystem', 'data/PickupConfig', 'utils/Geometry', 'utils/BestRecord', 'data/CharacterConfig'
     ].map(load));
   });
   after(async () => { await server?.close(); });
@@ -94,8 +94,9 @@ describe('Survival combat, rounds and environment', { concurrency: false }, () =
     state.tickPlayerTimers(600); combat.hurtPlayer(9999); assert.equal(state.getRunState().playerHp,0); assert.equal(combat.hurtPlayer(12),null);
   });
   test('damage and deterministic critical roll include permanent bonus', () => {
-    state.addAttackDamageBonus(6); assert.deepEqual(combat.rollDamage(12,()=>0),{amount:36,crit:true});
-    assert.deepEqual(combat.rollDamage(12,()=>0.99),{amount:18,crit:false});
+    state.addAttackDamageBonus(6); assert.deepEqual(combat.rollDamage(12,1,()=>0),{amount:36,crit:true});
+    assert.deepEqual(combat.rollDamage(12,1,()=>0.99),{amount:18,crit:false});
+    assert.equal(combat.resolveDamage(12),18); assert.equal(combat.resolveDamage(12,1.5),27); assert.equal(combat.resolveDamage(12,2),36);
     let calls=0; assert.deepEqual(combat.applyDamage({alive:false,hp:0,maxHp:20,takeDamage(){calls++;}},12),{amount:0,crit:false}); assert.equal(calls,0);
   });
   test('timers respect elapsed time partition and clamp to zero', () => {
@@ -287,5 +288,36 @@ describe('Survival combat, rounds and environment', { concurrency: false }, () =
   });
   test('environment reset clears warnings and active hazards',()=>{
     for(const id of maps.MAP_IDS){const e=new environment.EnvironmentSystem(id);for(let i=0;i<1800&&e.phase==='calm';i++)e.step(16,{x:480,y:282});assert.notEqual(e.phase,'calm');e.reset();assert.equal(e.phase,'calm');assert.equal(e.isUnsafe({x:480,y:282}),false);}
+  });
+  test('two characters differ in attack, projectile and trait',()=>{
+    const [lulu,naidan]=characters.CHARACTERS;
+    assert.deepEqual(characters.CHARACTERS.map(c=>c.id),['lulu','naidan']);
+    assert.equal(lulu.attack,'orange'); assert.equal(naidan.attack,'bow');
+    assert.notEqual(lulu.projectile,naidan.projectile); assert.notEqual(lulu.portrait,naidan.portrait);
+    assert.deepEqual(lulu.basicDamageMultiplier,[1.5,2]); assert.equal(lulu.damageReduction,0);
+    assert.deepEqual(naidan.basicDamageMultiplier,[1,1]); assert.equal(naidan.damageReduction,0.1);
+    for(const c of characters.CHARACTERS){const [min,max]=c.basicDamageMultiplier;assert.ok(min<=max&&min>=1);assert.ok(c.traitDescription.length>0&&c.skillName.length>0);}
+  });
+  test('character selection persists across runs and rejects unknown ids',()=>{
+    assert.equal(state.getSelectedCharacter().id,'lulu');
+    state.selectCharacter('naidan'); assert.equal(state.getSelectedCharacter().id,'naidan');
+    state.addKill(); state.resetRun('hard','polar');
+    assert.equal(state.getSelectedCharacter().id,'naidan');
+    assert.equal(state.getRunState().kills,0); assert.equal(state.getRunState().difficulty,'hard');
+    state.selectCharacter('ghost'); assert.equal(state.getSelectedCharacter().id,'lulu');
+    assert.equal(state.getSelectedCharacter().name,'水豚噜噜');
+  });
+  test('damage roll applies the character multiplier before crit',()=>{
+    assert.deepEqual(combat.rollDamage(12,1.5,()=>0),{amount:36,crit:true});
+    assert.deepEqual(combat.rollDamage(12,1.5,()=>0.99),{amount:18,crit:false});
+    state.addAttackDamageBonus(4); assert.equal(combat.resolveDamage(12,2),32); assert.equal(combat.resolveDamage(12),16);
+  });
+  test('reduction applies after defense, floors at one and leaves shield order intact',()=>{
+    state.addShield(10); state.addPlayerDefense(3);
+    assert.equal(combat.hurtPlayer(20,0).amount,17);
+    state.tickPlayerTimers(600);
+    assert.deepEqual(combat.hurtPlayer(20,0.1),{amount:15,absorbed:0,hpDamage:15});
+    state.tickPlayerTimers(600); state.addPlayerDefense(200);
+    assert.equal(combat.hurtPlayer(4,0.5).amount,1);
   });
 });

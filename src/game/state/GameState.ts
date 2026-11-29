@@ -2,6 +2,7 @@ import type { Difficulty, MapId, RunState, RunSummary } from '../types';
 import { TOTAL_WAVES } from '../data/WaveConfig';
 import { DIFFICULTY_CONFIGS } from '../data/DifficultyConfig';
 import { PLAYER_CONFIG } from '../data/PlayerConfig';
+import { getCharacter, type CharacterConfig, type CharacterId } from '../data/CharacterConfig';
 
 function initial(difficulty: Difficulty, mapId: MapId): RunState {
   const hp = DIFFICULTY_CONFIGS[difficulty].playerHp;
@@ -11,6 +12,17 @@ function initial(difficulty: Difficulty, mapId: MapId): RunState {
     gold: 0, kills: 0, elapsedMs: 0, attackDamageBonus: 0, fireRateBonus: 0, takenRewardIds: [] };
 }
 const runState = initial('normal', 'forest');
+let selectedCharacter: CharacterId = 'lulu';
+
+/** 出战角色：主菜单选择，战斗与 HUD 只读这里。 */
+export function getSelectedCharacter(): CharacterConfig {
+  return getCharacter(selectedCharacter);
+}
+
+export function selectCharacter(id: CharacterId): void {
+  selectedCharacter = getCharacter(id).id;
+}
+
 export function getRunState(): RunState { return runState; }
 export function resetRun(difficulty: Difficulty = runState.difficulty, mapId: MapId = runState.mapId): void {
   Object.assign(runState, initial(difficulty, mapId));

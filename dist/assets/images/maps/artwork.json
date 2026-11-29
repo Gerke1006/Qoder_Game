@@ -1,0 +1,1076 @@
+{
+  "schemaVersion": 1,
+  "generator": "ImageGen",
+  "version": "survival-art-v1",
+  "processingScript": "scripts/prepare-survival-assets.mjs",
+  "validation": {
+    "assetCount": 22,
+    "preservedSourceCount": 24,
+    "command": "node scripts/prepare-survival-assets.mjs check",
+    "visualReview": "All 22 final PNGs individually opened after processing: 12 Chinese headings checked against exact requested wording; 15 transparent titles/landmarks checked for complete silhouettes and clean edges; 4 backgrounds checked at exact 16:9; 3 matching full-bleed cards checked at 2:3. Campfire flames and volcanic lava remained intact. No text/UI baked into backgrounds or cards, no central fixed hazards in battle maps.",
+    "automatedChecks": [
+      "PNG decode and expected dimensions",
+      "exact landscape/card aspect ratios",
+      "source/output SHA-256",
+      "project-local reference files exist",
+      "transparent outer borders and magenta-spill check",
+      "fire/lava warm-core preservation"
+    ],
+    "uncompletedAssets": [],
+    "gameAcceptance": "The 22 final PNGs are integrated into Phaser and covered by combat, visual, viewport and production browser checks. See validation/combat-checks.json and validation/production-survival.json.",
+    "assetTaskBoundary": "The asset-only processing task did not change TypeScript; gameplay integration and browser acceptance were completed in subsequent implementation work."
+  },
+  "notes": "Original generated artwork only. Source PNGs are preserved in vibe_images and are excluded from the public build. No network stock assets, no added dependencies. Landscape sources are center-cropped to exact 16:9 without stretching, then runtime backgrounds are area-averaged to 1280x720. Cards retain exact 2:3 and are reduced to 640x960 for deployment. Title background algorithm adapted from prepare-title-assets.mjs without executing or editing it. The processing task did not change TypeScript; subsequent game integration is recorded in validation.gameAcceptance.",
+  "assets": [
+    {
+      "id": "landmark-campfire-v1",
+      "kind": "landmark",
+      "generator": "ImageGen",
+      "version": 1,
+      "file": "public/assets/images/maps/campfire-v1.png",
+      "source": "vibe_images/survival-landmark-campfire-v1_1795438779937_cf8da46c.png",
+      "generationSize": "1024x1024",
+      "references": [],
+      "prompt": "Use case: one isolated original hand-painted 2D fantasy game environmental landmark sprite. Scene/backdrop: perfectly flat pure magenta RGB(255,0,255), #FF00FF, for later edge-connected background removal. Subject: a single compact campfire viewed from high overhead, near top-down 75-degree camera, a small irregular ring of gray fieldstones around crossed brown logs and bright warm orange and golden-yellow flames. Style: premium hand-painted storybook fantasy game, gouache brushwork, sculpted organic shapes, clear dark warm-brown outlines, matching a woodland survival game. Composition: centered single object, all stones, logs and flame tips entirely inside middle 65 percent of square canvas, generous blank magenta margins. Flame is vivid readable solid-painted orange/yellow with cream core; no translucent smoke, haze or broad glow extending into background. Constraints: no magenta/pink/purple in the object, no ground tile, no surrounding scenery, no extra objects or fire piles, no danger circle, no text, UI, frame, watermark or background shadows. Keep the sprite self-contained and visibly top-down, not a side-view camp scene.",
+      "visualReview": "Source viewed individually: one high-overhead campfire, intact orange/yellow/cream flames, compact stone/log base, no surrounding tile or haze. Only edge-connected background removal is allowed for fire.",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "sourceSha256": "28e8b8b2e5d75e013ace9367e0ff28688a22e5401604c160ff5653c7158bfa02",
+      "width": 608,
+      "height": 610,
+      "crop": {
+        "x": 205,
+        "y": 194,
+        "width": 608,
+        "height": 610,
+        "padding": 8
+      },
+      "backgroundRemoval": {
+        "method": "edge-connected-measured-background-unmatte",
+        "background": [
+          248.0029296875,
+          8.66796875,
+          251.9013671875
+        ],
+        "distanceThreshold": 110,
+        "outsidePixels": 798293,
+        "includeEnclosedBackground": false,
+        "edgeColorCorrections": 1133,
+        "globalColorKey": false
+      },
+      "normalizedAlphaPixels": 0,
+      "sha256": "cfeb6cb11aa3bfb00978ef7f7a5fe4998ec4b27088020c14ab6086bb8a13a216",
+      "pixelValidation": {
+        "transparentPixels": 120597,
+        "antialiasedPixels": 1133,
+        "opaquePixels": 249150,
+        "nontransparentEdgePixels": 0,
+        "magentaSpillPixels": 0,
+        "sampledWarmCorePixels": 48425,
+        "removedWarmCorePixels": 0
+      }
+    },
+    {
+      "id": "landmark-vent-v1",
+      "kind": "landmark",
+      "generator": "ImageGen",
+      "version": 1,
+      "file": "public/assets/images/maps/vent-v1.png",
+      "source": "vibe_images/survival-landmark-vent-v1_1795438796045_a6e7dd93.png",
+      "generationSize": "1024x1024",
+      "references": [],
+      "prompt": "Use case: one isolated original hand-painted 2D fantasy game environmental landmark sprite. Scene/backdrop: perfectly flat pure magenta RGB(255,0,255), #FF00FF, for later edge-connected background removal. Subject: a single small volcanic vent viewed directly overhead, an irregular low charcoal basalt rim enclosing a compact orange-red glowing lava opening, a few copper-lit rock facets, no tall cone. Style: premium hand-painted storybook fantasy game, gouache brushwork, sculpted organic shapes, clear dark warm-brown/charcoal outlines, matching a woodland survival game's volcanic biome. Composition: centered one compact rocky vent, entire silhouette inside middle 65 percent of square canvas, generous blank magenta margins. Solid-painted vivid orange/gold lava contained within rocks. Constraints: no magenta/pink/purple in the object, no smoke, haze, eruption plume or outer glow, no ground tile, scenery or scattered distant rocks, no other vents, no danger indicator circle, no symbols, text, UI, border or watermark; no cast shadow on background. Top-down, not a perspective volcano landscape.",
+      "visualReview": "Source viewed individually: single overhead basalt vent, contained bright lava, no surrounding terrain. Only edge-connected background removal is allowed for lava.",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "sourceSha256": "929824996f859d2f82e00d7e6cb2b6ddb0e065b26f9b03e76702010d434aa9da",
+      "width": 598,
+      "height": 620,
+      "crop": {
+        "x": 214,
+        "y": 202,
+        "width": 598,
+        "height": 620,
+        "padding": 8
+      },
+      "backgroundRemoval": {
+        "method": "edge-connected-measured-background-unmatte",
+        "background": [
+          248.0068359375,
+          8.6220703125,
+          251.869140625
+        ],
+        "distanceThreshold": 110,
+        "outsidePixels": 807616,
+        "includeEnclosedBackground": false,
+        "edgeColorCorrections": 1191,
+        "globalColorKey": false
+      },
+      "normalizedAlphaPixels": 0,
+      "sha256": "a4d5a3ca823a61cab00dcdf8c177dda09113e8764a2c51bb37b26f9a1877244d",
+      "pixelValidation": {
+        "transparentPixels": 129800,
+        "antialiasedPixels": 1191,
+        "opaquePixels": 239769,
+        "nontransparentEdgePixels": 0,
+        "magentaSpillPixels": 0,
+        "sampledWarmCorePixels": 33848,
+        "removedWarmCorePixels": 0
+      }
+    },
+    {
+      "id": "landmark-thorns-v1",
+      "kind": "landmark",
+      "generator": "ImageGen",
+      "version": 1,
+      "file": "public/assets/images/maps/thorns-v1.png",
+      "source": "vibe_images/survival-landmark-thorns-v1_1795438815374_e848b036.png",
+      "generationSize": "1024x1024",
+      "references": [],
+      "includeEnclosedBackground": true,
+      "prompt": "Use case: one isolated original hand-painted 2D fantasy game environmental landmark sprite. Scene/backdrop: perfectly flat pure magenta RGB(255,0,255), #FF00FF, for later background removal. Subject: a single compact irregular dense cluster of twisted brown thorny vines with pointed warm tan thorns and a few muted deep green leaves, viewed directly from overhead. Style: premium hand-painted storybook fantasy game, gouache brushwork, sculpted organic shapes, clear dark warm-brown outlines, matching a woodland survival game. Composition: centered low sprawling bramble cluster, entirely inside middle 65 percent of square canvas; generous blank magenta margins, clear irregular organic silhouette. Prefer overlapping solid vines and leaves, only a few obvious clean gaps. Constraints: no magenta/pink/purple in the object, no flowers, no berries, no ground tile or scenery, no other clusters, no danger indicator circle, no text, UI, frame, watermark or shadows on background. One top-down thorn cluster, not a side-view hedge or wall.",
+      "visualReview": "Source viewed individually: single overhead thorn cluster. All enclosed bright-magenta holes are background; no magenta flowers/berries/paint, so measured chroma removal for enclosed gaps is explicitly enabled for this sprite only.",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "sourceSha256": "3b13f08afe9f19c6372b3612b21332f4d9dcf87cb3dec043aa7733ac9b4e3e7a",
+      "width": 844,
+      "height": 699,
+      "crop": {
+        "x": 84,
+        "y": 155,
+        "width": 844,
+        "height": 699,
+        "padding": 8
+      },
+      "backgroundRemoval": {
+        "method": "reviewed-thorns-measured-magenta-unmatte",
+        "background": [
+          249.2685546875,
+          4.14453125,
+          249.380859375
+        ],
+        "cutoff": 170,
+        "spillFloor": 15,
+        "sampleRow": 8,
+        "ignoredEmptyBorderRows": 8,
+        "edgeColorCorrections": 8969,
+        "reference": "scripts/prepare-title-assets.mjs",
+        "reviewedNoMagentaForeground": true
+      },
+      "normalizedAlphaPixels": 0,
+      "sha256": "1cdd5c4d2177a6195eb591ab7ce4b30cdab24e4c771503d74c7c595259d1661d",
+      "pixelValidation": {
+        "transparentPixels": 251203,
+        "antialiasedPixels": 9149,
+        "opaquePixels": 329604,
+        "nontransparentEdgePixels": 0,
+        "magentaSpillPixels": 0
+      }
+    },
+    {
+      "id": "title-start-v1",
+      "kind": "title",
+      "text": "开始游戏",
+      "generator": "ImageGen",
+      "version": 1,
+      "file": "public/assets/images/titles/start-v1.png",
+      "source": "vibe_images/survival-title-start-v1-padding_1795437776680_f3deeac3.png",
+      "generationSize": "1536x1024",
+      "references": [
+        "vibe_images/survival-title-start-v1_1795437705032_52f2ae54.png"
+      ],
+      "prompt": "Precise typography layout correction. Input image 1 is the edit target. Keep the exact Chinese text \"开始游戏\", all four glyphs, parchment-gold faces, dark carved wooden outlines, green shading, leaf shapes and hand-painted style unchanged. Change ONLY the size/layout: shrink the entire lettering plus end leaves uniformly to 75 percent of its current width and height and center it within the 1536x1024 canvas. The complete silhouette MUST fit within x=190..1346 and y=300..724, with empty magenta margins on all sides; do not crop or extend any leaf off-canvas. Background remains perfectly solid #FF00FF including counters and gaps, no shadows on background. No other text, objects, UI, watermark or border.",
+      "generationHistory": [
+        {
+          "generator": "ImageGen",
+          "version": "v1-initial-superseded",
+          "width": 1536,
+          "height": 1024,
+          "source": "vibe_images/survival-title-start-v1_1795437705032_52f2ae54.png",
+          "generationSize": "1536x1024",
+          "references": [
+            "public/assets/images/titles/game-v1.png"
+          ],
+          "prompt": "Use case: isolated hand-painted Chinese fantasy game heading. Input image 1 is typography STYLE reference only; do not reproduce its wording. Scene/backdrop: perfectly uniform solid bright magenta #FF00FF, no texture, no gradient. Text (verbatim): \"开始游戏\". Render exactly these four simplified Chinese characters, in this order: 开 始 游 戏, once, one horizontal line, no other text. Style: match the reference's large bold readable hand-painted Chinese lettering, creamy parchment and antique gold beveled faces, thick carved dark walnut wood outlines, subtle forest-green shading near the bottoms, small restrained leaf accents at the ends only. Composition: frontal lettering, centered horizontally and vertically, generously spaced clear strokes, entire title and outline visible with at least 100 pixels of magenta padding on every side. Constraints: exact accurate Chinese glyphs, no added strokes or characters, no subtitle, no banner or plaque behind letters, no UI, no watermark, no cast shadow on background. All counters and gaps must show the same solid magenta background.",
+          "disposition": "Superseded: right leaf touched canvas edge; regenerated with wider margins."
+        }
+      ],
+      "visualReview": "Source viewed individually: exact 开始游戏, fully visible corrected silhouette.",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "6771cca9edb9539b9d6225ba78022b857f4a0c6652ff424c6dfc55999a9e418f",
+      "width": 872,
+      "height": 218,
+      "crop": {
+        "x": 335,
+        "y": 401,
+        "width": 872,
+        "height": 218,
+        "padding": 8
+      },
+      "backgroundRemoval": {
+        "method": "measured-magenta-title-unmatte",
+        "background": [
+          245.96223958333286,
+          2.143229166666668,
+          254.99934895833334
+        ],
+        "cutoff": 170,
+        "spillFloor": 15,
+        "sampleRow": 8,
+        "ignoredEmptyBorderRows": 8,
+        "edgeColorCorrections": 5982,
+        "reference": "scripts/prepare-title-assets.mjs"
+      },
+      "normalizedAlphaPixels": 0,
+      "sha256": "0d993d7fd4ef72fa304461976bc2e64f074d2a95ce5a11932ac99822d89c398f",
+      "pixelValidation": {
+        "transparentPixels": 85957,
+        "antialiasedPixels": 8890,
+        "opaquePixels": 95249,
+        "nontransparentEdgePixels": 0,
+        "magentaSpillPixels": 0
+      }
+    },
+    {
+      "id": "title-difficulty-v1",
+      "kind": "title",
+      "text": "选择难度",
+      "generator": "ImageGen",
+      "version": 1,
+      "file": "public/assets/images/titles/difficulty-v1.png",
+      "source": "vibe_images/survival-title-difficulty-v1_1795437815122_62ab458e.png",
+      "generationSize": "1536x1024",
+      "references": [
+        "public/assets/images/titles/game-v1.png"
+      ],
+      "prompt": "Use case: isolated hand-painted Chinese fantasy game heading. Input image 1 is typography STYLE reference only, not wording or layout. Scene/backdrop: perfectly uniform solid bright magenta #FF00FF. Text (verbatim): \"选择难度\". Exactly four simplified Chinese characters in this order: 选 择 难 度, once, one horizontal line. Style: creamy parchment and antique gold beveled faces, thick carved dark walnut wood outlines, subtle forest-green lower shading, small restrained leaf accents at the two ends; match reference brushwork. Composition: all lettering AND leaves occupy only the middle 70 percent of canvas width and middle 35 percent of height; broad empty magenta margin all around. Fully visible silhouette, front-facing readable glyphs. Constraints: accurate Chinese, no extra text/strokes, no plaque, ribbon, UI, watermark or border. Background and enclosed glyph counters are solid magenta without gradient or cast shadows.",
+      "visualReview": "Source viewed individually: exact 选择难度, complete leaves and outline.",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "66c006ebabb417377aaf1ce36e08db8425b2e4f8661ddeda3c2812881da324fb",
+      "width": 1489,
+      "height": 413,
+      "crop": {
+        "x": 27,
+        "y": 298,
+        "width": 1489,
+        "height": 413,
+        "padding": 8
+      },
+      "backgroundRemoval": {
+        "method": "measured-magenta-title-unmatte",
+        "background": [
+          249.39257812500108,
+          1.9648437499999942,
+          209.4804687500007
+        ],
+        "cutoff": 170,
+        "spillFloor": 15,
+        "sampleRow": 8,
+        "ignoredEmptyBorderRows": 8,
+        "edgeColorCorrections": 9955,
+        "reference": "scripts/prepare-title-assets.mjs"
+      },
+      "normalizedAlphaPixels": 0,
+      "sha256": "673cc0dfa42e7080fd5048a2a481ac0681dd1fba9d3c32471398d7ebc7839afa",
+      "pixelValidation": {
+        "transparentPixels": 199408,
+        "antialiasedPixels": 19728,
+        "opaquePixels": 395821,
+        "nontransparentEdgePixels": 0,
+        "magentaSpillPixels": 0
+      }
+    },
+    {
+      "id": "title-easy-v1",
+      "kind": "title",
+      "text": "轻松",
+      "generator": "ImageGen",
+      "version": 1,
+      "file": "public/assets/images/titles/easy-v1.png",
+      "source": "vibe_images/survival-title-easy-v1_1795437867692_57d74c87.png",
+      "generationSize": "1536x1024",
+      "references": [
+        "public/assets/images/titles/game-v1.png"
+      ],
+      "prompt": "Use case: isolated hand-painted Chinese fantasy game difficulty heading. Input image 1 is typography STYLE reference only. Scene/backdrop: perfectly uniform solid bright magenta #FF00FF. Text (verbatim): \"轻松\". Exactly these two simplified Chinese characters: 轻 松, once, one horizontal line. Style: match reference's creamy parchment and antique gold beveled faces, thick carved dark walnut wood outlines, subtle forest-green lower shading, small leaf accents at ends. Composition: front-facing bold readable glyphs, centered, entire lettering and leaves inside the middle 65 percent of canvas width, broad magenta margin on all sides. Constraints: accurate Chinese glyphs, no other text or strokes, no plaque, ribbon, UI, watermark or border; no gradient or shadow on background. Counters and gaps are solid magenta.",
+      "visualReview": "Source viewed individually: exact 轻松, consistent old-gold/wood lettering.",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "dd7a317c8eea578bfade5dbf2b877e6419b11ae4c711f82df473866c666de6f3",
+      "width": 1196,
+      "height": 522,
+      "crop": {
+        "x": 193,
+        "y": 248,
+        "width": 1196,
+        "height": 522,
+        "padding": 8
+      },
+      "backgroundRemoval": {
+        "method": "measured-magenta-title-unmatte",
+        "background": [
+          250.07812499999966,
+          2.6041666666666665,
+          176.63085937499986
+        ],
+        "cutoff": 154.0266927083332,
+        "spillFloor": 15,
+        "sampleRow": 8,
+        "ignoredEmptyBorderRows": 8,
+        "edgeColorCorrections": 8394,
+        "reference": "scripts/prepare-title-assets.mjs"
+      },
+      "normalizedAlphaPixels": 0,
+      "sha256": "eb14165029e984d187420e8aa8b47b13dd34911d82ade770975befc1c4016504",
+      "pixelValidation": {
+        "transparentPixels": 239848,
+        "antialiasedPixels": 22598,
+        "opaquePixels": 361866,
+        "nontransparentEdgePixels": 0,
+        "magentaSpillPixels": 0
+      }
+    },
+    {
+      "id": "title-normal-v1",
+      "kind": "title",
+      "text": "标准",
+      "generator": "ImageGen",
+      "version": 1,
+      "file": "public/assets/images/titles/normal-v1.png",
+      "source": "vibe_images/survival-title-normal-v1_1795437890256_8e63b9af.png",
+      "generationSize": "1536x1024",
+      "references": [
+        "public/assets/images/titles/game-v1.png"
+      ],
+      "prompt": "Use case: isolated hand-painted Chinese fantasy game difficulty heading. Input image 1 is typography STYLE reference only. Scene/backdrop: perfectly uniform solid bright magenta #FF00FF. Text (verbatim): \"标准\". Exactly these two simplified Chinese characters: 标 准, once, one horizontal line. Style: match reference's creamy parchment and antique gold beveled faces, thick carved dark walnut wood outlines, subtle forest-green lower shading, small leaf accents at ends. Composition: front-facing bold readable glyphs, centered, entire lettering and leaves inside the middle 65 percent of canvas width, broad magenta margin on all sides. Constraints: accurate Chinese glyphs, no other text or strokes, no plaque, ribbon, UI, watermark or border; no gradient or shadow on background. Counters and gaps are solid magenta.",
+      "visualReview": "Source viewed individually: exact 标准, consistent old-gold/wood lettering.",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "0cbb560386fa5724da5d4362d8ffd45d1bf97d42408963875071badc4dc3ffb7",
+      "width": 1366,
+      "height": 559,
+      "crop": {
+        "x": 88,
+        "y": 222,
+        "width": 1366,
+        "height": 559,
+        "padding": 8
+      },
+      "backgroundRemoval": {
+        "method": "measured-magenta-title-unmatte",
+        "background": [
+          253.4570312499978,
+          0.3730468750000012,
+          186.3971354166658
+        ],
+        "cutoff": 166.0240885416658,
+        "spillFloor": 15,
+        "sampleRow": 8,
+        "ignoredEmptyBorderRows": 8,
+        "edgeColorCorrections": 11041,
+        "reference": "scripts/prepare-title-assets.mjs"
+      },
+      "normalizedAlphaPixels": 0,
+      "sha256": "edceb3b8d8ea58295430cff096f00ef0acf83906c8ea366a25b33ed9a9a3cfae",
+      "pixelValidation": {
+        "transparentPixels": 258926,
+        "antialiasedPixels": 26373,
+        "opaquePixels": 478295,
+        "nontransparentEdgePixels": 0,
+        "magentaSpillPixels": 0
+      }
+    },
+    {
+      "id": "title-hard-v1",
+      "kind": "title",
+      "text": "困难",
+      "generator": "ImageGen",
+      "version": 1,
+      "file": "public/assets/images/titles/hard-v1.png",
+      "source": "vibe_images/survival-title-hard-v1-magenta_1795437988853_f50ff6b1.png",
+      "generationSize": "1536x1024",
+      "references": [
+        "vibe_images/survival-title-hard-v1_1795437934163_f97524c8.png"
+      ],
+      "prompt": "Precise background-only edit. Input image 1 is the edit target. Preserve the exact title \"困难\", its two Chinese glyphs, shape, size, position, creamy antique-gold faces, dark wooden outlines, green lower shading, all leaf accents and every foreground detail unchanged. Replace ONLY the current reddish-pink backdrop with pure fully saturated MAGENTA RGB(255,0,255), hexadecimal #FF00FF, the bright purple-pink chroma screen color with equal maximum red and blue and zero green. It must be perfectly flat and uniform in the exterior and inside every glyph counter and gap. No texture, gradient, shadow or red-pink tint on background. No additional text or objects, no crop.",
+      "generationHistory": [
+        {
+          "generator": "ImageGen",
+          "version": "v1-initial-superseded",
+          "width": 1536,
+          "height": 1024,
+          "source": "vibe_images/survival-title-hard-v1_1795437934163_f97524c8.png",
+          "generationSize": "1536x1024",
+          "references": [
+            "public/assets/images/titles/game-v1.png"
+          ],
+          "prompt": "Use case: isolated hand-painted Chinese fantasy game difficulty heading. Input image 1 is typography STYLE reference only. Scene/backdrop: perfectly uniform solid bright magenta #FF00FF. Text (verbatim): \"困难\". Exactly these two simplified Chinese characters: 困 难, once, one horizontal line. Style: match reference's creamy parchment and antique gold beveled faces, thick carved dark walnut wood outlines, subtle forest-green lower shading, small leaf accents at ends. Composition: front-facing bold readable glyphs, centered, entire lettering and leaves inside the middle 65 percent of canvas width, broad magenta margin on all sides. Constraints: accurate Chinese glyphs, no other text or strokes, no plaque, ribbon, UI, watermark or border; no gradient or shadow on background. Counters and gaps are solid magenta.",
+          "disposition": "Superseded: background too red-pink for the measured magenta-title pipeline; background-only correction generated."
+        }
+      ],
+      "visualReview": "Source viewed individually: exact 困难, background correction preserved all glyph strokes.",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "95a6d8efb4e7aac63696cc1931e09c575b68836d14644a58c9539a66be333389",
+      "width": 1237,
+      "height": 607,
+      "crop": {
+        "x": 165,
+        "y": 212,
+        "width": 1237,
+        "height": 607,
+        "padding": 8
+      },
+      "backgroundRemoval": {
+        "method": "measured-magenta-title-unmatte",
+        "background": [
+          248.42382812499906,
+          0.18164062499999975,
+          253.4049479166657
+        ],
+        "cutoff": 170,
+        "spillFloor": 15,
+        "sampleRow": 8,
+        "ignoredEmptyBorderRows": 8,
+        "edgeColorCorrections": 6631,
+        "reference": "scripts/prepare-title-assets.mjs"
+      },
+      "normalizedAlphaPixels": 0,
+      "sha256": "dc97e1c79986dca468e0ef1cffdd1bb0841110d1217d5234b00818519c4351f4",
+      "pixelValidation": {
+        "transparentPixels": 257127,
+        "antialiasedPixels": 17786,
+        "opaquePixels": 475946,
+        "nontransparentEdgePixels": 0,
+        "magentaSpillPixels": 0
+      }
+    },
+    {
+      "id": "title-forest-v1",
+      "kind": "title",
+      "text": "翠影林地",
+      "generator": "ImageGen",
+      "version": 1,
+      "file": "public/assets/images/titles/forest-v1.png",
+      "source": "vibe_images/survival-title-forest-v1_1795438048930_d565ee43.png",
+      "generationSize": "1536x1024",
+      "references": [
+        "public/assets/images/titles/game-v1.png"
+      ],
+      "prompt": "Use case: isolated hand-painted Chinese fantasy game map heading. Input image 1 is typography STYLE reference only, not wording or layout. Backdrop: perfectly uniform pure MAGENTA RGB(255,0,255), #FF00FF, equal maximum red and blue, zero green. Text (verbatim): \"翠影林地\". Exactly four simplified Chinese characters in this order: 翠 影 林 地, once, one horizontal line. Style: match reference's creamy parchment and antique gold beveled faces, thick carved dark walnut wood outlines, subtle forest-green lower shading, small restrained leaf accents at ends. Composition: frontal bold readable glyphs; entire title AND leaves centered inside the middle 70 percent of canvas width, middle 40 percent of height, generous blank magenta margins; no clipped silhouette. Constraints: strict accurate glyphs, no added text/strokes, no plaque, banner, UI, watermark or border; no background gradient or shadows. All counters and gaps are the same pure magenta.",
+      "visualReview": "Source viewed individually: exact 翠影林地, complete lettering and leaf silhouette.",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "c0f9b51e6f957a76829f1892d4e25e012ade5ecd0a1861edae2cd9e8b25a66be",
+      "width": 1508,
+      "height": 424,
+      "crop": {
+        "x": 20,
+        "y": 303,
+        "width": 1508,
+        "height": 424,
+        "padding": 8
+      },
+      "backgroundRemoval": {
+        "method": "measured-magenta-title-unmatte",
+        "background": [
+          250.7682291666687,
+          0.0026041666666666665,
+          253.21484374999898
+        ],
+        "cutoff": 170,
+        "spillFloor": 15,
+        "sampleRow": 8,
+        "ignoredEmptyBorderRows": 8,
+        "edgeColorCorrections": 7447,
+        "reference": "scripts/prepare-title-assets.mjs"
+      },
+      "normalizedAlphaPixels": 0,
+      "sha256": "a96b5709a6442469b98292fe455ae2270dd382d446c7a7a16079fd29dd326cd1",
+      "pixelValidation": {
+        "transparentPixels": 219869,
+        "antialiasedPixels": 18435,
+        "opaquePixels": 401088,
+        "nontransparentEdgePixels": 0,
+        "magentaSpillPixels": 0
+      }
+    },
+    {
+      "id": "title-volcano-v1",
+      "kind": "title",
+      "text": "熔火裂谷",
+      "generator": "ImageGen",
+      "version": 1,
+      "file": "public/assets/images/titles/volcano-v1.png",
+      "source": "vibe_images/survival-title-volcano-v1_1795438089780_f89aed62.png",
+      "generationSize": "1536x1024",
+      "references": [
+        "public/assets/images/titles/game-v1.png"
+      ],
+      "prompt": "Use case: isolated hand-painted Chinese fantasy game map heading. Input image 1 is typography STYLE reference only, not wording or layout. Backdrop: perfectly uniform pure MAGENTA RGB(255,0,255), #FF00FF, equal maximum red and blue, zero green. Text (verbatim): \"熔火裂谷\". Exactly four simplified Chinese characters in this order: 熔 火 裂 谷, once, one horizontal line. Style: match reference's creamy parchment and antique gold beveled faces, thick carved dark walnut wood outlines, subtle forest-green lower shading, small restrained leaf accents at ends. Composition: frontal bold readable glyphs; entire title AND leaves centered inside the middle 70 percent of canvas width, middle 40 percent of height, generous blank magenta margins; no clipped silhouette. Constraints: strict accurate glyphs, especially 熔 with 火 radical and 容 component, no added text/strokes, no flames or lava illustrations, no plaque, banner, UI, watermark or border; no background gradient or shadows. All counters and gaps are the same pure magenta.",
+      "visualReview": "Source viewed individually: exact 熔火裂谷, complete silhouette, no flame illustration.",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "62b146521882b5296bbd084142ac97f40aecb972e7484b40ed6ed3a007dd6513",
+      "width": 1536,
+      "height": 422,
+      "crop": {
+        "x": 0,
+        "y": 280,
+        "width": 1536,
+        "height": 422,
+        "padding": 8
+      },
+      "backgroundRemoval": {
+        "method": "measured-magenta-title-unmatte",
+        "background": [
+          248.72916666666657,
+          1.171875000000007,
+          167.28580729166734
+        ],
+        "cutoff": 146.11393229166734,
+        "spillFloor": 15,
+        "sampleRow": 8,
+        "ignoredEmptyBorderRows": 8,
+        "edgeColorCorrections": 10825,
+        "reference": "scripts/prepare-title-assets.mjs"
+      },
+      "normalizedAlphaPixels": 0,
+      "sha256": "14c3e3a3b00fd3d10886e85a62300e7800879237652a4086ad1e1ce9cd806751",
+      "pixelValidation": {
+        "transparentPixels": 216370,
+        "antialiasedPixels": 19367,
+        "opaquePixels": 412455,
+        "nontransparentEdgePixels": 0,
+        "magentaSpillPixels": 0
+      }
+    },
+    {
+      "id": "title-polar-v1",
+      "kind": "title",
+      "text": "凛冬雪原",
+      "generator": "ImageGen",
+      "version": 1,
+      "file": "public/assets/images/titles/polar-v1.png",
+      "source": "vibe_images/survival-title-polar-v1_1795438127305_54ddd434.png",
+      "generationSize": "1536x1024",
+      "references": [
+        "public/assets/images/titles/game-v1.png"
+      ],
+      "prompt": "Use case: isolated hand-painted Chinese fantasy game map heading. Input image 1 is typography STYLE reference only, not wording or layout. Backdrop: perfectly uniform pure MAGENTA RGB(255,0,255), #FF00FF, equal maximum red and blue, zero green. Text (verbatim): \"凛冬雪原\". Exactly four simplified Chinese characters in this order: 凛 冬 雪 原, once, one horizontal line. Style: match reference's creamy parchment and antique gold beveled faces, thick carved dark walnut wood outlines, subtle forest-green lower shading, small restrained leaf accents at ends. Composition: frontal bold readable glyphs; entire title AND leaves centered inside the middle 70 percent of canvas width, middle 40 percent of height, generous blank magenta margins; no clipped silhouette. Constraints: strict accurate glyphs, especially 凛 uses two-dot ice radical 冫, no added text/strokes, no ice illustrations, no plaque, banner, UI, watermark or border; no background gradient or shadows. All counters and gaps are the same pure magenta.",
+      "visualReview": "Source viewed individually: exact 凛冬雪原, small decorative arrow matching existing brand style.",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "6abdbf1c0aa4e015acf6aff78ac2a21c1de39d15efed41d89fececc77ce03e39",
+      "width": 1502,
+      "height": 452,
+      "crop": {
+        "x": 27,
+        "y": 290,
+        "width": 1502,
+        "height": 452,
+        "padding": 8
+      },
+      "backgroundRemoval": {
+        "method": "measured-magenta-title-unmatte",
+        "background": [
+          251.56835937500085,
+          0.20768229166666607,
+          176.24609375000003
+        ],
+        "cutoff": 156.03841145833337,
+        "spillFloor": 15,
+        "sampleRow": 8,
+        "ignoredEmptyBorderRows": 8,
+        "edgeColorCorrections": 18451,
+        "reference": "scripts/prepare-title-assets.mjs"
+      },
+      "normalizedAlphaPixels": 0,
+      "sha256": "2d0c75ffdfde71c0e7beb1d1a5c091aa3f135e7bc34373a31cd88fcfc12f54e8",
+      "pixelValidation": {
+        "transparentPixels": 244895,
+        "antialiasedPixels": 26965,
+        "opaquePixels": 407044,
+        "nontransparentEdgePixels": 0,
+        "magentaSpillPixels": 0
+      }
+    },
+    {
+      "id": "title-reward-v2",
+      "kind": "title",
+      "text": "生存馈赠",
+      "generator": "ImageGen",
+      "version": 2,
+      "file": "public/assets/images/titles/reward-v2.png",
+      "source": "vibe_images/survival-title-reward-v2_1795438207407_e7a900fa.png",
+      "generationSize": "1536x1024",
+      "references": [
+        "public/assets/images/titles/game-v1.png"
+      ],
+      "prompt": "Use case: isolated hand-painted Chinese fantasy game reward heading. Input image 1 is typography STYLE reference only. Backdrop: perfectly uniform pure MAGENTA RGB(255,0,255), #FF00FF. Text (verbatim): \"生存馈赠\". Exactly these four simplified Chinese characters in order: 生 存 馈 赠, once, one horizontal line. Pay special attention to 馈 (饣+贵) and 赠 (贝+曾), fully accurate legible strokes. Style: match reference's creamy parchment and antique gold beveled faces, thick carved dark walnut wood outlines, subtle forest-green lower shading, restrained tiny leaf accents at both ends. Composition: front-facing, entire title and leaves centered inside middle 70 percent width and 40 percent height with broad empty magenta margins. Constraints: no other text, no extra strokes, no clipped leaves, no plaque, banner, UI, watermark or border; counters and gaps solid magenta, no gradient or background shadow.",
+      "visualReview": "Source viewed individually: exact 生存馈赠, no clipping.",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "7e4fc207d54788aff22cf9d55ad5f41fd0ea26769148ad372e8f789d16164d80",
+      "width": 1488,
+      "height": 382,
+      "crop": {
+        "x": 26,
+        "y": 305,
+        "width": 1488,
+        "height": 382,
+        "padding": 8
+      },
+      "backgroundRemoval": {
+        "method": "measured-magenta-title-unmatte",
+        "background": [
+          248.15039062500077,
+          20.179036458333346,
+          172.6712239583341
+        ],
+        "cutoff": 132.49218750000077,
+        "spillFloor": 15,
+        "sampleRow": 8,
+        "ignoredEmptyBorderRows": 8,
+        "edgeColorCorrections": 9770,
+        "reference": "scripts/prepare-title-assets.mjs"
+      },
+      "normalizedAlphaPixels": 0,
+      "sha256": "a0c7f09f5871c3df493b85c3451ced13489e57834bcadd163e9fc1ae46d83317",
+      "pixelValidation": {
+        "transparentPixels": 218915,
+        "antialiasedPixels": 17086,
+        "opaquePixels": 332415,
+        "nontransparentEdgePixels": 0,
+        "magentaSpillPixels": 0
+      }
+    },
+    {
+      "id": "title-victory-v2",
+      "kind": "title",
+      "text": "生存成功",
+      "generator": "ImageGen",
+      "version": 2,
+      "file": "public/assets/images/titles/victory-v2.png",
+      "source": "vibe_images/survival-title-victory-v2_1795438228887_2774d647.png",
+      "generationSize": "1536x1024",
+      "references": [
+        "public/assets/images/titles/game-v1.png"
+      ],
+      "prompt": "Use case: isolated hand-painted Chinese fantasy game victory heading. Input image 1 is typography STYLE reference only. Backdrop: perfectly uniform pure MAGENTA RGB(255,0,255), #FF00FF. Text (verbatim): \"生存成功\". Exactly these four simplified Chinese characters in order: 生 存 成 功, once, one horizontal line. Style: match reference's creamy parchment and antique gold beveled faces, thick carved dark walnut wood outlines, subtle forest-green lower shading, restrained tiny leaf accents at both ends. Composition: front-facing bold clear accurate Chinese glyphs, entire title and leaves centered inside middle 70 percent width and 40 percent height with broad empty magenta margins. Constraints: no other text or extra strokes, no clipped leaves, no plaque, banner, UI, watermark or border; counters and gaps solid magenta, no gradient or background shadow.",
+      "visualReview": "Source viewed individually: exact 生存成功, no clipping.",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "4aa9d7900c7626a1b51053d5dd2c395685d242b92d97dcf690e95e06a1f8fe7c",
+      "width": 1483,
+      "height": 411,
+      "crop": {
+        "x": 30,
+        "y": 299,
+        "width": 1483,
+        "height": 411,
+        "padding": 8
+      },
+      "backgroundRemoval": {
+        "method": "measured-magenta-title-unmatte",
+        "background": [
+          245.6809895833366,
+          11.24218750000003,
+          155.7552083333322
+        ],
+        "cutoff": 124.51302083333218,
+        "spillFloor": 15,
+        "sampleRow": 8,
+        "ignoredEmptyBorderRows": 8,
+        "edgeColorCorrections": 10595,
+        "reference": "scripts/prepare-title-assets.mjs"
+      },
+      "normalizedAlphaPixels": 0,
+      "sha256": "b9e26e5c55c1dd842d34e4e349bd209ccd674df73da615d65f2c801e75816b20",
+      "pixelValidation": {
+        "transparentPixels": 204931,
+        "antialiasedPixels": 19112,
+        "opaquePixels": 385470,
+        "nontransparentEdgePixels": 0,
+        "magentaSpillPixels": 0
+      }
+    },
+    {
+      "id": "title-defeat-v2",
+      "kind": "title",
+      "text": "生存失败",
+      "generator": "ImageGen",
+      "version": 2,
+      "file": "public/assets/images/titles/defeat-v2.png",
+      "source": "vibe_images/survival-title-defeat-v2_1795438255009_3c74f234.png",
+      "generationSize": "1536x1024",
+      "references": [
+        "public/assets/images/titles/game-v1.png"
+      ],
+      "prompt": "Use case: isolated hand-painted Chinese fantasy game defeat heading. Input image 1 is typography STYLE reference only. Backdrop: perfectly uniform pure MAGENTA RGB(255,0,255), #FF00FF. Text (verbatim): \"生存失败\". Exactly these four simplified Chinese characters in order: 生 存 失 败, once, one horizontal line. Style: match reference's creamy parchment and antique gold beveled faces, thick carved dark walnut wood outlines, subtle forest-green lower shading, restrained tiny leaf accents at both ends. Composition: front-facing bold clear accurate Chinese glyphs, entire title and leaves centered inside middle 70 percent width and 40 percent height with broad empty magenta margins. Constraints: no other text or extra strokes, no clipped leaves, no plaque, banner, UI, watermark or border; counters and gaps solid magenta, no gradient or background shadow.",
+      "visualReview": "Source viewed individually: exact 生存失败, no clipping.",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "f8d3b63868d86d6310c20416f6e1828d1f723ba1ce38960800c2800211a9a652",
+      "width": 1507,
+      "height": 408,
+      "crop": {
+        "x": 23,
+        "y": 292,
+        "width": 1507,
+        "height": 408,
+        "padding": 8
+      },
+      "backgroundRemoval": {
+        "method": "measured-magenta-title-unmatte",
+        "background": [
+          242.87109375000065,
+          2.7207031250000093,
+          135.22200520833337
+        ],
+        "cutoff": 112.50130208333337,
+        "spillFloor": 15,
+        "sampleRow": 8,
+        "ignoredEmptyBorderRows": 8,
+        "edgeColorCorrections": 9764,
+        "reference": "scripts/prepare-title-assets.mjs"
+      },
+      "normalizedAlphaPixels": 0,
+      "sha256": "8ab8956374ff3a2e783651a8f6170c9e71dee33286e7a3fc25119a953cd15be8",
+      "pixelValidation": {
+        "transparentPixels": 209991,
+        "antialiasedPixels": 18737,
+        "opaquePixels": 386128,
+        "nontransparentEdgePixels": 0,
+        "magentaSpillPixels": 0
+      }
+    },
+    {
+      "id": "title-help-v2",
+      "kind": "title",
+      "text": "生存指南",
+      "generator": "ImageGen",
+      "version": 2,
+      "file": "public/assets/images/titles/help-v2.png",
+      "source": "vibe_images/survival-title-help-v2_1795438312106_8b48fd49.png",
+      "generationSize": "1536x1024",
+      "references": [
+        "public/assets/images/titles/game-v1.png"
+      ],
+      "prompt": "Use case: isolated hand-painted Chinese fantasy game help heading. Input image 1 is typography STYLE reference only. Backdrop: perfectly uniform pure MAGENTA RGB(255,0,255), #FF00FF. Text (verbatim): \"生存指南\". Exactly these four simplified Chinese characters in order: 生 存 指 南, once, one horizontal line. Style: match reference's creamy parchment and antique gold beveled faces, thick carved dark walnut wood outlines, subtle forest-green lower shading, restrained tiny leaf accents at both ends. Composition: front-facing bold clear accurate Chinese glyphs, entire title and leaves centered inside middle 70 percent width and 40 percent height with broad empty magenta margins. Constraints: no other text or extra strokes, no clipped leaves, no plaque, banner, UI, watermark or border; counters and gaps solid magenta, no gradient or background shadow.",
+      "visualReview": "Source viewed individually: exact 生存指南, no clipping.",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceSha256": "f7105e6b9f8106e12cf00edd433f868ad8738821f81d971b33ae355a281a52af",
+      "width": 1470,
+      "height": 423,
+      "crop": {
+        "x": 33,
+        "y": 287,
+        "width": 1470,
+        "height": 423,
+        "padding": 8
+      },
+      "backgroundRemoval": {
+        "method": "measured-magenta-title-unmatte",
+        "background": [
+          249.7610677083333,
+          0.013671874999999997,
+          179.20507812499977
+        ],
+        "cutoff": 159.19140624999977,
+        "spillFloor": 15,
+        "sampleRow": 8,
+        "ignoredEmptyBorderRows": 8,
+        "edgeColorCorrections": 12203,
+        "reference": "scripts/prepare-title-assets.mjs"
+      },
+      "normalizedAlphaPixels": 0,
+      "sha256": "f066bc055bc37aaf4fd492bbaa18e7a3c21568f9fc0fb7b8a965c4a37820483a",
+      "pixelValidation": {
+        "transparentPixels": 209946,
+        "antialiasedPixels": 24669,
+        "opaquePixels": 387195,
+        "nontransparentEdgePixels": 0,
+        "magentaSpillPixels": 0
+      }
+    },
+    {
+      "id": "cover-v1",
+      "kind": "landscape",
+      "generator": "ImageGen",
+      "version": 1,
+      "file": "public/assets/images/ui/cover-v1.png",
+      "source": "vibe_images/survival-cover-v1_1795437065101_99344be6.png",
+      "generationSize": "1792x1024",
+      "runtimeSize": {
+        "width": 1280,
+        "height": 720
+      },
+      "references": [],
+      "prompt": "Use case: original hand-painted fantasy survival game cover, widescreen composition to crop to exact 16:9. Scene: a beautiful continuous fantasy world merging lush ancient woodland on the left, distant copper-red volcanic peaks at upper right, and crystalline ice-blue polar mountains farther right. Style: premium hand-painted 2D game illustration, visible gouache brushwork, warm parchment-gold highlights, sculpted organic forms, charming adventurous storybook atmosphere, not photorealistic. Composition: rich detailed foliage, rocks and landscape frame the outer edges, a broad softly lit misty woodland clearing fills the central 55% and lower central area, calm low-detail negative space for an existing title and one start button. No central hero or focal object. Keep scenery coherent rather than separate panels. Lighting: magical dawn, subtle warm sunbeams meeting cool blue distance. Constraints: no text, no letters, no logo, no watermark, no UI, no buttons, no border, no frame, no characters; keep central title and button zones uncluttered.",
+      "visualReview": "Viewed source individually: coherent woodland/volcano/polar cover, no text or UI, open central mist and lower clearing.",
+      "sourceWidth": 1792,
+      "sourceHeight": 1024,
+      "sourceSha256": "6b03fc4e6650367e2abe13dd26511cf063c439612840ddafd88d7d01dc49fa24",
+      "width": 1280,
+      "height": 720,
+      "crop": {
+        "x": 0,
+        "y": 8,
+        "width": 1792,
+        "height": 1008,
+        "padding": 0
+      },
+      "backgroundRemoval": null,
+      "normalizedAlphaPixels": 0,
+      "sha256": "af9cf3b1d50643d648a382d1f8d70f31d34a500451dd1bc4ba7c3e39951ad1ed",
+      "pixelValidation": {
+        "transparentPixels": 0,
+        "antialiasedPixels": 0,
+        "opaquePixels": 921600,
+        "nontransparentEdgePixels": 3996,
+        "magentaSpillPixels": 0
+      }
+    },
+    {
+      "id": "map-forest-v1",
+      "kind": "landscape",
+      "generator": "ImageGen",
+      "version": 1,
+      "file": "public/assets/images/maps/forest-v1.png",
+      "source": "vibe_images/survival-forest-v1_1795437102085_6a6c62a7.png",
+      "generationSize": "1792x1024",
+      "runtimeSize": {
+        "width": 1280,
+        "height": 720
+      },
+      "references": [],
+      "prompt": "Use case: original 2D hand-painted fantasy game battle background, single-screen open survival arena, widescreen to crop to exact 16:9. Scene: woodland ground seen from directly overhead, orthographic top-down camera, no horizon, no sky. Primary subject: one enormous uninterrupted flat walkable muted moss-green and warm earth clearing, occupying roughly 80 percent of the image area, with extremely subtle low-contrast grass and soil brush textures. Composition: decorative leafy tree canopy tips, ferns, tiny mushrooms, mossy stones confined to a very thin outermost edge band, at most 5 percent of width/height on each side, no inward obstructions. Most of the canvas is plain low-detail navigable ground. Style: premium hand-painted storybook fantasy game, soft gouache shapes, organic warm brown outlines on edge details, golden sunlight and forest greens, readable behind small character sprites. Constraints: no paths dividing arena, no central trees, walls, rocks, ruins, fire, pits, water, thorns, hazards, danger circles, rings or ground symbols; no characters, no buildings, no text, no UI, no border. Flat overhead ground, NOT a perspective landscape or a bowl-shaped enclosed arena.",
+      "visualReview": "Viewed source individually: top-down continuous moss/earth floor, decoration at outer edges only, no central obstacles, text, UI or hazard markings.",
+      "sourceWidth": 1792,
+      "sourceHeight": 1024,
+      "sourceSha256": "89a04e22407614a619ad031be48b1dd1aa541c73f66b20ba349838a2cfcf039b",
+      "width": 1280,
+      "height": 720,
+      "crop": {
+        "x": 0,
+        "y": 8,
+        "width": 1792,
+        "height": 1008,
+        "padding": 0
+      },
+      "backgroundRemoval": null,
+      "normalizedAlphaPixels": 0,
+      "sha256": "2520818722bcf3db7c7fe5ca3b3613bc7d4bb4d49777ca2f221c44dd4d87e1be",
+      "pixelValidation": {
+        "transparentPixels": 0,
+        "antialiasedPixels": 0,
+        "opaquePixels": 921600,
+        "nontransparentEdgePixels": 3996,
+        "magentaSpillPixels": 0
+      }
+    },
+    {
+      "id": "map-volcano-v1",
+      "kind": "landscape",
+      "generator": "ImageGen",
+      "version": 1,
+      "file": "public/assets/images/maps/volcano-v1.png",
+      "source": "vibe_images/survival-volcano-v1_1795437217629_7cc59238.png",
+      "generationSize": "1792x1024",
+      "runtimeSize": {
+        "width": 1280,
+        "height": 720
+      },
+      "references": [
+        "vibe_images/survival-forest-v1_1795437102085_6a6c62a7.png"
+      ],
+      "prompt": "Use case: original 2D hand-painted fantasy game battle background, widescreen to crop to exact 16:9. Input image 1 is STYLE AND OPEN ARENA LAYOUT reference only: keep its overhead camera, painterly brushwork, broad empty floor and extremely thin edge decoration, but replace all woodland content with a volcanic biome. Scene: directly overhead orthographic view of an enormous uninterrupted flat copper-brown ash and cooled basalt plain. Roughly 80 percent of image area is completely navigable low-detail ground, muted warm gray-brown, subtle softly painted mineral texture, no high contrast cracks. Decorations only in the outermost 5 percent edge band: a few charcoal rocks and copper-red glowing lava visible beyond the extreme frame corners. Warm low dramatic lighting, readable silhouettes for game sprites. Constraints: NO lava or fissures within central floor, no central rocks, walls, ruins, vent, crater, fire, pits, danger circles, rings, symbols, buildings or characters; no horizon, sky or perspective landscape; no text, UI, watermark, border. NOT a bowl or enclosed ring. The open ground must remain flat and safe-looking throughout the center.",
+      "visualReview": "Viewed source individually: low-detail flat copper-brown floor, lava confined to extreme corners, no central vents/fissures/hazards/text.",
+      "sourceWidth": 1792,
+      "sourceHeight": 1024,
+      "sourceSha256": "931a069b625bad3b78d5e1cf633cccd9550e187017f51ba422d8e97753eb2ee8",
+      "width": 1280,
+      "height": 720,
+      "crop": {
+        "x": 0,
+        "y": 8,
+        "width": 1792,
+        "height": 1008,
+        "padding": 0
+      },
+      "backgroundRemoval": null,
+      "normalizedAlphaPixels": 4195,
+      "sha256": "08e9e2fa18b2328b648d8e36509a9a9794d61120396ea18640fa73644d29938e",
+      "pixelValidation": {
+        "transparentPixels": 0,
+        "antialiasedPixels": 0,
+        "opaquePixels": 921600,
+        "nontransparentEdgePixels": 3996,
+        "magentaSpillPixels": 0
+      }
+    },
+    {
+      "id": "map-polar-v1",
+      "kind": "landscape",
+      "generator": "ImageGen",
+      "version": 1,
+      "file": "public/assets/images/maps/polar-v1.png",
+      "source": "vibe_images/survival-polar-v1_1795437274227_aa814579.png",
+      "generationSize": "1792x1024",
+      "runtimeSize": {
+        "width": 1280,
+        "height": 720
+      },
+      "references": [
+        "vibe_images/survival-forest-v1_1795437102085_6a6c62a7.png"
+      ],
+      "prompt": "Use case: original 2D hand-painted fantasy game battle background, widescreen to crop to exact 16:9. Input image 1 is STYLE AND OPEN ARENA LAYOUT reference only: borrow overhead camera, painterly brushwork, broad empty floor and thin edge decoration; do not retain the forest biome. Scene: directly overhead orthographic view of an enormous uninterrupted flat polar snowfield. Roughly 80 percent of image area is entirely walkable low-detail muted ice-blue snow, very subtle soft wind-brushed texture and tiny blue-gray shading, not glaring pure white. Decorations confined to outermost 5 percent edge band: a few frost-covered stones, snow-laden pine canopy tips and small pale ice crystals, nothing protruding toward center. Style: premium hand-painted storybook fantasy, soft gouache, cool blue palette, gentle diffuse winter light, readable behind small sprites. Constraints: no central boulders, cliffs, walls, trees, campfire, holes, pools, crevasses, ice cracks, paths, danger circles, rings or symbols; no characters or structures; no horizon, sky or landscape perspective; no text, UI, watermark, border. Flat continuous safe-looking snow throughout the center, NOT an enclosed bowl.",
+      "visualReview": "Viewed source individually: continuous ice-blue snowfield, thin sparse edge decoration, no central campfire, walls, crevasses or danger markings.",
+      "sourceWidth": 1792,
+      "sourceHeight": 1024,
+      "sourceSha256": "daf2dba71eed2e4bbb9352e4777c863b4f4579bcb5be1d74e313a72f969d8c1e",
+      "width": 1280,
+      "height": 720,
+      "crop": {
+        "x": 0,
+        "y": 8,
+        "width": 1792,
+        "height": 1008,
+        "padding": 0
+      },
+      "backgroundRemoval": null,
+      "normalizedAlphaPixels": 1027,
+      "sha256": "648813a275fc4f7396cbdc65182362630833ff74b665468a56e0ef6c8b3e3136",
+      "pixelValidation": {
+        "transparentPixels": 0,
+        "antialiasedPixels": 0,
+        "opaquePixels": 921600,
+        "nontransparentEdgePixels": 3996,
+        "magentaSpillPixels": 0
+      }
+    },
+    {
+      "id": "difficulty-easy-v1",
+      "kind": "card",
+      "generator": "ImageGen",
+      "version": 1,
+      "file": "public/assets/images/ui/difficulty-easy-v1.png",
+      "source": "vibe_images/survival-difficulty-easy-v1_1795437315492_d0684511.png",
+      "generationSize": "1024x1536",
+      "runtimeSize": {
+        "width": 640,
+        "height": 960
+      },
+      "references": [],
+      "prompt": "Use case: original vertical 2:3 illustration for an easy difficulty selection card in a hand-painted fantasy survival game. Scene: a gentle welcoming woodland camp in a sunlit clearing, a small simple canvas tent beneath ancient green trees, a tidy little campfire with warm amber light, soft moss and ferns, restful trail into a luminous forest. Style: premium hand-painted storybook fantasy game illustration, visible gouache brush strokes, sculpted organic silhouettes, rich but soft forest greens, warm brown and parchment-gold accents, painterly rather than photorealistic. Composition: one full-bleed vertical scene, camp in lower-middle third, lovely layered trees framing depth, readable at small card size; no close-up objects cropped awkwardly. Mood: peaceful, inviting, a safe beginning to adventure. Constraints: no text, letters, numbers, logo, watermark, UI, frame, card border, banners or labels; no people; NOT a card mockup, only the edge-to-edge illustration.",
+      "visualReview": "Viewed source individually: peaceful sunlit camp, full-bleed 2:3, no frame or text. Style reference for the two other cards.",
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "sourceSha256": "614eb92455d563d9ce1fc0de8eb162e249a0e00bae542c93fbebd7cd11a3f4b5",
+      "width": 640,
+      "height": 960,
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 1536,
+        "padding": 0
+      },
+      "backgroundRemoval": null,
+      "normalizedAlphaPixels": 0,
+      "sha256": "327c4363a7c9c7224bda92e91e30c9aacd1d5ee9fb5c38096c384f0ab0153177",
+      "pixelValidation": {
+        "transparentPixels": 0,
+        "antialiasedPixels": 0,
+        "opaquePixels": 614400,
+        "nontransparentEdgePixels": 3196,
+        "magentaSpillPixels": 0
+      }
+    },
+    {
+      "id": "difficulty-normal-v1",
+      "kind": "card",
+      "generator": "ImageGen",
+      "version": 1,
+      "file": "public/assets/images/ui/difficulty-normal-v1.png",
+      "source": "vibe_images/survival-difficulty-normal-v1_1795437409641_3d98fa9d.png",
+      "generationSize": "1024x1536",
+      "runtimeSize": {
+        "width": 640,
+        "height": 960
+      },
+      "references": [
+        "vibe_images/survival-difficulty-easy-v1_1795437315492_d0684511.png"
+      ],
+      "prompt": "Use case: original vertical 2:3 illustration for normal difficulty selection, matching a set of hand-painted fantasy survival game cards. Input image 1 is strictly the STYLE reference: match its gouache brushwork, organic silhouette shapes, level of detail, woodland world, layered composition, and painterly lighting exactly. Do not copy its campsite. New scene: one small courageous hooded woodland ranger with bow and quiver, seen from behind in the lower-middle third, setting out on a moonlit trail through an ancient mysterious night forest. Tall twisted trees frame blue-green darkness, a few fireflies and faint golden light along the trail, distant mist promises adventure. Medium challenge, brave and adventurous rather than horrific. Ranger remains small in the grand forest. Palette: rich forest greens, moonlit blue, subtle warm parchment-gold highlights. Constraints: full-bleed illustration only, no text, letters, numbers, logo, watermark, UI, border, card frame, banner or label. Keep exactly the same hand-painted storybook fantasy art direction as the reference.",
+      "visualReview": "Viewed source individually: brave ranger entering night forest, consistent gouache style, full-bleed 2:3, no frame/text.",
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "sourceSha256": "ac779f77106c889b9ac78179eb3a72804b95c99e55ed637fac88a946f31dc419",
+      "width": 640,
+      "height": 960,
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 1536,
+        "padding": 0
+      },
+      "backgroundRemoval": null,
+      "normalizedAlphaPixels": 3773,
+      "sha256": "0426b1c7f3bbb63e41afc80ebeeecc47d2219b13912539397178e484ff5f5857",
+      "pixelValidation": {
+        "transparentPixels": 0,
+        "antialiasedPixels": 0,
+        "opaquePixels": 614400,
+        "nontransparentEdgePixels": 3196,
+        "magentaSpillPixels": 0
+      }
+    },
+    {
+      "id": "difficulty-hard-v1",
+      "kind": "card",
+      "generator": "ImageGen",
+      "version": 1,
+      "file": "public/assets/images/ui/difficulty-hard-v1.png",
+      "source": "vibe_images/survival-difficulty-hard-v1_1795437479714_dadc6262.png",
+      "generationSize": "1024x1536",
+      "runtimeSize": {
+        "width": 640,
+        "height": 960
+      },
+      "references": [
+        "vibe_images/survival-difficulty-easy-v1_1795437315492_d0684511.png",
+        "vibe_images/survival-difficulty-normal-v1_1795437409641_3d98fa9d.png"
+      ],
+      "prompt": "Use case: original vertical 2:3 illustration for hard difficulty selection, completing a matching hand-painted fantasy survival game card set. Input images 1 and 2 are STYLE references only: match their gouache brushwork, sculpted organic forms, painterly lighting, detail level and layered epic composition exactly; image 2 also establishes the small hooded ranger's appearance. New scene: a dangerous copper-red volcanic battlefield, lava flowing between broken black basalt ridges, distant erupting volcano beneath smoky ember-lit sky. A small brave hooded ranger with bow and quiver, viewed from behind in the lower-middle third, stands on stable dark stone facing the dangerous landscape. Convey difficult survival through jagged terrain and blazing distant lava, not gore. Palette: charcoal, copper, burnt red, ancient golden firelight; keep the same storybook fantasy world as the gentle woodland and night forest cards. Constraints: one full-bleed vertical illustration only; no text, letters, numbers, logo, watermark, UI, border, card frame, banners or labels. Not photorealistic, not a different rendering style.",
+      "visualReview": "Viewed source individually: dangerous lava battlefield and ranger, consistent painterly style with the other cards, full-bleed 2:3, no frame/text.",
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "sourceSha256": "d07c591238957614003c2a0ff9716acfe3c24e912881cf284ed8df564453bb92",
+      "width": 640,
+      "height": 960,
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 1536,
+        "padding": 0
+      },
+      "backgroundRemoval": null,
+      "normalizedAlphaPixels": 2374,
+      "sha256": "4a9ce32ecbb1097b06ae02baad46e8ca9eac4bafac418b3df657c941bdbdd81e",
+      "pixelValidation": {
+        "transparentPixels": 0,
+        "antialiasedPixels": 0,
+        "opaquePixels": 614400,
+        "nontransparentEdgePixels": 3196,
+        "magentaSpillPixels": 0
+      }
+    }
+  ]
+}

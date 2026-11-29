@@ -112,6 +112,16 @@ async function evaluate(expression, timeout = 20000) {
   if (!result.result || !('value' in result.result)) throw new Error('CDP evaluation returned no serializable value');
   return result.result.value;
 }
+// Windows can briefly deny a write (indexer/AV handle) with an unclassified UNKNOWN error.
+async function writeArtifact(file, data) {
+  for (let attempt = 1; ; attempt++) {
+    try { await writeFile(file, data); return; }
+    catch (error) {
+      if (!['UNKNOWN', 'EBUSY', 'EPERM', 'EACCES'].includes(error.code) || attempt >= 6) throw error;
+      await delay(250 * attempt);
+    }
+  }
+}
 async function saveScreenshots(screenshots = {}, suite = 'partial') {
   for (const [name, image] of Object.entries(screenshots)) {
     if (!/^[a-z0-9][a-z0-9-]{0,119}$/.test(name) || typeof image !== 'string' || !image.startsWith('data:image/png;base64,')) {
@@ -126,7 +136,7 @@ async function saveScreenshots(screenshots = {}, suite = 'partial') {
       continue;
     }
     const file = join(output, `${name}.png`);
-    await writeFile(file, data);
+    await writeArtifact(file, data);
     screenshotManifest.set(name, { name, suite, file, width: data.readUInt32BE(16), height: data.readUInt32BE(20), bytes: data.length, sha256 });
   }
 }
@@ -197,10 +207,14 @@ try {
   const navigation = await send('Page.navigate', { url });
   if (navigation.errorText) throw new Error(navigation.errorText);
   await waitFor(() => evaluate('Boolean(window.game?.scene?.isActive("MainMenu"))'), 'Phaser MainMenu', 60000);
-  await runSuite('combat-browser.mjs', 'runCombatChecks', 600000);
-  await runSuite('visual-browser.mjs', 'runVisualChecks', 180000);
-  await send('Emulation.setDeviceMetricsOverride', { width: 960, height: 540, deviceScaleFactor: 1, mobile: false });
-  await runSuite('visual-browser.mjs', 'runViewportChecks', 60000);
+  // Optional argv selects suites (combat/visual/viewport) so a single failing area can be re-run without the full soak.
+  const selected = new Set(process.argv.slice(2).filter(arg => ['combat', 'visual', 'viewport'].includes(arg)));
+  if (selected.size === 0 || selected.has('combat')) await runSuite('combat-browser.mjs', 'runCombatChecks', 600000);
+  if (selected.size === 0 || selected.has('visual')) await runSuite('visual-browser.mjs', 'runVisualChecks', 180000);
+  if (selected.size === 0 || selected.has('viewport')) {
+    await send('Emulation.setDeviceMetricsOverride', { width: 960, height: 540, deviceScaleFactor: 1, mobile: false });
+    await runSuite('visual-browser.mjs', 'runViewportChecks', 60000);
+  }
   report.completed = true;
 } catch (error) {
   fail(error);
@@ -234,7 +248,7 @@ try {
     pass: report.completed === true && report.checks.length > 0 && report.checks.every(check => check.pass === true) && errors.length === 0 && runtimeErrors.length === 0,
     screenshots: [...screenshotManifest.values()], errors, runtimeErrors, expectedNetworkErrors };
   if (!report.pass) process.exitCode = 1;
-  try { await writeFile(join(output, 'combat-checks.json'), `${JSON.stringify(report, null, 2)}\n`); }
+  try { await writeArtifact(join(output, 'combat-checks.json'), `${JSON.stringify(report, null, 2)}\n`); }
   catch (error) { fail(error); report.pass = false; }
   console.log(JSON.stringify(report, null, 2));
 }

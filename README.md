@@ -5,7 +5,8 @@
 ## 玩法
 
 - 流程：公共预加载 → 极简首页 → 难度选择 → 本局随机地图加载 → 战斗 → 结算。
-- 操作：`WASD` / 方向键移动，自动瞄准最近敌人；`空格` 释放环形箭雨；`Esc` 暂停，奖励阶段可按 `Esc` 跳过。
+- 操作：`WASD` / 方向键移动，自动瞄准最近敌人；`空格` 释放所选角色的环形技能；`Esc` 暂停，奖励阶段可按 `Esc` 跳过。
+- 角色：难度页可切换出战角色——水豚噜噜丢橘子（普攻 1.5~2 倍伤害），奶蛋射箭（普攻 1 倍但受到伤害减少 10%）；立绘、手臂与弹体随角色切换。
 - 难度：轻松、标准、困难；分别调整玩家生命、敌人生命与移动速度。
 - 回合：`45 / 50 / 55 / 60 / 60` 秒，共五轮；每轮结束清场，前四轮提供三项永久强化，随后进入首领试炼。
 - 战斗：防御先于护盾吸收伤害，生命归零立即结算；同一模拟步内玩家死亡优先于拾取和击杀。
@@ -48,7 +49,7 @@ npm run test:combat # 真实浏览器战斗、视觉与窗口尺寸回归
 node scripts/prepare-survival-assets.mjs check
 ```
 
-浏览器脚本会优先使用 `BROWSER_PATH`，否则查找本机 Chrome / Edge。战斗回归覆盖真实资源加载、冷/热缓存、失败重试与取消、三地图三难度、目标选择、伤害、技能、环境、拾取、暂停、重启、完整通关和自然死亡。正常速度实玩与生产验收可分别运行：
+浏览器脚本会优先使用 `BROWSER_PATH`，否则查找本机 Chrome / Edge。战斗回归覆盖真实资源加载、冷/热缓存、失败重试与取消、三地图三难度、角色名册选择与特性结算、目标选择、伤害、技能、环境、拾取、暂停、重启、完整通关和自然死亡；视觉回归额外验证角色选择面板、攻击骨架的手臂与弹体随角色切换，以及交付立绘与纯代码贴图共用预加载时的烘焙结果。正常速度实玩与生产验收可分别运行：
 
 ```bash
 node scripts/check-play.mjs forest
@@ -70,7 +71,7 @@ node scripts/check-play.mjs production
 │   ├── entities/           # Player / Enemy / Boss / Projectile / Pickup
 │   ├── systems/            # Combat / Wave / Environment / Pickup / Reward / Upgrade / Audio
 │   ├── state/GameState.ts  # 一局运行的唯一共享状态
-│   ├── data/               # 地图、敌人、玩家、回合、难度、奖励与拾取配置
+│   ├── data/               # 地图、敌人、玩家、角色、回合、难度、奖励与拾取配置
 │   ├── ui/                 # HUD、地图、奖励、暂停、帮助、加载与主题组件
 │   ├── types/              # 公共类型与资源/场景 key
 │   └── utils/              # 几何、资源路径、纪录存储等
@@ -85,20 +86,23 @@ node scripts/check-play.mjs production
 - `BattleScene` 按约 `16.67ms` 固定子步推进模拟，再刷新表现；暂停、隐藏和长帧不会离线补算。
 - `EnvironmentSystem` 是无 Phaser 依赖的阶段时间片模拟；零时长移动查询只读效果，玩家与敌人的寒冷状态每个模拟步各结算一次。
 - `CombatSystem` 负责伤害、最近目标与横扫碰撞；实体不自行开火。
+- `CharacterConfig` 是角色名册的唯一数据来源，`GameState` 只记住已确认的选择且跨局保留；`Player` 负责骨架与出手帧，`BattleScene` 只在回调里生成弹体并结算倍率。
 - `WaveSystem` 负责安全出生点与按时间持续生成，不再使用固定击杀队列。
 - `RewardSystem` 只挑选候选，`UpgradeSystem` 只应用已选效果，UI 只展示并回调。
 - 非 Phaser 托管的键盘、窗口与文档监听必须在场景 `SHUTDOWN` 时清理。
 
 ## 配置与素材
 
-玩法数值集中在 `src/game/data/`。地图加载按 `mapAssets()` 申请背景与地标，缓存命中时仍展示最短可见预览；失败重试保持同一地图，返回难度选择时不重置既有战绩。
+玩法数值集中在 `src/game/data/`，角色名册集中在 `CharacterConfig.ts`。地图加载按 `mapAssets()` 申请背景与地标，缓存命中时仍展示最短可见预览；失败重试保持同一地图，返回难度选择时不重置既有战绩。
+
+角色立绘与弹体位于 `public/assets/images/player/`，由 `PreloadScene` 统一申请；`GeneratedTextures.createWorldTextures` 只在同名纹理缺失时绘制备用形象，因此交付立绘与地面、史莱姆、火花等纯代码贴图必须每次预加载都生成一次。
 
 最终生存版素材的生成、裁剪、透明背景与校验记录见 `public/assets/images/maps/artwork.json`。`public/assets/images/titles/artwork.json` 仅保留首版标题来源，当前新增标题以地图素材清单为准。原始生成图保留在 `vibe_images/`，旧版未使用处理图保留在 `vibe_images/legacy-processed/`，原公共源图副本移至 `art-sources/survival/`；这些目录都不会进入发布产物。
 
 ## 部署产物
 
 - `npm run build` 会先通过 `scripts/clean-dist.mjs` 清空旧构建，再执行 TypeScript 检查与 Vite 构建。
-- 当前 `dist/` 为 63 个文件、36.19 MiB，ZIP 估算约 35.24 MiB，低于 Qoder Sites 单次 50 MiB 产物限制。
+- 当前 `dist/` 为 76 个文件、36.68 MiB，ZIP 估算约 35.71 MiB，低于 Qoder Sites 单次 50 MiB 产物限制。
 - 封面与地图运行图为 1280×720，难度卡为 640×960；原始大图仍完整保留。
 - Qoder Sites 使用 `webDirectory: "dist"`、`spa: false`，无需 Function、数据库或 Secret。
 

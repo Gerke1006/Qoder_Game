@@ -11,6 +11,19 @@ interface ImageAsset {
 
 /** Formal art registry for this scene and the first playable slice. */
 const IMAGE_ASSETS: ImageAsset[] = [
+  { key: AssetKeys.Player, file: 'player/capybara-front.png' },
+  { key: AssetKeys.PlayerSide, file: 'player/capybara-side.png' },
+  { key: AssetKeys.PlayerBack, file: 'player/capybara-back.png' },
+  { key: AssetKeys.PlayerBody, file: 'player/capybara-body-front.png' },
+  { key: AssetKeys.PlayerBodySide, file: 'player/capybara-body-side.png' },
+  { key: AssetKeys.PlayerBodyBack, file: 'player/capybara-body-back.png' },
+  { key: AssetKeys.PlayerArm, file: 'player/capybara-arm.png' },
+  { key: AssetKeys.Naidan, file: 'player/naidan-front.png' },
+  { key: AssetKeys.NaidanBody, file: 'player/naidan-body-front.png' },
+  { key: AssetKeys.NaidanBodySide, file: 'player/naidan-body-side.png' },
+  { key: AssetKeys.NaidanBodyBack, file: 'player/naidan-body-back.png' },
+  { key: AssetKeys.NaidanArm, file: 'player/naidan-arm.png' },
+  { key: AssetKeys.Projectile, file: 'player/orange.png' },
   { key: AssetKeys.PreloadBarTrack, file: 'preload/bar-track.png' },
   { key: AssetKeys.PreloadBarFill, file: 'preload/bar-fill.png' },
   { key: AssetKeys.PreloadBarFrame, file: 'preload/bar-frame.png' },
@@ -130,7 +143,8 @@ export class PreloadScene extends Phaser.Scene {
       return;
     }
     this.loadingBar?.setReady('公共资源已就绪');
-    if (!this.textures.exists(AssetKeys.Player)) createWorldTextures(this);
+    // 交付立绘存在时 bake 会跳过同名键，但地面/史莱姆/火花等纯代码贴图仍必须在这里生成。
+    createWorldTextures(this);
     const remaining = Math.max(0, MIN_DISPLAY_MS - (performance.now() - this.startedAt));
     this.enterTimer = this.time.delayedCall(remaining, () => {
       if (this.entering) return;

@@ -148,13 +148,15 @@ export class BattleScene extends Phaser.Scene {
       const target = nearestTarget(this.player, this.enemies, PLAYER_CONFIG.attackRange);
       if (target) {
         this.player.aimAt(target.x, target.y);
-        if (this.fireClock <= 0) {
-          this.shoot(target);
+        if (this.fireClock <= 0 && !this.player.isAttacking) {
           this.fireClock = 1000 / getEffectiveFireRate();
+          this.shoot(target);
         }
       }
     }
     this.skillRequested = false;
+    // 攻击骨架在出手帧才交还给场景生成弹体；冻结与暂停期间动画一起停住，不会漏发弹体。
+    if (!effect.frozen) this.player.stepAttack(step);
 
     if (s.phase === 'survival') {
       setRoundRemaining(s.roundRemainingMs - step);
@@ -209,7 +211,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private hitPlayer(baseDamage: number): void {
-    const damage = hurtPlayer(baseDamage);
+    const damage = hurtPlayer(baseDamage, this.player.character.damageReduction);
     if (!damage) return;
     spawnPlayerHitFloat(this, this.player.x, this.player.y - 30, damage.hpDamage || damage.absorbed);
     this.hud.flashPlayer();
@@ -229,7 +231,7 @@ export class BattleScene extends Phaser.Scene {
         if (fraction !== null && fraction < firstHit) { target = enemy; firstHit = fraction; }
       }
       if (target) {
-        const damage = applyDamage(target, projectile.damage);
+        const damage = applyDamage(target, projectile.damage, projectile.damageMultiplier);
         spawnDamageFloat(this, target.x, target.y - target.stats.size * 0.55, damage.amount, damage.crit);
         this.hitSpark(projectile.previousX + (projectile.x - projectile.previousX) * firstHit,
           projectile.previousY + (projectile.y - projectile.previousY) * firstHit, damage.crit);
@@ -255,14 +257,20 @@ export class BattleScene extends Phaser.Scene {
       Phaser.Math.Clamp(enemy.y, ARENA.top + 18, ARENA.bottom - 18), kind));
   }
 
+  /** 普攻由角色骨架在出手帧回调，弹体从手部位置生成并携带角色伤害倍率。 */
   private shoot(target: Enemy): void {
-    const angle = Phaser.Math.Angle.Between(this.player.x, this.player.y, target.x, target.y);
-    const projectile = new Projectile(this, this.player.x + Math.cos(angle) * 22, this.player.y + Math.sin(angle) * 22, PLAYER_CONFIG.baseDamage);
-    projectile.target = target;
-    projectile.launch(angle, PLAYER_CONFIG.projectileSpeed, PLAYER_CONFIG.homingTurnRate);
-    this.projectiles.push(projectile);
-    this.player.recoil();
-    audio.play('shoot');
+    const interval = 1000 / getEffectiveFireRate();
+    this.player.attackAt(target.x, target.y, (hand) => {
+      const angle = Phaser.Math.Angle.Between(hand.x, hand.y, target.x, target.y);
+      const projectile = new Projectile(this, hand.x, hand.y, PLAYER_CONFIG.baseDamage, this.player.character.projectile);
+      const [minMultiplier, maxMultiplier] = this.player.character.basicDamageMultiplier;
+      projectile.damageMultiplier = Phaser.Math.FloatBetween(minMultiplier, maxMultiplier);
+      projectile.target = target;
+      projectile.launch(angle, PLAYER_CONFIG.projectileSpeed, PLAYER_CONFIG.homingTurnRate);
+      this.projectiles.push(projectile);
+      this.player.recoil();
+      audio.play('shoot');
+    }, Math.min(340, interval * 0.9));
   }
 
   private requestSkill(): void {
@@ -273,15 +281,18 @@ export class BattleScene extends Phaser.Scene {
     const s = getRunState();
     if (this.paused || !['survival', 'boss'].includes(s.phase) || s.skillRemainingMs > 0 || this.player.cold.frozenMs > 0) return;
     setSkillRemaining(PLAYER_CONFIG.skillCooldownMs);
-    for (let i = 0; i < PLAYER_CONFIG.skillArrows; i++) {
-      const angle = i * Math.PI * 2 / PLAYER_CONFIG.skillArrows;
-      const projectile = new Projectile(this, this.player.x, this.player.y, PLAYER_CONFIG.skillDamage);
-      projectile.launch(angle, PLAYER_CONFIG.projectileSpeed);
-      this.projectiles.push(projectile);
-    }
-    this.player.recoil();
-    this.hitSpark(this.player.x, this.player.y, true);
-    audio.play('skill');
+    const aim = nearestTarget(this.player, this.enemies, PLAYER_CONFIG.attackRange) ?? { x: this.player.x + 120, y: this.player.y };
+    this.player.attackAt(aim.x, aim.y, (hand) => {
+      for (let i = 0; i < PLAYER_CONFIG.skillArrows; i++) {
+        const angle = i * Math.PI * 2 / PLAYER_CONFIG.skillArrows;
+        const projectile = new Projectile(this, hand.x, hand.y, PLAYER_CONFIG.skillDamage, this.player.character.projectile);
+        projectile.launch(angle, PLAYER_CONFIG.projectileSpeed);
+        this.projectiles.push(projectile);
+      }
+      this.player.recoil();
+      this.hitSpark(this.player.x, this.player.y, true);
+      audio.play('skill');
+    }, 420);
   }
 
   private endSurvival(): void {
@@ -315,6 +326,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private clearField(): void {
+    this.player.cancelAttack();
     for (const entity of [...this.enemies, ...this.projectiles, ...this.pickups]) if (entity.active) entity.destroy();
     this.enemies = [];
     this.projectiles = [];

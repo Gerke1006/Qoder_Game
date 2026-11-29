@@ -1,5 +1,6 @@
 import * as Phaser from 'phaser';
 import { DESIGN_SIZE, TitleKeys } from '../types';
+import { getSelectedCharacter } from '../state/GameState';
 import { createArtButton } from './Button';
 import { createArtHeading, createPanel, inkStyle, Palette } from './Theme';
 
@@ -21,7 +22,7 @@ export class HelpPanel {
     const title = createArtHeading(this.scene, cx, 87, TitleKeys.Help, 276, 66);
     const body = this.scene.add.text(cx, 140, [
       'WASD / 方向键移动；自动瞄准并射击范围内最近的敌人。',
-      '空格 / 技能按钮释放环形箭雨；冻结时无法移动、攻击或施放技能。',
+      `空格 / 技能按钮释放环形${getSelectedCharacter().skillName}；冻结时无法移动、攻击或施放技能。`,
       '每回合撑满倒计时即可晋级，无需清场；前四回合后可选永久强化。',
       '完成第五回合生存后，还必须击败最终 Boss 才能获胜。',
       '防御减伤后先扣护盾，再扣生命；生命耗尽立即失败。',

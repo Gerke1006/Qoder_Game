@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { TitleKeys, UiKeys, type TitleKey, type RewardOption } from '../types';
-import { getRunState, getEffectiveFireRate } from '../state/GameState';
+import { getRunState, getEffectiveFireRate, getSelectedCharacter } from '../state/GameState';
 import { PLAYER_CONFIG } from '../data/PlayerConfig';
 import { MAP_CONFIGS } from '../data/MapConfig';
 import { rewardIcon } from '../data/RewardConfig';
@@ -47,8 +47,11 @@ export class HUD {
   private frozen = false;
   private destroyed = false;
   private cache = new Map<string, string>();
+  private readonly characterName: string;
 
   constructor(scene: Phaser.Scene, callbacks: HudCallbacks) {
+    const character = getSelectedCharacter();
+    this.characterName = character.name;
     this.scene = scene;
     this.root = scene.add.container(0, 0).setDepth(50).setName('battle-hud');
     const chrome = scene.add.graphics();
@@ -88,11 +91,11 @@ export class HUD {
     }
     this.root.add([this.damageText, this.speedText, this.defenseText]);
     this.stats = scene.add.text(28, 522, '', { ...creamStyle(12), color: '#c5c6ab' }).setOrigin(0, 0.5);
-    this.hint = scene.add.text(565, 493, 'WASD / 方向键移动\n自动瞄准射击 · 空格环形箭雨', {
+    this.hint = scene.add.text(565, 493, `WASD / 方向键移动\n自动${character.attackLabel} · 空格${character.skillName}`, {
       ...creamStyle(13), align: 'center', lineSpacing: 8
     }).setOrigin(0.5);
     this.root.add([this.stats, this.hint]);
-    this.skillButton = createArtButton(scene, 846, 486, '环形箭雨', callbacks.onSkill, { width: 160, height: 50, fontSize: 17, name: 'skill-button' });
+    this.skillButton = createArtButton(scene, 846, 486, character.skillName, callbacks.onSkill, { width: 160, height: 50, fontSize: 17, name: 'skill-button' });
     this.skillCount = scene.add.text(846, 524, '', creamStyle(12, true)).setOrigin(0.5).setName('skill-cooldown');
     this.root.add([this.skillButton.container, this.skillCount]);
     this.refresh();
@@ -126,7 +129,7 @@ export class HUD {
     this.setText('damage', this.damageText, `攻击 ${PLAYER_CONFIG.baseDamage + s.attackDamageBonus}`);
     this.setText('speed', this.speedText, `${getEffectiveFireRate().toFixed(1)} 发/秒`);
     this.setText('defense', this.defenseText, `防御 ${s.playerDefense}`);
-    this.setText('stats', this.stats, `金币 ${s.gold}   ·   击杀 ${s.kills}   ·   生存 ${formatTime(s.elapsedMs)}`);
+    this.setText('stats', this.stats, `${this.characterName}   ·   金币 ${s.gold}   ·   击杀 ${s.kills}   ·   生存 ${formatTime(s.elapsedMs)}`);
     this.setSkillCooldown(s.skillRemainingMs);
   }
 

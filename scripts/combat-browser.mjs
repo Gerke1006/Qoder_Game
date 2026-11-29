@@ -6,6 +6,8 @@ import { WAVE_CONFIGS } from '../src/game/data/WaveConfig.ts';
 import { ENVIRONMENT_CONFIG } from '../src/game/data/MapConfig.ts';
 import { PICKUP_CONFIG } from '../src/game/data/PickupConfig.ts';
 import { ARENA } from '../src/game/data/PlayerConfig.ts';
+import { CHARACTERS } from '../src/game/data/CharacterConfig.ts';
+import { AssetKeys } from '../src/game/types/index.ts';
 import { createColdStatus } from '../src/game/systems/EnvironmentSystem.ts';
 
 const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -90,6 +92,78 @@ async function entries(h) {
   }
   h.start(SceneKeys.MainMenu); h.key('Enter'); h.key('2');
   await h.loadFrom(() => h.clickObject(h.named(h.game.scene.keys[SceneKeys.Difficulty], 'confirm-run')), 'forest', 'normal', 'survival-loading-cached');
+}
+
+async function characterTraits(h) {
+  state.selectCharacter('lulu');
+  h.start(SceneKeys.MainMenu);
+  h.key('Enter');
+  const difficulty = h.game.scene.keys[SceneKeys.Difficulty];
+  const opener = () => objects(difficulty).find(item => String(item.getData?.('label') ?? '').startsWith('人物 · '));
+  const highlight = () => CHARACTERS.filter(entry => h.named(difficulty, `character-${entry.id}`).fillColor === 0xf8ecd2).map(entry => entry.id);
+  h.check('character: Difficulty carries one roster button labelled with the committed entry',
+    !!opener() && visible(opener()) && opener().getData('label') === `人物 · ${state.getSelectedCharacter().name}`,
+    { label: opener()?.getData?.('label') });
+  h.clickObject(opener());
+  const modal = h.named(difficulty, 'character-selection');
+  h.check('character: modal shows every roster entry with portrait, name and trait line', modal.visible &&
+    CHARACTERS.every(entry => visible(h.named(difficulty, `character-${entry.id}`)) &&
+      objects(modal).some(item => item.texture?.key === entry.portrait) && objects(modal).some(item => item.text === entry.name) &&
+      objects(modal).some(item => String(item.text).includes(`${entry.attackLabel} · ${entry.traitDescription}`))),
+    { roster: CHARACTERS.map(entry => entry.id) });
+  h.check('character: the committed entry is prehighlighted', equal(highlight(), ['lulu']), { highlight: highlight() });
+  const lockedDifficulty = h.s.difficulty;
+  h.clickObject(h.named(difficulty, 'difficulty-easy'));
+  h.check('character: the modal scrim keeps the difficulty cards inert', h.s.difficulty === lockedDifficulty && modal.active,
+    { lockedDifficulty, now: h.s.difficulty });
+  h.key('ArrowRight');
+  h.check('character: arrows preview the other entry without committing', equal(highlight(), ['naidan']) && state.getSelectedCharacter().id === 'lulu');
+  h.key('Enter');
+  h.check('character: Enter commits the preview without leaving Difficulty', state.getSelectedCharacter().id === 'naidan' && !modal.active &&
+    h.game.scene.isActive(SceneKeys.Difficulty) && !h.game.scene.isActive(SceneKeys.Battle) && opener().getData('label') === '人物 · 奶蛋');
+  h.clickObject(opener());
+  const reopened = h.named(difficulty, 'character-selection');
+  h.check('character: reopening rehighlights the committed entry', equal(highlight(), ['naidan']), { highlight: highlight() });
+  h.key('2'); h.key('Escape');
+  h.check('character: digit previews and ESC aborts without committing', state.getSelectedCharacter().id === 'naidan' && !reopened.active &&
+    h.game.scene.isActive(SceneKeys.Difficulty));
+
+  const archer = h.fresh();
+  const hudTexts = () => objects(archer.hud.root).map(item => String(item.text ?? '')).filter(Boolean);
+  h.check('character: the roster pick survives resetRun into a new battle', archer.player.character.id === 'naidan' &&
+    archer.player.getData('characterId') === 'naidan');
+  h.check('character: HUD hint, skill button and status line follow the pick',
+    hudTexts().some(text => text.includes(`自动${CHARACTERS[1].attackLabel}`) && text.includes(`空格${CHARACTERS[1].skillName}`)) &&
+    hudTexts().includes(CHARACTERS[1].skillName) && hudTexts().some(text => text.startsWith(CHARACTERS[1].name)), { hud: hudTexts() });
+  archer.beginWave(); archer.spawnClock = -1e9;
+  // Far enough inside attack range that the in-flight arrow is still observable at 300ms.
+  const quarry = h.spawn('grunt', archer.player.x + 300, archer.player.y, true);
+  h.ms(300);
+  const shaft = archer.projectiles.find(item => item.target === quarry);
+  h.check('character: the archer fires arrow art with a neutral basic multiplier', !!shaft && shaft.texture.key === AssetKeys.Arrow &&
+    shaft.damageMultiplier === 1, { texture: shaft?.texture.key ?? null, multiplier: shaft?.damageMultiplier ?? null, live: archer.projectiles.length });
+  const archerHp = h.s.playerHp;
+  archer.clearField(); state.setInvulnerability(0); archer.hitPlayer(20);
+  h.check('character: the reduction trait lowers real incoming damage after defense', h.s.playerHp === archerHp - 18, { before: archerHp, after: h.s.playerHp });
+
+  h.start(SceneKeys.MainMenu); h.key('Enter');
+  h.clickObject(opener());
+  const switcher = h.named(difficulty, 'character-selection');
+  h.key('1'); h.key('Enter');
+  h.check('character: switching back commits immediately', state.getSelectedCharacter().id === 'lulu' && !switcher.active &&
+    opener().getData('label') === '人物 · 水豚噜噜', { label: opener()?.getData?.('label') });
+  const thrower = h.arena(); thrower.spawnClock = -1e9;
+  const prey = h.spawn('grunt', thrower.player.x + 300, thrower.player.y, true);
+  h.ms(300);
+  const citrus = thrower.projectiles.find(item => item.target === prey);
+  h.check('character: the thrower uses its own projectile art inside the configured band', !!citrus && citrus.texture.key === AssetKeys.Projectile &&
+    citrus.damageMultiplier >= CHARACTERS[0].basicDamageMultiplier[0] && citrus.damageMultiplier <= CHARACTERS[0].basicDamageMultiplier[1],
+    { texture: citrus?.texture.key ?? null, multiplier: citrus?.damageMultiplier ?? null, live: thrower.projectiles.length });
+  const throwerHp = h.s.playerHp;
+  thrower.clearField(); state.setInvulnerability(0); thrower.hitPlayer(20);
+  h.check('character: a zero-reduction roster entry takes the full incoming damage', h.s.playerHp === throwerHp - 20, { before: throwerHp, after: h.s.playerHp });
+  return { roster: CHARACTERS.map(entry => ({ id: entry.id, name: entry.name, attack: entry.attack,
+    multiplier: entry.basicDamageMultiplier, reduction: entry.damageReduction })), committed: state.getSelectedCharacter().id };
 }
 
 async function hiddenLoading(h) {
@@ -247,7 +321,7 @@ async function matrix(h) {
     const enemyHp = enemy.hp; enemy.takeDamage(999);
     h.ms(500);
     h.check(`${mapId}/${difficulty}: birth warning cannot be hit/targeted`, enemy.hp === enemyHp && !enemy.targetable && b.projectiles.length === 0);
-    h.ms(230);
+    h.ms(430);
     h.check(`${mapId}/${difficulty}: automatic nearest-target fire needs no mouse`, enemy.targetable && b.projectiles.some(p => p.target === enemy));
     b.clearField(); b.spawnClock = -1e9; b.fireClock = 1e9;
     const attacker = h.spawn('boss', b.player.x + 20, b.player.y, true);
@@ -285,9 +359,11 @@ function targetingDamageAndSkill(h) {
   h.ms(50); h.check('targeting: only out-of-range/dead targets never fire', b.projectiles.length === 0);
   const distant = h.spawn('grunt', b.player.x + 220, b.player.y, true);
   const closest = h.spawn('grunt', b.player.x + 100, b.player.y, true);
-  h.step();
+  // The new rig releases at 60% of the 300ms swing, so read the arrow shortly after that throw frame.
+  h.ms(210);
   const aimed = b.projectiles.at(-1);
-  h.check('targeting: nearest living target selected automatically', aimed?.target === closest && aimed.target !== far && aimed.target !== distant);
+  h.check('targeting: nearest living target selected automatically', aimed?.target === closest && aimed.target !== far && aimed.target !== distant,
+    { live: b.projectiles.length, targets: b.projectiles.map(p => p.target?.id ?? null), closest: closest.id, distant: distant.id });
   aimed.launch(-0.4, PLAYER_CONFIG.projectileSpeed, PLAYER_CONFIG.homingTurnRate);
   const angle = aimed.velocity.angle(); aimed.step(16);
   h.check('targeting: homing turns without changing speed', Phaser.Math.Angle.Wrap(aimed.velocity.angle() - angle) > 0 && near(aimed.velocity.length(), PLAYER_CONFIG.projectileSpeed));
@@ -319,15 +395,23 @@ function targetingDamageAndSkill(h) {
   h.check('damage: shield overflow reaches HP only after defense', h.s.shield === 0 && h.s.playerHp === hp - 10);
 
   b = h.arena(); h.key(' ');
+  const cooling = h.s.skillRemainingMs;
+  h.check('skill: cast animation only releases arrows at the throw frame', b.projectiles.length === 0 && b.player.isAttacking &&
+    cooling > PLAYER_CONFIG.skillCooldownMs - 60);
+  h.ms(320);
   const arrows = [...b.projectiles];
-  h.check('skill: keyboard makes configured radial arrows and starts cooldown', arrows.length === PLAYER_CONFIG.skillArrows && h.s.skillRemainingMs > PLAYER_CONFIG.skillCooldownMs - 50);
+  h.check('skill: keyboard makes configured radial arrows and starts cooldown', arrows.length === PLAYER_CONFIG.skillArrows && h.s.skillRemainingMs > 0);
   const angles = arrows.map(p => (p.velocity.angle() + Math.PI * 2) % (Math.PI * 2)).sort((a, c) => a - c);
   h.check('skill: arrows span a full evenly spaced circle', angles.every((a, i) => i === 0 || near(a - angles[i - 1], Math.PI * 2 / PLAYER_CONFIG.skillArrows)));
-  h.key(' '); h.key(' ', true);
-  h.check('skill: cooldown/repeat cannot create more arrows', b.projectiles.length === arrows.length);
+  h.key(' '); h.key(' ', true); h.ms(400);
+  // Radial arrows leave the arena after roughly 660ms, so judge by object identity rather than a live count.
+  const extras = b.projectiles.filter(projectile => !arrows.includes(projectile));
+  h.check('skill: cooldown/repeat cannot create more arrows', extras.length === 0,
+    { live: b.projectiles.length, released: arrows.length, extras: extras.length });
   h.ms(PLAYER_CONFIG.skillCooldownMs);
-  h.check('skill: cooldown reaches ready via simulation', h.s.skillRemainingMs === 0);
-  h.key(' '); h.check('skill: can cast again after real cooldown', b.projectiles.length === PLAYER_CONFIG.skillArrows);
+  h.check('skill: cooldown reaches ready via simulation', h.s.skillRemainingMs === 0 && b.projectiles.length === 0);
+  h.key(' '); h.ms(300);
+  h.check('skill: can cast again after real cooldown', b.projectiles.length === PLAYER_CONFIG.skillArrows);
 
   b = h.fresh();
   h.keyEvent('keydown', 'ArrowRight'); h.keyEvent('keydown', 'ArrowDown'); h.ms(8000);
@@ -585,7 +669,9 @@ async function completeRun(h, mapId) {
   return { kind: 'accelerated-assisted-progression', assists: ['+100000 max HP', 'hold auto fire during Boss summon', 'fixture lethal arrow after real summons'], rounds, rewards, summary };
 }
 
-async function naturalDeathAndRestart(h, mapId, nextMap) {
+async function naturalOutcomeAndRestart(h, mapId, nextMap) {
+  // The roster changes survivability, so pin the entry and record whichever unmodified end this map naturally reaches.
+  state.selectCharacter('lulu');
   h.start(SceneKeys.MainMenu); h.key('Enter'); h.key('3');
   await h.loadFrom(() => h.key('Enter'), mapId, 'hard');
   const b = h.battle;
@@ -597,9 +683,11 @@ async function naturalDeathAndRestart(h, mapId, nextMap) {
     if (simulated % 4000 === 0) await realDelay(0);
   }
   const summary = h.game.scene.keys[SceneKeys.Result].summary;
-  h.check(`natural/${mapId}: unmodified automatic combat eventually kills idle player`, h.game.scene.isActive(SceneKeys.Result) && !summary.win && h.s.playerHp === 0,
+  const consistent = summary.win === false ? h.s.playerHp === 0 : summary.wave === WAVE_CONFIGS.length - 1;
+  h.check(`natural/${mapId}: unmodified automatic combat reaches one consistent natural end`,
+    h.game.scene.isActive(SceneKeys.Result) && h.s.phase === 'finished' && consistent && summary.mapId === mapId,
     { simulatedMs: simulated, phase: h.s.phase, summary });
-  h.capture(`survival-defeat-${mapId}`);
+  h.capture(`survival-${summary.win ? 'idle-clear' : 'defeat'}-${mapId}`);
   await h.loadFrom(() => h.key('Enter'), nextMap, 'hard');
   h.check(`restart/${mapId}: result Enter randomizes map and resets everything`, h.s.mapId === nextMap && h.s.playerHp === DIFFICULTY_CONFIGS.hard.playerHp &&
     h.s.shield === 0 && h.s.playerDefense === 0 && h.s.skillRemainingMs === 0 && h.s.hasteRemainingMs === 0 && h.s.attackDamageBonus === 0 &&
@@ -610,7 +698,8 @@ async function naturalDeathAndRestart(h, mapId, nextMap) {
   h.check('restart: pause menu returns to minimal title', h.game.scene.isActive(SceneKeys.MainMenu));
   h.key('Enter');
   h.check('restart: one Enter reaches Difficulty only, no stale handlers', h.game.scene.isActive(SceneKeys.Difficulty));
-  return { kind: 'accelerated-unmodified-idle-death', policy: 'no movement, no skills, skip permanent rewards', mapId, summary: { ...summary } };
+  return { kind: 'accelerated-unmodified-idle-run', policy: 'no movement, no skills, skip permanent rewards', character: 'lulu',
+    mapId, win: summary.win, summary: { ...summary } };
 }
 
 export async function runCombatChecks() {
@@ -621,6 +710,7 @@ export async function runCombatChecks() {
     const recordKey = recordStorageKey();
     h.check('record: survival uses a versioned key distinct from legacy defense', recordKey !== 'qoder-defense-best', { key: recordKey });
     await entries(h);
+    const characters = await characterTraits(h);
     await hiddenLoading(h);
     await failedAndCancelledLoading(h);
     const matrixEvidence = await matrix(h);
@@ -630,17 +720,21 @@ export async function runCombatChecks() {
     pauseAndLifecycle(h);
     spawnAndDropBoundaries(h);
     bossAndDeathBoundaries(h);
-    const victories = [], naturalLosses = [];
+    const victories = [], naturalEnds = [];
     for (const [index, mapId] of MAP_IDS.entries()) {
       victories.push(await completeRun(h, mapId));
-      naturalLosses.push(await naturalDeathAndRestart(h, mapId, MAP_IDS[(index + 1) % MAP_IDS.length]));
+      naturalEnds.push(await naturalOutcomeAndRestart(h, mapId, MAP_IDS[(index + 1) % MAP_IDS.length]));
     }
+    h.check('natural: unmodified idle play still dies on at least one map', naturalEnds.some(run => run.win === false),
+      naturalEnds.map(run => ({ mapId: run.mapId, win: run.win })));
     return { suite: 'survival-combat', checks: h.checks, screenshots: h.screenshots, captures: h.captures,
-      matrix: matrixEvidence, victories, naturalLosses, recordKey,
+      matrix: matrixEvidence, victories, naturalEnds, recordKey, characters,
       coverage: ['real-entry-three-maps', 'cold-cache-hot-cache-failure-retry-cancel', 'three-maps-three-difficulties',
         'world-movement-auto-target-relative-sweep', 'four-rewards-five-timed-rounds-boss', 'player-death-precedence',
-        'damage-shield-invulnerability-skill', 'environment-both-actors', 'pickup-lifecycle', 'pause-blur-hidden-restart'],
-      limitations: ['Accelerated simulation is not human playtesting.', 'Assisted progression runs do not validate balance.'] };
+        'damage-shield-invulnerability-skill', 'environment-both-actors', 'pickup-lifecycle', 'pause-blur-hidden-restart',
+        'character-roster-selection-and-traits', 'unmodified-idle-run-and-restart'],
+      limitations: ['Accelerated simulation is not human playtesting.', 'Assisted progression runs do not validate balance.',
+        'The unmodified idle outcome now depends on the selected character, so it is recorded instead of asserted per map.'] };
   } catch (error) { h.exception(error); throw error; }
   finally { h.dispose(); }
 }

@@ -18,13 +18,25 @@ export const SceneKeys = {
 
 export type SceneKey = (typeof SceneKeys)[keyof typeof SceneKeys];
 
-/** 世界实体占位纹理 key（由 utils/GeneratedTextures 用 Graphics 生成）。 */
+/** 世界实体与预加载资源 key。 */
 export const AssetKeys = {
   Player: 'tex-player',
+  PlayerSide: 'player-capybara-side',
+  PlayerBack: 'player-capybara-back',
+  PlayerBody: 'player-capybara-body-front',
+  PlayerBodySide: 'player-capybara-body-side',
+  PlayerBodyBack: 'player-capybara-body-back',
+  PlayerArm: 'player-capybara-arm',
+  Naidan: 'player-naidan-front',
+  NaidanBody: 'player-naidan-body-front',
+  NaidanBodySide: 'player-naidan-body-side',
+  NaidanBodyBack: 'player-naidan-body-back',
+  NaidanArm: 'player-naidan-arm',
   EnemyGrunt: 'tex-enemy-grunt',
   EnemyRunner: 'tex-enemy-runner',
   Boss: 'tex-boss',
   Projectile: 'tex-projectile',
+  Arrow: 'tex-arrow',
   Ground: 'tex-ground',
   CardFill: 'tex-card-fill',
   Leaf: 'tex-leaf',
