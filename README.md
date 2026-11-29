@@ -93,7 +93,14 @@ node scripts/check-play.mjs production
 
 玩法数值集中在 `src/game/data/`。地图加载按 `mapAssets()` 申请背景与地标，缓存命中时仍展示最短可见预览；失败重试保持同一地图，返回难度选择时不重置既有战绩。
 
-最终生存版素材的生成、裁剪、透明背景与校验记录见 `public/assets/images/maps/artwork.json`。`public/assets/images/titles/artwork.json` 仅保留首版标题来源，当前新增标题以地图素材清单为准。
+最终生存版素材的生成、裁剪、透明背景与校验记录见 `public/assets/images/maps/artwork.json`。`public/assets/images/titles/artwork.json` 仅保留首版标题来源，当前新增标题以地图素材清单为准。原始生成图保留在 `vibe_images/`，旧版未使用处理图保留在 `vibe_images/legacy-processed/`，原公共源图副本移至 `art-sources/survival/`；这些目录都不会进入发布产物。
+
+## 部署产物
+
+- `npm run build` 会先通过 `scripts/clean-dist.mjs` 清空旧构建，再执行 TypeScript 检查与 Vite 构建。
+- 当前 `dist/` 为 63 个文件、36.19 MiB，ZIP 估算约 35.24 MiB，低于 Qoder Sites 单次 50 MiB 产物限制。
+- 封面与地图运行图为 1280×720，难度卡为 640×960；原始大图仍完整保留。
+- Qoder Sites 使用 `webDirectory: "dist"`、`spa: false`，无需 Function、数据库或 Secret。
 
 ## 协作约定
 

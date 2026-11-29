@@ -349,7 +349,7 @@ export class BattleScene extends Phaser.Scene {
     const boss = this.enemies.find(enemy => enemy instanceof Boss && enemy.alive);
     this.hud.setBossHealth(boss?.hp ?? 0, boss?.maxHp ?? 1);
     const status = this.environment.affect(this.player, { ...this.player.cold }, 0);
-    this.hud.setEnvironment(this.environment.label(this.player, this.player.cold), status.frozen, status.warm);
+    this.hud.setEnvironment(status.frozen);
     this.hud.refresh();
   }
 

@@ -27,7 +27,6 @@ export class HUD {
   private readonly mapText: Phaser.GameObjects.Text;
   private readonly waveText: Phaser.GameObjects.Text;
   private readonly countdown: Phaser.GameObjects.Text;
-  private readonly environment: Phaser.GameObjects.Text;
   private readonly haste: Phaser.GameObjects.Text;
   private readonly stats: Phaser.GameObjects.Text;
   private readonly damageText: Phaser.GameObjects.Text;
@@ -76,10 +75,6 @@ export class HUD {
     this.root.add([this.muteButton.container, pause.container, this.haste]);
     this.syncMuteLabel();
 
-    this.environment = scene.add.text(28, 108, '环境平静', {
-      ...creamStyle(13), wordWrap: { width: 430, useAdvancedWrap: true }
-    }).setOrigin(0, 0.5).setName('environment-status');
-    this.root.add(this.environment);
     this.bossBar = createBar(scene, 0, 10, 406, 16);
     this.bossHpText = scene.add.text(0, -8, '', creamStyle(12, true)).setOrigin(0.5);
     this.bossRoot = scene.add.container(722, 107, [this.bossBar.container, this.bossHpText]).setVisible(false).setName('boss-health');
@@ -148,11 +143,9 @@ export class HUD {
     this.bossHpText.setText(`最终首领  ${Math.max(0, Math.ceil(hp))} / ${maxHp}`);
   }
 
-  setEnvironment(label: string, frozen: boolean, warm: boolean): void {
+  setEnvironment(frozen: boolean): void {
     if (this.destroyed) return;
     this.frozen = frozen;
-    this.environment.setText(`${frozen ? '冻结中 · ' : warm ? '火堆取暖 · ' : ''}${label}`)
-      .setColor(frozen ? '#a9dfff' : warm ? '#ffd58f' : '#d1e4bf');
     this.setSkillCooldown(getRunState().skillRemainingMs);
   }
 

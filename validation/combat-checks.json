@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "gameplay": "five-round-survival",
   "mode": "development-cdp",
-  "startedAt": "2026-11-24T03:16:08.431Z",
+  "startedAt": "2026-11-29T04:15:15.323Z",
   "suites": [
     {
       "suite": "survival-combat",
@@ -14,10 +14,10 @@
           "scene": [
             "RunLoading"
           ],
-          "simulatedTimeMs": 4276.433333333192,
+          "simulatedTimeMs": 8492.43333335717,
           "width": 960,
           "height": 540,
-          "colors": 429
+          "colors": 430
         },
         {
           "name": "survival-entry-forest",
@@ -26,10 +26,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 6699.766666666569,
+          "simulatedTimeMs": 10949.100000023749,
           "width": 960,
           "height": 540,
-          "colors": 292
+          "colors": 284
         },
         {
           "name": "survival-loading-volcano",
@@ -38,10 +38,10 @@
           "scene": [
             "RunLoading"
           ],
-          "simulatedTimeMs": 6833.099999999905,
+          "simulatedTimeMs": 11082.433333357078,
           "width": 960,
           "height": 540,
-          "colors": 297
+          "colors": 303
         },
         {
           "name": "survival-entry-volcano",
@@ -50,10 +50,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 9339.766666666555,
+          "simulatedTimeMs": 13589.100000023655,
           "width": 960,
           "height": 540,
-          "colors": 229
+          "colors": 230
         },
         {
           "name": "survival-loading-polar",
@@ -62,10 +62,10 @@
           "scene": [
             "RunLoading"
           ],
-          "simulatedTimeMs": 9473.099999999884,
+          "simulatedTimeMs": 13722.433333356983,
           "width": 960,
           "height": 540,
-          "colors": 284
+          "colors": 289
         },
         {
           "name": "survival-entry-polar",
@@ -74,10 +74,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 11963.099999999795,
+          "simulatedTimeMs": 16229.10000002356,
           "width": 960,
           "height": 540,
-          "colors": 268
+          "colors": 285
         },
         {
           "name": "survival-loading-cached",
@@ -86,10 +86,10 @@
           "scene": [
             "RunLoading"
           ],
-          "simulatedTimeMs": 12113.09999999979,
+          "simulatedTimeMs": 16379.100000023554,
           "width": 960,
           "height": 540,
-          "colors": 428
+          "colors": 429
         },
         {
           "name": "survival-loading-failed",
@@ -98,7 +98,7 @@
           "scene": [
             "RunLoading"
           ],
-          "simulatedTimeMs": 21703.100000000017,
+          "simulatedTimeMs": 25969.100000024242,
           "width": 960,
           "height": 540,
           "colors": 254
@@ -110,10 +110,10 @@
           "scene": [
             "RunLoading"
           ],
-          "simulatedTimeMs": 21736.433333333352,
+          "simulatedTimeMs": 26002.433333357578,
           "width": 960,
           "height": 540,
-          "colors": 429
+          "colors": 430
         },
         {
           "name": "survival-forest-warning",
@@ -122,10 +122,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 52828.433333331195,
+          "simulatedTimeMs": 57094.4333333545,
           "width": 960,
           "height": 540,
-          "colors": 350
+          "colors": 314
         },
         {
           "name": "survival-forest-active",
@@ -134,10 +134,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 55028.433333330875,
+          "simulatedTimeMs": 59294.43333335418,
           "width": 960,
           "height": 540,
-          "colors": 368
+          "colors": 322
         },
         {
           "name": "survival-volcano-warning",
@@ -146,10 +146,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 94901.43333333782,
+          "simulatedTimeMs": 99167.43333336299,
           "width": 960,
           "height": 540,
-          "colors": 259
+          "colors": 251
         },
         {
           "name": "survival-volcano-active",
@@ -158,10 +158,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 97721.43333333863,
+          "simulatedTimeMs": 101987.4333333638,
           "width": 960,
           "height": 540,
-          "colors": 255
+          "colors": 256
         },
         {
           "name": "survival-polar-warning",
@@ -170,10 +170,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 143144.43333334124,
+          "simulatedTimeMs": 147410.43333336271,
           "width": 960,
           "height": 540,
-          "colors": 285
+          "colors": 288
         },
         {
           "name": "survival-polar-frozen",
@@ -182,10 +182,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 148202.76666667164,
+          "simulatedTimeMs": 152468.76666669312,
           "width": 960,
           "height": 540,
-          "colors": 293
+          "colors": 287
         },
         {
           "name": "survival-polar-active",
@@ -194,10 +194,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 150894.43333333675,
+          "simulatedTimeMs": 155160.43333335823,
           "width": 960,
           "height": 540,
-          "colors": 289
+          "colors": 292
         },
         {
           "name": "survival-reward-forest",
@@ -206,10 +206,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 286277.09999996703,
+          "simulatedTimeMs": 290543.09999999596,
           "width": 960,
           "height": 540,
-          "colors": 189
+          "colors": 196
         },
         {
           "name": "survival-boss-intro-forest",
@@ -218,10 +218,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 527010.4333335711,
+          "simulatedTimeMs": 531276.4333335852,
           "width": 960,
           "height": 540,
-          "colors": 338
+          "colors": 326
         },
         {
           "name": "survival-boss-forest",
@@ -230,10 +230,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 535927.100000217,
+          "simulatedTimeMs": 540209.7666668977,
           "width": 960,
           "height": 540,
-          "colors": 401
+          "colors": 361
         },
         {
           "name": "survival-victory-forest",
@@ -242,10 +242,10 @@
           "scene": [
             "Result"
           ],
-          "simulatedTimeMs": 537343.7666668803,
+          "simulatedTimeMs": 541626.433333561,
           "width": 960,
           "height": 540,
-          "colors": 463
+          "colors": 464
         },
         {
           "name": "survival-defeat-forest",
@@ -254,10 +254,10 @@
           "scene": [
             "Result"
           ],
-          "simulatedTimeMs": 844367.0999994989,
+          "simulatedTimeMs": 846449.7666661848,
           "width": 960,
           "height": 540,
-          "colors": 421
+          "colors": 419
         },
         {
           "name": "survival-reward-volcano",
@@ -266,10 +266,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 900503.7666660352,
+          "simulatedTimeMs": 902586.433332721,
           "width": 960,
           "height": 540,
-          "colors": 167
+          "colors": 172
         },
         {
           "name": "survival-boss-intro-volcano",
@@ -278,10 +278,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 1141237.0999994553,
+          "simulatedTimeMs": 1143319.7666661555,
           "width": 960,
           "height": 540,
-          "colors": 275
+          "colors": 260
         },
         {
           "name": "survival-boss-volcano",
@@ -290,10 +290,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 1150153.7666661635,
+          "simulatedTimeMs": 1152236.4333328637,
           "width": 960,
           "height": 540,
-          "colors": 344
+          "colors": 318
         },
         {
           "name": "survival-victory-volcano",
@@ -302,10 +302,10 @@
           "scene": [
             "Result"
           ],
-          "simulatedTimeMs": 1151570.4333328367,
+          "simulatedTimeMs": 1153653.099999537,
           "width": 960,
           "height": 540,
-          "colors": 411
+          "colors": 403
         },
         {
           "name": "survival-defeat-volcano",
@@ -314,7 +314,7 @@
           "scene": [
             "Result"
           ],
-          "simulatedTimeMs": 1169260.433332919,
+          "simulatedTimeMs": 1171343.0999996192,
           "width": 960,
           "height": 540,
           "colors": 365
@@ -326,10 +326,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 1225397.0999998464,
+          "simulatedTimeMs": 1227479.7666665467,
           "width": 960,
           "height": 540,
-          "colors": 207
+          "colors": 208
         },
         {
           "name": "survival-boss-intro-polar",
@@ -338,10 +338,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 1466130.4333343008,
+          "simulatedTimeMs": 1468213.100001001,
           "width": 960,
           "height": 540,
-          "colors": 307
+          "colors": 316
         },
         {
           "name": "survival-boss-polar",
@@ -350,10 +350,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 1475047.100001009,
+          "simulatedTimeMs": 1477129.7666677092,
           "width": 960,
           "height": 540,
-          "colors": 364
+          "colors": 346
         },
         {
           "name": "survival-victory-polar",
@@ -362,10 +362,10 @@
           "scene": [
             "Result"
           ],
-          "simulatedTimeMs": 1476463.7666676822,
+          "simulatedTimeMs": 1478546.4333343825,
           "width": 960,
           "height": 540,
-          "colors": 403
+          "colors": 402
         },
         {
           "name": "survival-defeat-polar",
@@ -374,10 +374,10 @@
           "scene": [
             "Result"
           ],
-          "simulatedTimeMs": 1784087.1000024478,
+          "simulatedTimeMs": 1786169.766669148,
           "width": 960,
           "height": 540,
-          "colors": 378
+          "colors": 376
         }
       ],
       "matrix": [
@@ -385,43 +385,43 @@
           "mapId": "forest",
           "difficulty": "easy",
           "initialHp": 130,
-          "reward": "war-horn"
-        },
-        {
-          "mapId": "forest",
-          "difficulty": "normal",
-          "initialHp": 100,
-          "reward": "quick-draw"
-        },
-        {
-          "mapId": "forest",
-          "difficulty": "hard",
-          "initialHp": 80,
           "reward": "wind-feather"
         },
         {
+          "mapId": "forest",
+          "difficulty": "normal",
+          "initialHp": 100,
+          "reward": "hearty-meal"
+        },
+        {
+          "mapId": "forest",
+          "difficulty": "hard",
+          "initialHp": 80,
+          "reward": "vitality"
+        },
+        {
           "mapId": "volcano",
           "difficulty": "easy",
           "initialHp": 130,
-          "reward": "hearty-meal"
+          "reward": "quick-draw"
         },
         {
           "mapId": "volcano",
           "difficulty": "normal",
           "initialHp": 100,
-          "reward": "vitality"
+          "reward": "war-horn"
         },
         {
           "mapId": "volcano",
           "difficulty": "hard",
           "initialHp": 80,
-          "reward": "iron-bark"
+          "reward": "oak-heart"
         },
         {
           "mapId": "polar",
           "difficulty": "easy",
           "initialHp": 130,
-          "reward": "vitality"
+          "reward": "wind-feather"
         },
         {
           "mapId": "polar",
@@ -433,7 +433,7 @@
           "mapId": "polar",
           "difficulty": "hard",
           "initialHp": 80,
-          "reward": "bark-guard"
+          "reward": "war-horn"
         }
       ],
       "victories": [
@@ -455,38 +455,38 @@
             {
               "wave": 0,
               "offered": [
-                "trail-armor",
-                "quick-draw",
-                "wind-feather"
+                "hearty-meal",
+                "oak-heart",
+                "quick-draw"
               ],
-              "selected": "trail-armor"
+              "selected": "hearty-meal"
             },
             {
               "wave": 1,
               "offered": [
-                "oak-heart",
                 "quick-draw",
-                "iron-bark"
-              ],
-              "selected": "quick-draw"
-            },
-            {
-              "wave": 2,
-              "offered": [
-                "vitality",
-                "wind-feather",
-                "iron-bark"
+                "iron-bark",
+                "sun-blessing"
               ],
               "selected": "iron-bark"
             },
             {
+              "wave": 2,
+              "offered": [
+                "trail-armor",
+                "war-horn",
+                "bark-guard"
+              ],
+              "selected": "bark-guard"
+            },
+            {
               "wave": 3,
               "offered": [
-                "wind-feather",
                 "war-horn",
-                "sun-blessing"
+                "trail-armor",
+                "oak-heart"
               ],
-              "selected": "wind-feather"
+              "selected": "war-horn"
             }
           ],
           "summary": {
@@ -496,13 +496,13 @@
             "wave": 4,
             "totalWaves": 5,
             "kills": 210,
-            "gold": 783,
-            "elapsedMs": 277216.6656666309,
+            "gold": 770,
+            "elapsedMs": 277233.3323332976,
             "takenRewardIds": [
-              "trail-armor",
-              "quick-draw",
+              "hearty-meal",
               "iron-bark",
-              "wind-feather"
+              "bark-guard",
+              "war-horn"
             ]
           }
         },
@@ -524,38 +524,38 @@
             {
               "wave": 0,
               "offered": [
-                "iron-bark",
-                "war-horn",
-                "trail-armor"
+                "wind-feather",
+                "trail-armor",
+                "bark-guard"
               ],
-              "selected": "iron-bark"
+              "selected": "wind-feather"
             },
             {
               "wave": 1,
               "offered": [
-                "war-horn",
-                "trail-armor",
-                "quick-draw"
+                "quick-draw",
+                "sun-blessing",
+                "war-horn"
               ],
-              "selected": "trail-armor"
+              "selected": "sun-blessing"
             },
             {
               "wave": 2,
               "offered": [
-                "wind-feather",
-                "hearty-meal",
-                "oak-heart"
+                "trail-armor",
+                "war-horn",
+                "iron-bark"
               ],
-              "selected": "oak-heart"
+              "selected": "iron-bark"
             },
             {
               "wave": 3,
               "offered": [
-                "wind-feather",
-                "vitality",
-                "war-horn"
+                "war-horn",
+                "hearty-meal",
+                "sharpened-tips"
               ],
-              "selected": "wind-feather"
+              "selected": "war-horn"
             }
           ],
           "summary": {
@@ -565,13 +565,13 @@
             "wave": 4,
             "totalWaves": 5,
             "kills": 211,
-            "gold": 783,
+            "gold": 768,
             "elapsedMs": 277216.6656666309,
             "takenRewardIds": [
+              "wind-feather",
+              "sun-blessing",
               "iron-bark",
-              "trail-armor",
-              "oak-heart",
-              "wind-feather"
+              "war-horn"
             ]
           }
         },
@@ -593,38 +593,38 @@
             {
               "wave": 0,
               "offered": [
+                "vitality",
                 "bark-guard",
-                "trail-armor",
-                "vitality"
+                "sharpened-tips"
               ],
-              "selected": "bark-guard"
+              "selected": "vitality"
             },
             {
               "wave": 1,
               "offered": [
-                "quick-draw",
-                "sharpened-tips",
-                "iron-bark"
+                "sun-blessing",
+                "bark-guard",
+                "hearty-meal"
               ],
-              "selected": "sharpened-tips"
+              "selected": "bark-guard"
             },
             {
               "wave": 2,
               "offered": [
-                "trail-armor",
-                "wind-feather",
-                "war-horn"
+                "hearty-meal",
+                "sharpened-tips",
+                "quick-draw"
               ],
-              "selected": "war-horn"
+              "selected": "quick-draw"
             },
             {
               "wave": 3,
               "offered": [
-                "trail-armor",
-                "wind-feather",
-                "hearty-meal"
+                "hearty-meal",
+                "war-horn",
+                "sharpened-tips"
               ],
-              "selected": "trail-armor"
+              "selected": "hearty-meal"
             }
           ],
           "summary": {
@@ -633,14 +633,14 @@
             "difficulty": "normal",
             "wave": 4,
             "totalWaves": 5,
-            "kills": 177,
-            "gold": 665,
+            "kills": 174,
+            "gold": 642,
             "elapsedMs": 277216.6656666309,
             "takenRewardIds": [
+              "vitality",
               "bark-guard",
-              "sharpened-tips",
-              "war-horn",
-              "trail-armor"
+              "quick-draw",
+              "hearty-meal"
             ]
           }
         }
@@ -656,9 +656,9 @@
             "difficulty": "hard",
             "wave": 4,
             "totalWaves": 5,
-            "kills": 210,
-            "gold": 712,
-            "elapsedMs": 286383.33233330824,
+            "kills": 209,
+            "gold": 720,
+            "elapsedMs": 284049.9989999722,
             "takenRewardIds": []
           }
         },
@@ -688,8 +688,8 @@
             "difficulty": "hard",
             "wave": 4,
             "totalWaves": 5,
-            "kills": 178,
-            "gold": 613,
+            "kills": 180,
+            "gold": 620,
             "elapsedMs": 286933.3323333089,
             "takenRewardIds": []
           }
@@ -713,7 +713,7 @@
         "Assisted progression runs do not validate balance."
       ],
       "checkCount": 990,
-      "wallTimeMs": 59323,
+      "wallTimeMs": 69232,
       "screenshotNames": [
         "survival-loading-forest",
         "survival-entry-forest",
@@ -758,10 +758,10 @@
           "scene": [
             "MainMenu"
           ],
-          "simulatedTimeMs": 62992.83333333333,
+          "simulatedTimeMs": 77090.33333333334,
           "width": 960,
           "height": 540,
-          "colors": 1731
+          "colors": 1721
         },
         {
           "name": "visual-difficulty",
@@ -770,10 +770,10 @@
           "scene": [
             "Difficulty"
           ],
-          "simulatedTimeMs": 63042.83333333332,
+          "simulatedTimeMs": 77140.33333333336,
           "width": 960,
           "height": 540,
-          "colors": 1117
+          "colors": 1121
         },
         {
           "name": "visual-help",
@@ -782,7 +782,7 @@
           "scene": [
             "Difficulty"
           ],
-          "simulatedTimeMs": 63159.49999999997,
+          "simulatedTimeMs": 77257.00000000006,
           "width": 960,
           "height": 540,
           "colors": 306
@@ -794,10 +794,10 @@
           "scene": [
             "RunLoading"
           ],
-          "simulatedTimeMs": 63259.499999999956,
+          "simulatedTimeMs": 77357.00000000009,
           "width": 960,
           "height": 540,
-          "colors": 428
+          "colors": 429
         },
         {
           "name": "visual-battle-forest",
@@ -806,10 +806,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 66582.83333333326,
+          "simulatedTimeMs": 80680.33333333438,
           "width": 960,
           "height": 540,
-          "colors": 320
+          "colors": 307
         },
         {
           "name": "visual-forest-warning",
@@ -818,10 +818,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 72583.83333333499,
+          "simulatedTimeMs": 86681.33333333611,
           "width": 960,
           "height": 540,
-          "colors": 351
+          "colors": 313
         },
         {
           "name": "visual-forest-active",
@@ -830,10 +830,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 74783.83333333563,
+          "simulatedTimeMs": 88881.33333333675,
           "width": 960,
           "height": 540,
-          "colors": 374
+          "colors": 323
         },
         {
           "name": "visual-loading-volcano",
@@ -842,10 +842,10 @@
           "scene": [
             "RunLoading"
           ],
-          "simulatedTimeMs": 74917.166666669,
+          "simulatedTimeMs": 89014.66666667012,
           "width": 960,
           "height": 540,
-          "colors": 296
+          "colors": 302
         },
         {
           "name": "visual-battle-volcano",
@@ -854,10 +854,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 78240.50000000329,
+          "simulatedTimeMs": 92338.00000000441,
           "width": 960,
           "height": 540,
-          "colors": 252
+          "colors": 255
         },
         {
           "name": "visual-volcano-warning",
@@ -866,10 +866,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 84241.50000000502,
+          "simulatedTimeMs": 98339.00000000614,
           "width": 960,
           "height": 540,
-          "colors": 271
+          "colors": 253
         },
         {
           "name": "visual-volcano-active",
@@ -878,7 +878,7 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 86841.50000000578,
+          "simulatedTimeMs": 100939.0000000069,
           "width": 960,
           "height": 540,
           "colors": 280
@@ -890,10 +890,10 @@
           "scene": [
             "RunLoading"
           ],
-          "simulatedTimeMs": 86974.83333333915,
+          "simulatedTimeMs": 101072.33333334027,
           "width": 960,
           "height": 540,
-          "colors": 282
+          "colors": 287
         },
         {
           "name": "visual-battle-polar",
@@ -902,10 +902,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 90298.16666667344,
+          "simulatedTimeMs": 104395.66666667456,
           "width": 960,
           "height": 540,
-          "colors": 287
+          "colors": 308
         },
         {
           "name": "visual-polar-warning",
@@ -914,10 +914,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 96299.16666667517,
+          "simulatedTimeMs": 110396.66666667629,
           "width": 960,
           "height": 540,
-          "colors": 289
+          "colors": 288
         },
         {
           "name": "visual-polar-active",
@@ -926,10 +926,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 99799.16666667619,
+          "simulatedTimeMs": 113896.66666667731,
           "width": 960,
           "height": 540,
-          "colors": 296
+          "colors": 291
         },
         {
           "name": "visual-polar-pickups-shield",
@@ -938,10 +938,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 100915.83333334318,
+          "simulatedTimeMs": 115013.3333333443,
           "width": 960,
           "height": 540,
-          "colors": 294
+          "colors": 312
         },
         {
           "name": "visual-polar-haste",
@@ -950,10 +950,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 100932.50000000985,
+          "simulatedTimeMs": 115030.00000001097,
           "width": 960,
           "height": 540,
-          "colors": 296
+          "colors": 309
         },
         {
           "name": "visual-pause",
@@ -962,10 +962,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 101232.50000000994,
+          "simulatedTimeMs": 115330.00000001106,
           "width": 960,
           "height": 540,
-          "colors": 349
+          "colors": 340
         },
         {
           "name": "visual-rewards",
@@ -974,10 +974,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 102215.83333334356,
+          "simulatedTimeMs": 116313.33333334468,
           "width": 960,
           "height": 540,
-          "colors": 605
+          "colors": 610
         },
         {
           "name": "visual-upgrade",
@@ -986,10 +986,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 102499.16666667697,
+          "simulatedTimeMs": 116596.6666666781,
           "width": 960,
           "height": 540,
-          "colors": 320
+          "colors": 309
         },
         {
           "name": "visual-boss-intro",
@@ -998,10 +998,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 102499.16666667697,
+          "simulatedTimeMs": 116596.6666666781,
           "width": 960,
           "height": 540,
-          "colors": 328
+          "colors": 320
         },
         {
           "name": "visual-boss",
@@ -1010,10 +1010,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 105065.83333334439,
+          "simulatedTimeMs": 119163.33333334551,
           "width": 960,
           "height": 540,
-          "colors": 330
+          "colors": 322
         },
         {
           "name": "visual-victory",
@@ -1022,10 +1022,10 @@
           "scene": [
             "Result"
           ],
-          "simulatedTimeMs": 106482.50000001147,
+          "simulatedTimeMs": 120580.00000001259,
           "width": 960,
           "height": 540,
-          "colors": 447
+          "colors": 448
         },
         {
           "name": "visual-defeat",
@@ -1034,10 +1034,10 @@
           "scene": [
             "Result"
           ],
-          "simulatedTimeMs": 108382.50000001202,
+          "simulatedTimeMs": 122480.00000001314,
           "width": 960,
           "height": 540,
-          "colors": 422
+          "colors": 420
         },
         {
           "name": "visual-reduced-forest",
@@ -1046,10 +1046,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 114616.83333334715,
+          "simulatedTimeMs": 128714.33333334827,
           "width": 960,
           "height": 540,
-          "colors": 362
+          "colors": 321
         },
         {
           "name": "visual-reduced-volcano",
@@ -1058,10 +1058,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 120851.16666668229,
+          "simulatedTimeMs": 134948.66666668002,
           "width": 960,
           "height": 540,
-          "colors": 279
+          "colors": 259
         },
         {
           "name": "visual-reduced-polar",
@@ -1070,10 +1070,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 127085.50000001742,
+          "simulatedTimeMs": 141183.0000000097,
           "width": 960,
           "height": 540,
-          "colors": 297
+          "colors": 293
         },
         {
           "name": "visual-reduced-reward",
@@ -1082,10 +1082,10 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 127085.50000001742,
+          "simulatedTimeMs": 141183.0000000097,
           "width": 960,
           "height": 540,
-          "colors": 554
+          "colors": 623
         }
       ],
       "pcm": [
@@ -1113,8 +1113,8 @@
           "duration": 7.619041666666667,
           "sampleRate": 24000,
           "peak": 0.8199999928474426,
-          "rms": 0.14834656526655413,
-          "hash": 2173531405
+          "rms": 0.14833597453851569,
+          "hash": 24369495
         },
         {
           "mood": "reward",
@@ -1148,28 +1148,28 @@
         {
           "kind": "heal",
           "ratios": [
-            5.154240818215451,
-            5.147444841873386,
-            5.10311934924115,
-            5.205567052327008
+            2.6574901771779142,
+            2.6114004379566294,
+            2.604132207654901,
+            2.6574901771779142
           ]
         },
         {
           "kind": "haste",
           "ratios": [
-            1.69168191717198,
-            1.6358069573503604,
-            7.944599502800645,
-            1.7177712953402455
+            1.8126489110307749,
+            1.1886115218662312,
+            2.390249442167102,
+            2.0761759238224364
           ]
         },
         {
           "kind": "shield",
           "ratios": [
-            4.654504945478006,
-            4.682151794324287,
-            4.7731285676158315,
-            4.8939052870600825
+            2.367144420875234,
+            2.4061837923194638,
+            2.4349257605733197,
+            2.441770763909931
           ]
         }
       ],
@@ -1187,7 +1187,7 @@
         "Native PCM checks do not verify subjective auditory quality."
       ],
       "checkCount": 981,
-      "wallTimeMs": 10539,
+      "wallTimeMs": 12181,
       "screenshotNames": [
         "visual-title",
         "visual-difficulty",
@@ -1229,10 +1229,10 @@
           "scene": [
             "MainMenu"
           ],
-          "simulatedTimeMs": 73517.9333333332,
+          "simulatedTimeMs": 89160.53333338103,
           "width": 960,
           "height": 540,
-          "colors": 1731
+          "colors": 1721
         },
         {
           "name": "viewport-960-difficulty",
@@ -1241,10 +1241,10 @@
           "scene": [
             "Difficulty"
           ],
-          "simulatedTimeMs": 73551.26666666655,
+          "simulatedTimeMs": 89193.86666671437,
           "width": 960,
           "height": 540,
-          "colors": 1117
+          "colors": 1121
         },
         {
           "name": "viewport-960-polar",
@@ -1253,14 +1253,14 @@
           "scene": [
             "Battle"
           ],
-          "simulatedTimeMs": 73601.26666666656,
+          "simulatedTimeMs": 89243.86666671438,
           "width": 960,
           "height": 540,
-          "colors": 276
+          "colors": 297
         }
       ],
       "checkCount": 78,
-      "wallTimeMs": 565,
+      "wallTimeMs": 770,
       "screenshotNames": [
         "viewport-960-title",
         "viewport-960-difficulty",
@@ -1484,10 +1484,10 @@
         "scene": [
           "RunLoading"
         ],
-        "simulatedTimeMs": 4276.433333333192,
+        "simulatedTimeMs": 8492.43333335717,
         "width": 960,
         "height": 540,
-        "colors": 429
+        "colors": 430
       }
     },
     {
@@ -1504,7 +1504,7 @@
       "name": "real preview dwell completes before entry",
       "pass": true,
       "evidence": {
-        "simulatedMs": 1033.3333333333323,
+        "simulatedMs": 1066.6666666666658,
         "phase": "prepare"
       }
     },
@@ -1533,10 +1533,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 6699.766666666569,
+        "simulatedTimeMs": 10949.100000023749,
         "width": 960,
         "height": 540,
-        "colors": 292
+        "colors": 284
       }
     },
     {
@@ -1619,10 +1619,10 @@
         "scene": [
           "RunLoading"
         ],
-        "simulatedTimeMs": 6833.099999999905,
+        "simulatedTimeMs": 11082.433333357078,
         "width": 960,
         "height": 540,
-        "colors": 297
+        "colors": 303
       }
     },
     {
@@ -1668,10 +1668,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 9339.766666666555,
+        "simulatedTimeMs": 13589.100000023655,
         "width": 960,
         "height": 540,
-        "colors": 229
+        "colors": 230
       }
     },
     {
@@ -1754,10 +1754,10 @@
         "scene": [
           "RunLoading"
         ],
-        "simulatedTimeMs": 9473.099999999884,
+        "simulatedTimeMs": 13722.433333356983,
         "width": 960,
         "height": 540,
-        "colors": 284
+        "colors": 289
       }
     },
     {
@@ -1774,7 +1774,7 @@
       "name": "real preview dwell completes before entry",
       "pass": true,
       "evidence": {
-        "simulatedMs": 1099.9999999999993,
+        "simulatedMs": 1116.666666666666,
         "phase": "prepare"
       }
     },
@@ -1803,10 +1803,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 11963.099999999795,
+        "simulatedTimeMs": 16229.10000002356,
         "width": 960,
         "height": 540,
-        "colors": 268
+        "colors": 285
       }
     },
     {
@@ -1895,10 +1895,10 @@
         "scene": [
           "RunLoading"
         ],
-        "simulatedTimeMs": 12113.09999999979,
+        "simulatedTimeMs": 16379.100000023554,
         "width": 960,
         "height": 540,
-        "colors": 428
+        "colors": 429
       }
     },
     {
@@ -2000,7 +2000,7 @@
         "scene": [
           "RunLoading"
         ],
-        "simulatedTimeMs": 21703.100000000017,
+        "simulatedTimeMs": 25969.100000024242,
         "width": 960,
         "height": 540,
         "colors": 254
@@ -2075,10 +2075,10 @@
         "scene": [
           "RunLoading"
         ],
-        "simulatedTimeMs": 21736.433333333352,
+        "simulatedTimeMs": 26002.433333357578,
         "width": 960,
         "height": 540,
-        "colors": 429
+        "colors": 430
       }
     },
     {
@@ -2337,34 +2337,34 @@
       "pass": true,
       "evidence": {
         "ids": [
-          "war-horn",
-          "sun-blessing",
-          "iron-bark"
+          "wind-feather",
+          "bark-guard",
+          "hearty-meal"
         ]
       }
     },
     {
-      "name": "forest/easy: war-horn has accurate visible preview",
+      "name": "forest/easy: wind-feather has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "16 → 30",
-        "actual": "攻击力\n16 → 30"
+        "expected": "3.0 → 4.2",
+        "actual": "每秒射击\n3.0 → 4.2"
       }
     },
     {
-      "name": "forest/easy: sun-blessing has accurate visible preview",
+      "name": "forest/easy: bark-guard has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "16 → 38",
-        "actual": "攻击力\n16 → 38"
+        "expected": "0 → 2",
+        "actual": "角色防御\n0 → 2"
       }
     },
     {
-      "name": "forest/easy: iron-bark has accurate visible preview",
+      "name": "forest/easy: hearty-meal has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "0 → 3",
-        "actual": "角色防御\n0 → 3"
+        "expected": "130 → 155",
+        "actual": "生命上限\n130 → 155"
       }
     },
     {
@@ -2394,14 +2394,14 @@
           "playerHp": 130,
           "playerMaxHp": 130,
           "playerDefense": 0,
-          "attackDamageBonus": 14,
-          "fireRateBonus": 0,
+          "attackDamageBonus": 0,
+          "fireRateBonus": 1.2,
           "gold": 0,
           "takenRewardIds": [
-            "war-horn"
+            "wind-feather"
           ]
         },
-        "selected": "war-horn"
+        "selected": "wind-feather"
       }
     },
     {
@@ -2482,10 +2482,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 52828.433333331195,
+        "simulatedTimeMs": 57094.4333333545,
         "width": 960,
         "height": 540,
-        "colors": 350
+        "colors": 314
       }
     },
     {
@@ -2523,10 +2523,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 55028.433333330875,
+        "simulatedTimeMs": 59294.43333335418,
         "width": 960,
         "height": 540,
-        "colors": 368
+        "colors": 322
       }
     },
     {
@@ -2555,8 +2555,8 @@
       "evidence": {
         "ids": [
           "sharpened-tips",
-          "quick-draw",
-          "hearty-meal"
+          "hearty-meal",
+          "quick-draw"
         ]
       }
     },
@@ -2569,19 +2569,19 @@
       }
     },
     {
-      "name": "forest/normal: quick-draw has accurate visible preview",
-      "pass": true,
-      "evidence": {
-        "expected": "3.0 → 3.6",
-        "actual": "每秒射击\n3.0 → 3.6"
-      }
-    },
-    {
       "name": "forest/normal: hearty-meal has accurate visible preview",
       "pass": true,
       "evidence": {
         "expected": "100 → 125",
         "actual": "生命上限\n100 → 125"
+      }
+    },
+    {
+      "name": "forest/normal: quick-draw has accurate visible preview",
+      "pass": true,
+      "evidence": {
+        "expected": "3.0 → 3.6",
+        "actual": "每秒射击\n3.0 → 3.6"
       }
     },
     {
@@ -2608,17 +2608,17 @@
           "takenRewardIds": []
         },
         "actual": {
-          "playerHp": 100,
-          "playerMaxHp": 100,
+          "playerHp": 125,
+          "playerMaxHp": 125,
           "playerDefense": 0,
           "attackDamageBonus": 0,
-          "fireRateBonus": 0.6,
+          "fireRateBonus": 0,
           "gold": 0,
           "takenRewardIds": [
-            "quick-draw"
+            "hearty-meal"
           ]
         },
-        "selected": "quick-draw"
+        "selected": "hearty-meal"
       }
     },
     {
@@ -2739,10 +2739,18 @@
       "pass": true,
       "evidence": {
         "ids": [
+          "hearty-meal",
           "bark-guard",
-          "oak-heart",
-          "wind-feather"
+          "vitality"
         ]
+      }
+    },
+    {
+      "name": "forest/hard: hearty-meal has accurate visible preview",
+      "pass": true,
+      "evidence": {
+        "expected": "80 → 105",
+        "actual": "生命上限\n80 → 105"
       }
     },
     {
@@ -2754,19 +2762,11 @@
       }
     },
     {
-      "name": "forest/hard: oak-heart has accurate visible preview",
+      "name": "forest/hard: vitality has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "80 → 130",
-        "actual": "生命上限\n80 → 130"
-      }
-    },
-    {
-      "name": "forest/hard: wind-feather has accurate visible preview",
-      "pass": true,
-      "evidence": {
-        "expected": "3.0 → 4.2",
-        "actual": "每秒射击\n3.0 → 4.2"
+        "expected": "80 → 150",
+        "actual": "生命上限\n80 → 150"
       }
     },
     {
@@ -2793,17 +2793,17 @@
           "takenRewardIds": []
         },
         "actual": {
-          "playerHp": 80,
-          "playerMaxHp": 80,
+          "playerHp": 150,
+          "playerMaxHp": 150,
           "playerDefense": 0,
           "attackDamageBonus": 0,
-          "fireRateBonus": 1.2,
+          "fireRateBonus": 0,
           "gold": 0,
           "takenRewardIds": [
-            "wind-feather"
+            "vitality"
           ]
         },
-        "selected": "wind-feather"
+        "selected": "vitality"
       }
     },
     {
@@ -2932,18 +2932,18 @@
       "pass": true,
       "evidence": {
         "ids": [
-          "hearty-meal",
+          "quick-draw",
           "bark-guard",
           "sun-blessing"
         ]
       }
     },
     {
-      "name": "volcano/easy: hearty-meal has accurate visible preview",
+      "name": "volcano/easy: quick-draw has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "130 → 155",
-        "actual": "生命上限\n130 → 155"
+        "expected": "3.0 → 3.6",
+        "actual": "每秒射击\n3.0 → 3.6"
       }
     },
     {
@@ -2986,17 +2986,17 @@
           "takenRewardIds": []
         },
         "actual": {
-          "playerHp": 138,
-          "playerMaxHp": 155,
+          "playerHp": 113,
+          "playerMaxHp": 130,
           "playerDefense": 0,
           "attackDamageBonus": 0,
-          "fireRateBonus": 0,
+          "fireRateBonus": 0.6,
           "gold": 0,
           "takenRewardIds": [
-            "hearty-meal"
+            "quick-draw"
           ]
         },
-        "selected": "hearty-meal"
+        "selected": "quick-draw"
       }
     },
     {
@@ -3077,10 +3077,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 94901.43333333782,
+        "simulatedTimeMs": 99167.43333336299,
         "width": 960,
         "height": 540,
-        "colors": 259
+        "colors": 251
       }
     },
     {
@@ -3126,10 +3126,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 97721.43333333863,
+        "simulatedTimeMs": 101987.4333333638,
         "width": 960,
         "height": 540,
-        "colors": 255
+        "colors": 256
       }
     },
     {
@@ -3157,26 +3157,10 @@
       "pass": true,
       "evidence": {
         "ids": [
-          "trail-armor",
-          "vitality",
-          "quick-draw"
+          "quick-draw",
+          "war-horn",
+          "sharpened-tips"
         ]
-      }
-    },
-    {
-      "name": "volcano/normal: trail-armor has accurate visible preview",
-      "pass": true,
-      "evidence": {
-        "expected": "0 → 1",
-        "actual": "角色防御\n0 → 1"
-      }
-    },
-    {
-      "name": "volcano/normal: vitality has accurate visible preview",
-      "pass": true,
-      "evidence": {
-        "expected": "100 → 170",
-        "actual": "生命上限\n100 → 170"
       }
     },
     {
@@ -3185,6 +3169,22 @@
       "evidence": {
         "expected": "3.0 → 3.6",
         "actual": "每秒射击\n3.0 → 3.6"
+      }
+    },
+    {
+      "name": "volcano/normal: war-horn has accurate visible preview",
+      "pass": true,
+      "evidence": {
+        "expected": "16 → 30",
+        "actual": "攻击力\n16 → 30"
+      }
+    },
+    {
+      "name": "volcano/normal: sharpened-tips has accurate visible preview",
+      "pass": true,
+      "evidence": {
+        "expected": "16 → 22",
+        "actual": "攻击力\n16 → 22"
       }
     },
     {
@@ -3211,17 +3211,17 @@
           "takenRewardIds": []
         },
         "actual": {
-          "playerHp": 153,
-          "playerMaxHp": 170,
+          "playerHp": 83,
+          "playerMaxHp": 100,
           "playerDefense": 0,
-          "attackDamageBonus": 0,
+          "attackDamageBonus": 14,
           "fireRateBonus": 0,
           "gold": 0,
           "takenRewardIds": [
-            "vitality"
+            "war-horn"
           ]
         },
-        "selected": "vitality"
+        "selected": "war-horn"
       }
     },
     {
@@ -3350,26 +3350,10 @@
       "pass": true,
       "evidence": {
         "ids": [
-          "sharpened-tips",
-          "hearty-meal",
-          "iron-bark"
+          "iron-bark",
+          "vitality",
+          "oak-heart"
         ]
-      }
-    },
-    {
-      "name": "volcano/hard: sharpened-tips has accurate visible preview",
-      "pass": true,
-      "evidence": {
-        "expected": "16 → 22",
-        "actual": "攻击力\n16 → 22"
-      }
-    },
-    {
-      "name": "volcano/hard: hearty-meal has accurate visible preview",
-      "pass": true,
-      "evidence": {
-        "expected": "80 → 105",
-        "actual": "生命上限\n80 → 105"
       }
     },
     {
@@ -3378,6 +3362,22 @@
       "evidence": {
         "expected": "0 → 3",
         "actual": "角色防御\n0 → 3"
+      }
+    },
+    {
+      "name": "volcano/hard: vitality has accurate visible preview",
+      "pass": true,
+      "evidence": {
+        "expected": "80 → 150",
+        "actual": "生命上限\n80 → 150"
+      }
+    },
+    {
+      "name": "volcano/hard: oak-heart has accurate visible preview",
+      "pass": true,
+      "evidence": {
+        "expected": "80 → 130",
+        "actual": "生命上限\n80 → 130"
       }
     },
     {
@@ -3404,17 +3404,17 @@
           "takenRewardIds": []
         },
         "actual": {
-          "playerHp": 63,
-          "playerMaxHp": 80,
-          "playerDefense": 3,
+          "playerHp": 113,
+          "playerMaxHp": 130,
+          "playerDefense": 0,
           "attackDamageBonus": 0,
           "fireRateBonus": 0,
           "gold": 0,
           "takenRewardIds": [
-            "iron-bark"
+            "oak-heart"
           ]
         },
-        "selected": "iron-bark"
+        "selected": "oak-heart"
       }
     },
     {
@@ -3569,10 +3569,26 @@
       "pass": true,
       "evidence": {
         "ids": [
-          "vitality",
-          "oak-heart",
-          "hearty-meal"
+          "wind-feather",
+          "quick-draw",
+          "vitality"
         ]
+      }
+    },
+    {
+      "name": "polar/easy: wind-feather has accurate visible preview",
+      "pass": true,
+      "evidence": {
+        "expected": "3.0 → 4.2",
+        "actual": "每秒射击\n3.0 → 4.2"
+      }
+    },
+    {
+      "name": "polar/easy: quick-draw has accurate visible preview",
+      "pass": true,
+      "evidence": {
+        "expected": "3.0 → 3.6",
+        "actual": "每秒射击\n3.0 → 3.6"
       }
     },
     {
@@ -3581,22 +3597,6 @@
       "evidence": {
         "expected": "130 → 200",
         "actual": "生命上限\n130 → 200"
-      }
-    },
-    {
-      "name": "polar/easy: oak-heart has accurate visible preview",
-      "pass": true,
-      "evidence": {
-        "expected": "130 → 180",
-        "actual": "生命上限\n130 → 180"
-      }
-    },
-    {
-      "name": "polar/easy: hearty-meal has accurate visible preview",
-      "pass": true,
-      "evidence": {
-        "expected": "130 → 155",
-        "actual": "生命上限\n130 → 155"
       }
     },
     {
@@ -3623,17 +3623,17 @@
           "takenRewardIds": []
         },
         "actual": {
-          "playerHp": 183,
-          "playerMaxHp": 200,
+          "playerHp": 113,
+          "playerMaxHp": 130,
           "playerDefense": 0,
           "attackDamageBonus": 0,
-          "fireRateBonus": 0,
+          "fireRateBonus": 1.2,
           "gold": 0,
           "takenRewardIds": [
-            "vitality"
+            "wind-feather"
           ]
         },
-        "selected": "vitality"
+        "selected": "wind-feather"
       }
     },
     {
@@ -3714,10 +3714,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 143144.43333334124,
+        "simulatedTimeMs": 147410.43333336271,
         "width": 960,
         "height": 540,
-        "colors": 285
+        "colors": 288
       }
     },
     {
@@ -3769,10 +3769,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 148202.76666667164,
+        "simulatedTimeMs": 152468.76666669312,
         "width": 960,
         "height": 540,
-        "colors": 293
+        "colors": 287
       }
     },
     {
@@ -3805,10 +3805,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 150894.43333333675,
+        "simulatedTimeMs": 155160.43333335823,
         "width": 960,
         "height": 540,
-        "colors": 289
+        "colors": 292
       }
     },
     {
@@ -3836,18 +3836,18 @@
       "pass": true,
       "evidence": {
         "ids": [
-          "war-horn",
+          "hearty-meal",
           "quick-draw",
-          "hearty-meal"
+          "iron-bark"
         ]
       }
     },
     {
-      "name": "polar/normal: war-horn has accurate visible preview",
+      "name": "polar/normal: hearty-meal has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "16 → 30",
-        "actual": "攻击力\n16 → 30"
+        "expected": "100 → 125",
+        "actual": "生命上限\n100 → 125"
       }
     },
     {
@@ -3859,11 +3859,11 @@
       }
     },
     {
-      "name": "polar/normal: hearty-meal has accurate visible preview",
+      "name": "polar/normal: iron-bark has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "100 → 125",
-        "actual": "生命上限\n100 → 125"
+        "expected": "0 → 3",
+        "actual": "角色防御\n0 → 3"
       }
     },
     {
@@ -4055,10 +4055,18 @@
       "pass": true,
       "evidence": {
         "ids": [
+          "sun-blessing",
           "quick-draw",
-          "war-horn",
-          "bark-guard"
+          "war-horn"
         ]
+      }
+    },
+    {
+      "name": "polar/hard: sun-blessing has accurate visible preview",
+      "pass": true,
+      "evidence": {
+        "expected": "16 → 38",
+        "actual": "攻击力\n16 → 38"
       }
     },
     {
@@ -4075,14 +4083,6 @@
       "evidence": {
         "expected": "16 → 30",
         "actual": "攻击力\n16 → 30"
-      }
-    },
-    {
-      "name": "polar/hard: bark-guard has accurate visible preview",
-      "pass": true,
-      "evidence": {
-        "expected": "0 → 2",
-        "actual": "角色防御\n0 → 2"
       }
     },
     {
@@ -4111,15 +4111,15 @@
         "actual": {
           "playerHp": 72,
           "playerMaxHp": 80,
-          "playerDefense": 2,
-          "attackDamageBonus": 0,
+          "playerDefense": 0,
+          "attackDamageBonus": 14,
           "fireRateBonus": 0,
           "gold": 0,
           "takenRewardIds": [
-            "bark-guard"
+            "war-horn"
           ]
         },
-        "selected": "bark-guard"
+        "selected": "war-horn"
       }
     },
     {
@@ -5259,10 +5259,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 286277.09999996703,
+        "simulatedTimeMs": 290543.09999999596,
         "width": 960,
         "height": 540,
-        "colors": 189
+        "colors": 196
       }
     },
     {
@@ -5270,18 +5270,26 @@
       "pass": true,
       "evidence": {
         "ids": [
-          "trail-armor",
-          "quick-draw",
-          "wind-feather"
+          "hearty-meal",
+          "oak-heart",
+          "quick-draw"
         ]
       }
     },
     {
-      "name": "soak/forest/reward-1: trail-armor has accurate visible preview",
+      "name": "soak/forest/reward-1: hearty-meal has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "0 → 1",
-        "actual": "角色防御\n0 → 1"
+        "expected": "100100 → 100125",
+        "actual": "生命上限\n100100 → 100125"
+      }
+    },
+    {
+      "name": "soak/forest/reward-1: oak-heart has accurate visible preview",
+      "pass": true,
+      "evidence": {
+        "expected": "100100 → 100150",
+        "actual": "生命上限\n100100 → 100150"
       }
     },
     {
@@ -5290,14 +5298,6 @@
       "evidence": {
         "expected": "3.0 → 3.6",
         "actual": "每秒射击\n3.0 → 3.6"
-      }
-    },
-    {
-      "name": "soak/forest/reward-1: wind-feather has accurate visible preview",
-      "pass": true,
-      "evidence": {
-        "expected": "3.0 → 4.2",
-        "actual": "每秒射击\n3.0 → 4.2"
       }
     },
     {
@@ -5324,17 +5324,17 @@
           "takenRewardIds": []
         },
         "actual": {
-          "playerHp": 100100,
-          "playerMaxHp": 100100,
-          "playerDefense": 1,
+          "playerHp": 100125,
+          "playerMaxHp": 100125,
+          "playerDefense": 0,
           "attackDamageBonus": 0,
           "fireRateBonus": 0,
           "gold": 69,
           "takenRewardIds": [
-            "trail-armor"
+            "hearty-meal"
           ]
         },
-        "selected": "trail-armor"
+        "selected": "hearty-meal"
       }
     },
     {
@@ -5347,18 +5347,10 @@
       "pass": true,
       "evidence": {
         "ids": [
-          "oak-heart",
           "quick-draw",
-          "iron-bark"
+          "iron-bark",
+          "sun-blessing"
         ]
-      }
-    },
-    {
-      "name": "soak/forest/reward-2: oak-heart has accurate visible preview",
-      "pass": true,
-      "evidence": {
-        "expected": "100100 → 100150",
-        "actual": "生命上限\n100100 → 100150"
       }
     },
     {
@@ -5373,8 +5365,16 @@
       "name": "soak/forest/reward-2: iron-bark has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "1 → 4",
-        "actual": "角色防御\n1 → 4"
+        "expected": "0 → 3",
+        "actual": "角色防御\n0 → 3"
+      }
+    },
+    {
+      "name": "soak/forest/reward-2: sun-blessing has accurate visible preview",
+      "pass": true,
+      "evidence": {
+        "expected": "16 → 38",
+        "actual": "攻击力\n16 → 38"
       }
     },
     {
@@ -5392,29 +5392,29 @@
       "pass": true,
       "evidence": {
         "before": {
-          "playerHp": 100100,
-          "playerMaxHp": 100100,
-          "playerDefense": 1,
+          "playerHp": 100125,
+          "playerMaxHp": 100125,
+          "playerDefense": 0,
           "attackDamageBonus": 0,
           "fireRateBonus": 0,
-          "gold": 166,
+          "gold": 167,
           "takenRewardIds": [
-            "trail-armor"
+            "hearty-meal"
           ]
         },
         "actual": {
-          "playerHp": 100100,
-          "playerMaxHp": 100100,
-          "playerDefense": 1,
+          "playerHp": 100125,
+          "playerMaxHp": 100125,
+          "playerDefense": 3,
           "attackDamageBonus": 0,
-          "fireRateBonus": 0.6,
-          "gold": 166,
+          "fireRateBonus": 0,
+          "gold": 167,
           "takenRewardIds": [
-            "trail-armor",
-            "quick-draw"
+            "hearty-meal",
+            "iron-bark"
           ]
         },
-        "selected": "quick-draw"
+        "selected": "iron-bark"
       }
     },
     {
@@ -5427,34 +5427,34 @@
       "pass": true,
       "evidence": {
         "ids": [
-          "vitality",
-          "wind-feather",
-          "iron-bark"
+          "trail-armor",
+          "war-horn",
+          "bark-guard"
         ]
       }
     },
     {
-      "name": "soak/forest/reward-3: vitality has accurate visible preview",
+      "name": "soak/forest/reward-3: trail-armor has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "100100 → 100170",
-        "actual": "生命上限\n100100 → 100170"
+        "expected": "3 → 4",
+        "actual": "角色防御\n3 → 4"
       }
     },
     {
-      "name": "soak/forest/reward-3: wind-feather has accurate visible preview",
+      "name": "soak/forest/reward-3: war-horn has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "3.6 → 4.8",
-        "actual": "每秒射击\n3.6 → 4.8"
+        "expected": "16 → 30",
+        "actual": "攻击力\n16 → 30"
       }
     },
     {
-      "name": "soak/forest/reward-3: iron-bark has accurate visible preview",
+      "name": "soak/forest/reward-3: bark-guard has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "1 → 4",
-        "actual": "角色防御\n1 → 4"
+        "expected": "3 → 5",
+        "actual": "角色防御\n3 → 5"
       }
     },
     {
@@ -5472,31 +5472,31 @@
       "pass": true,
       "evidence": {
         "before": {
-          "playerHp": 100100,
-          "playerMaxHp": 100100,
-          "playerDefense": 1,
+          "playerHp": 100125,
+          "playerMaxHp": 100125,
+          "playerDefense": 3,
           "attackDamageBonus": 0,
-          "fireRateBonus": 0.6,
-          "gold": 311,
+          "fireRateBonus": 0,
+          "gold": 300,
           "takenRewardIds": [
-            "trail-armor",
-            "quick-draw"
-          ]
-        },
-        "actual": {
-          "playerHp": 100100,
-          "playerMaxHp": 100100,
-          "playerDefense": 4,
-          "attackDamageBonus": 0,
-          "fireRateBonus": 0.6,
-          "gold": 311,
-          "takenRewardIds": [
-            "trail-armor",
-            "quick-draw",
+            "hearty-meal",
             "iron-bark"
           ]
         },
-        "selected": "iron-bark"
+        "actual": {
+          "playerHp": 100125,
+          "playerMaxHp": 100125,
+          "playerDefense": 5,
+          "attackDamageBonus": 0,
+          "fireRateBonus": 0,
+          "gold": 300,
+          "takenRewardIds": [
+            "hearty-meal",
+            "iron-bark",
+            "bark-guard"
+          ]
+        },
+        "selected": "bark-guard"
       }
     },
     {
@@ -5509,18 +5509,10 @@
       "pass": true,
       "evidence": {
         "ids": [
-          "wind-feather",
           "war-horn",
-          "sun-blessing"
+          "trail-armor",
+          "oak-heart"
         ]
-      }
-    },
-    {
-      "name": "soak/forest/reward-4: wind-feather has accurate visible preview",
-      "pass": true,
-      "evidence": {
-        "expected": "3.6 → 4.8",
-        "actual": "每秒射击\n3.6 → 4.8"
       }
     },
     {
@@ -5532,11 +5524,19 @@
       }
     },
     {
-      "name": "soak/forest/reward-4: sun-blessing has accurate visible preview",
+      "name": "soak/forest/reward-4: trail-armor has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "16 → 38",
-        "actual": "攻击力\n16 → 38"
+        "expected": "5 → 6",
+        "actual": "角色防御\n5 → 6"
+      }
+    },
+    {
+      "name": "soak/forest/reward-4: oak-heart has accurate visible preview",
+      "pass": true,
+      "evidence": {
+        "expected": "100125 → 100175",
+        "actual": "生命上限\n100125 → 100175"
       }
     },
     {
@@ -5554,33 +5554,33 @@
       "pass": true,
       "evidence": {
         "before": {
-          "playerHp": 100100,
-          "playerMaxHp": 100100,
-          "playerDefense": 4,
+          "playerHp": 100125,
+          "playerMaxHp": 100125,
+          "playerDefense": 5,
           "attackDamageBonus": 0,
-          "fireRateBonus": 0.6,
-          "gold": 503,
+          "fireRateBonus": 0,
+          "gold": 487,
           "takenRewardIds": [
-            "trail-armor",
-            "quick-draw",
-            "iron-bark"
+            "hearty-meal",
+            "iron-bark",
+            "bark-guard"
           ]
         },
         "actual": {
-          "playerHp": 100100,
-          "playerMaxHp": 100100,
-          "playerDefense": 4,
-          "attackDamageBonus": 0,
-          "fireRateBonus": 1.7999999999999998,
-          "gold": 503,
+          "playerHp": 100125,
+          "playerMaxHp": 100125,
+          "playerDefense": 5,
+          "attackDamageBonus": 14,
+          "fireRateBonus": 0,
+          "gold": 487,
           "takenRewardIds": [
-            "trail-armor",
-            "quick-draw",
+            "hearty-meal",
             "iron-bark",
-            "wind-feather"
+            "bark-guard",
+            "war-horn"
           ]
         },
-        "selected": "wind-feather"
+        "selected": "war-horn"
       }
     },
     {
@@ -5603,10 +5603,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 527010.4333335711,
+        "simulatedTimeMs": 531276.4333335852,
         "width": 960,
         "height": 540,
-        "colors": 338
+        "colors": 326
       }
     },
     {
@@ -5636,7 +5636,7 @@
       "name": "soak/forest: Boss summons real minions",
       "pass": true,
       "evidence": {
-        "simulatedMs": 7200.000000000042,
+        "simulatedMs": 7216.666666666709,
         "phase": "boss"
       }
     },
@@ -5663,10 +5663,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 535927.100000217,
+        "simulatedTimeMs": 540209.7666668977,
         "width": 960,
         "height": 540,
-        "colors": 401
+        "colors": 361
       }
     },
     {
@@ -5697,10 +5697,10 @@
         "scene": [
           "Result"
         ],
-        "simulatedTimeMs": 537343.7666668803,
+        "simulatedTimeMs": 541626.433333561,
         "width": 960,
         "height": 540,
-        "colors": 463
+        "colors": 464
       }
     },
     {
@@ -5799,7 +5799,7 @@
       "name": "natural/forest: unmodified automatic combat eventually kills idle player",
       "pass": true,
       "evidence": {
-        "simulatedMs": 304200,
+        "simulatedMs": 302000,
         "phase": "finished",
         "summary": {
           "win": false,
@@ -5807,9 +5807,9 @@
           "difficulty": "hard",
           "wave": 4,
           "totalWaves": 5,
-          "kills": 210,
-          "gold": 712,
-          "elapsedMs": 286383.33233330824,
+          "kills": 209,
+          "gold": 720,
+          "elapsedMs": 284049.9989999722,
           "takenRewardIds": []
         }
       }
@@ -5824,10 +5824,10 @@
         "scene": [
           "Result"
         ],
-        "simulatedTimeMs": 844367.0999994989,
+        "simulatedTimeMs": 846449.7666661848,
         "width": 960,
         "height": 540,
-        "colors": 421
+        "colors": 419
       }
     },
     {
@@ -6155,10 +6155,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 900503.7666660352,
+        "simulatedTimeMs": 902586.433332721,
         "width": 960,
         "height": 540,
-        "colors": 167
+        "colors": 172
       }
     },
     {
@@ -6166,26 +6166,18 @@
       "pass": true,
       "evidence": {
         "ids": [
-          "iron-bark",
-          "war-horn",
-          "trail-armor"
+          "wind-feather",
+          "trail-armor",
+          "bark-guard"
         ]
       }
     },
     {
-      "name": "soak/volcano/reward-1: iron-bark has accurate visible preview",
+      "name": "soak/volcano/reward-1: wind-feather has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "0 → 3",
-        "actual": "角色防御\n0 → 3"
-      }
-    },
-    {
-      "name": "soak/volcano/reward-1: war-horn has accurate visible preview",
-      "pass": true,
-      "evidence": {
-        "expected": "16 → 30",
-        "actual": "攻击力\n16 → 30"
+        "expected": "3.0 → 4.2",
+        "actual": "每秒射击\n3.0 → 4.2"
       }
     },
     {
@@ -6194,6 +6186,14 @@
       "evidence": {
         "expected": "0 → 1",
         "actual": "角色防御\n0 → 1"
+      }
+    },
+    {
+      "name": "soak/volcano/reward-1: bark-guard has accurate visible preview",
+      "pass": true,
+      "evidence": {
+        "expected": "0 → 2",
+        "actual": "角色防御\n0 → 2"
       }
     },
     {
@@ -6222,15 +6222,15 @@
         "actual": {
           "playerHp": 99740,
           "playerMaxHp": 100100,
-          "playerDefense": 3,
+          "playerDefense": 0,
           "attackDamageBonus": 0,
-          "fireRateBonus": 0,
+          "fireRateBonus": 1.2,
           "gold": 69,
           "takenRewardIds": [
-            "iron-bark"
+            "wind-feather"
           ]
         },
-        "selected": "iron-bark"
+        "selected": "wind-feather"
       }
     },
     {
@@ -6243,10 +6243,26 @@
       "pass": true,
       "evidence": {
         "ids": [
-          "war-horn",
-          "trail-armor",
-          "quick-draw"
+          "quick-draw",
+          "sun-blessing",
+          "war-horn"
         ]
+      }
+    },
+    {
+      "name": "soak/volcano/reward-2: quick-draw has accurate visible preview",
+      "pass": true,
+      "evidence": {
+        "expected": "4.2 → 4.8",
+        "actual": "每秒射击\n4.2 → 4.8"
+      }
+    },
+    {
+      "name": "soak/volcano/reward-2: sun-blessing has accurate visible preview",
+      "pass": true,
+      "evidence": {
+        "expected": "16 → 38",
+        "actual": "攻击力\n16 → 38"
       }
     },
     {
@@ -6255,22 +6271,6 @@
       "evidence": {
         "expected": "16 → 30",
         "actual": "攻击力\n16 → 30"
-      }
-    },
-    {
-      "name": "soak/volcano/reward-2: trail-armor has accurate visible preview",
-      "pass": true,
-      "evidence": {
-        "expected": "3 → 4",
-        "actual": "角色防御\n3 → 4"
-      }
-    },
-    {
-      "name": "soak/volcano/reward-2: quick-draw has accurate visible preview",
-      "pass": true,
-      "evidence": {
-        "expected": "3.0 → 3.6",
-        "actual": "每秒射击\n3.0 → 3.6"
       }
     },
     {
@@ -6288,29 +6288,29 @@
       "pass": true,
       "evidence": {
         "before": {
-          "playerHp": 99440,
+          "playerHp": 99380,
           "playerMaxHp": 100100,
-          "playerDefense": 3,
+          "playerDefense": 0,
           "attackDamageBonus": 0,
-          "fireRateBonus": 0,
-          "gold": 172,
+          "fireRateBonus": 1.2,
+          "gold": 166,
           "takenRewardIds": [
-            "iron-bark"
+            "wind-feather"
           ]
         },
         "actual": {
-          "playerHp": 99440,
+          "playerHp": 99380,
           "playerMaxHp": 100100,
-          "playerDefense": 4,
-          "attackDamageBonus": 0,
-          "fireRateBonus": 0,
-          "gold": 172,
+          "playerDefense": 0,
+          "attackDamageBonus": 22,
+          "fireRateBonus": 1.2,
+          "gold": 166,
           "takenRewardIds": [
-            "iron-bark",
-            "trail-armor"
+            "wind-feather",
+            "sun-blessing"
           ]
         },
-        "selected": "trail-armor"
+        "selected": "sun-blessing"
       }
     },
     {
@@ -6323,34 +6323,34 @@
       "pass": true,
       "evidence": {
         "ids": [
-          "wind-feather",
-          "hearty-meal",
-          "oak-heart"
+          "trail-armor",
+          "war-horn",
+          "iron-bark"
         ]
       }
     },
     {
-      "name": "soak/volcano/reward-3: wind-feather has accurate visible preview",
+      "name": "soak/volcano/reward-3: trail-armor has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "3.0 → 4.2",
-        "actual": "每秒射击\n3.0 → 4.2"
+        "expected": "0 → 1",
+        "actual": "角色防御\n0 → 1"
       }
     },
     {
-      "name": "soak/volcano/reward-3: hearty-meal has accurate visible preview",
+      "name": "soak/volcano/reward-3: war-horn has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "100100 → 100125",
-        "actual": "生命上限\n100100 → 100125"
+        "expected": "38 → 52",
+        "actual": "攻击力\n38 → 52"
       }
     },
     {
-      "name": "soak/volcano/reward-3: oak-heart has accurate visible preview",
+      "name": "soak/volcano/reward-3: iron-bark has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "100100 → 100150",
-        "actual": "生命上限\n100100 → 100150"
+        "expected": "0 → 3",
+        "actual": "角色防御\n0 → 3"
       }
     },
     {
@@ -6368,31 +6368,31 @@
       "pass": true,
       "evidence": {
         "before": {
-          "playerHp": 99104,
+          "playerHp": 98948,
           "playerMaxHp": 100100,
-          "playerDefense": 4,
-          "attackDamageBonus": 0,
-          "fireRateBonus": 0,
-          "gold": 313,
+          "playerDefense": 0,
+          "attackDamageBonus": 22,
+          "fireRateBonus": 1.2,
+          "gold": 305,
           "takenRewardIds": [
-            "iron-bark",
-            "trail-armor"
+            "wind-feather",
+            "sun-blessing"
           ]
         },
         "actual": {
-          "playerHp": 99154,
-          "playerMaxHp": 100150,
-          "playerDefense": 4,
-          "attackDamageBonus": 0,
-          "fireRateBonus": 0,
-          "gold": 313,
+          "playerHp": 98948,
+          "playerMaxHp": 100100,
+          "playerDefense": 3,
+          "attackDamageBonus": 22,
+          "fireRateBonus": 1.2,
+          "gold": 305,
           "takenRewardIds": [
-            "iron-bark",
-            "trail-armor",
-            "oak-heart"
+            "wind-feather",
+            "sun-blessing",
+            "iron-bark"
           ]
         },
-        "selected": "oak-heart"
+        "selected": "iron-bark"
       }
     },
     {
@@ -6405,34 +6405,34 @@
       "pass": true,
       "evidence": {
         "ids": [
-          "wind-feather",
-          "vitality",
-          "war-horn"
+          "war-horn",
+          "hearty-meal",
+          "sharpened-tips"
         ]
-      }
-    },
-    {
-      "name": "soak/volcano/reward-4: wind-feather has accurate visible preview",
-      "pass": true,
-      "evidence": {
-        "expected": "3.0 → 4.2",
-        "actual": "每秒射击\n3.0 → 4.2"
-      }
-    },
-    {
-      "name": "soak/volcano/reward-4: vitality has accurate visible preview",
-      "pass": true,
-      "evidence": {
-        "expected": "100150 → 100220",
-        "actual": "生命上限\n100150 → 100220"
       }
     },
     {
       "name": "soak/volcano/reward-4: war-horn has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "16 → 30",
-        "actual": "攻击力\n16 → 30"
+        "expected": "38 → 52",
+        "actual": "攻击力\n38 → 52"
+      }
+    },
+    {
+      "name": "soak/volcano/reward-4: hearty-meal has accurate visible preview",
+      "pass": true,
+      "evidence": {
+        "expected": "100100 → 100125",
+        "actual": "生命上限\n100100 → 100125"
+      }
+    },
+    {
+      "name": "soak/volcano/reward-4: sharpened-tips has accurate visible preview",
+      "pass": true,
+      "evidence": {
+        "expected": "38 → 44",
+        "actual": "攻击力\n38 → 44"
       }
     },
     {
@@ -6450,33 +6450,33 @@
       "pass": true,
       "evidence": {
         "before": {
-          "playerHp": 98804,
-          "playerMaxHp": 100150,
-          "playerDefense": 4,
-          "attackDamageBonus": 0,
-          "fireRateBonus": 0,
-          "gold": 500,
+          "playerHp": 98573,
+          "playerMaxHp": 100100,
+          "playerDefense": 3,
+          "attackDamageBonus": 22,
+          "fireRateBonus": 1.2,
+          "gold": 494,
           "takenRewardIds": [
-            "iron-bark",
-            "trail-armor",
-            "oak-heart"
+            "wind-feather",
+            "sun-blessing",
+            "iron-bark"
           ]
         },
         "actual": {
-          "playerHp": 98804,
-          "playerMaxHp": 100150,
-          "playerDefense": 4,
-          "attackDamageBonus": 0,
+          "playerHp": 98573,
+          "playerMaxHp": 100100,
+          "playerDefense": 3,
+          "attackDamageBonus": 36,
           "fireRateBonus": 1.2,
-          "gold": 500,
+          "gold": 494,
           "takenRewardIds": [
+            "wind-feather",
+            "sun-blessing",
             "iron-bark",
-            "trail-armor",
-            "oak-heart",
-            "wind-feather"
+            "war-horn"
           ]
         },
-        "selected": "wind-feather"
+        "selected": "war-horn"
       }
     },
     {
@@ -6499,10 +6499,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 1141237.0999994553,
+        "simulatedTimeMs": 1143319.7666661555,
         "width": 960,
         "height": 540,
-        "colors": 275
+        "colors": 260
       }
     },
     {
@@ -6559,10 +6559,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 1150153.7666661635,
+        "simulatedTimeMs": 1152236.4333328637,
         "width": 960,
         "height": 540,
-        "colors": 344
+        "colors": 318
       }
     },
     {
@@ -6593,10 +6593,10 @@
         "scene": [
           "Result"
         ],
-        "simulatedTimeMs": 1151570.4333328367,
+        "simulatedTimeMs": 1153653.099999537,
         "width": 960,
         "height": 540,
-        "colors": 411
+        "colors": 403
       }
     },
     {
@@ -6720,7 +6720,7 @@
         "scene": [
           "Result"
         ],
-        "simulatedTimeMs": 1169260.433332919,
+        "simulatedTimeMs": 1171343.0999996192,
         "width": 960,
         "height": 540,
         "colors": 365
@@ -7051,10 +7051,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 1225397.0999998464,
+        "simulatedTimeMs": 1227479.7666665467,
         "width": 960,
         "height": 540,
-        "colors": 207
+        "colors": 208
       }
     },
     {
@@ -7062,10 +7062,18 @@
       "pass": true,
       "evidence": {
         "ids": [
+          "vitality",
           "bark-guard",
-          "trail-armor",
-          "vitality"
+          "sharpened-tips"
         ]
+      }
+    },
+    {
+      "name": "soak/polar/reward-1: vitality has accurate visible preview",
+      "pass": true,
+      "evidence": {
+        "expected": "100100 → 100170",
+        "actual": "生命上限\n100100 → 100170"
       }
     },
     {
@@ -7077,19 +7085,11 @@
       }
     },
     {
-      "name": "soak/polar/reward-1: trail-armor has accurate visible preview",
+      "name": "soak/polar/reward-1: sharpened-tips has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "0 → 1",
-        "actual": "角色防御\n0 → 1"
-      }
-    },
-    {
-      "name": "soak/polar/reward-1: vitality has accurate visible preview",
-      "pass": true,
-      "evidence": {
-        "expected": "100100 → 100170",
-        "actual": "生命上限\n100100 → 100170"
+        "expected": "16 → 22",
+        "actual": "攻击力\n16 → 22"
       }
     },
     {
@@ -7116,17 +7116,17 @@
           "takenRewardIds": []
         },
         "actual": {
-          "playerHp": 100100,
-          "playerMaxHp": 100100,
-          "playerDefense": 2,
+          "playerHp": 100170,
+          "playerMaxHp": 100170,
+          "playerDefense": 0,
           "attackDamageBonus": 0,
           "fireRateBonus": 0,
           "gold": 60,
           "takenRewardIds": [
-            "bark-guard"
+            "vitality"
           ]
         },
-        "selected": "bark-guard"
+        "selected": "vitality"
       }
     },
     {
@@ -7139,34 +7139,34 @@
       "pass": true,
       "evidence": {
         "ids": [
-          "quick-draw",
-          "sharpened-tips",
-          "iron-bark"
+          "sun-blessing",
+          "bark-guard",
+          "hearty-meal"
         ]
       }
     },
     {
-      "name": "soak/polar/reward-2: quick-draw has accurate visible preview",
+      "name": "soak/polar/reward-2: sun-blessing has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "3.0 → 3.6",
-        "actual": "每秒射击\n3.0 → 3.6"
+        "expected": "16 → 38",
+        "actual": "攻击力\n16 → 38"
       }
     },
     {
-      "name": "soak/polar/reward-2: sharpened-tips has accurate visible preview",
+      "name": "soak/polar/reward-2: bark-guard has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "16 → 22",
-        "actual": "攻击力\n16 → 22"
+        "expected": "0 → 2",
+        "actual": "角色防御\n0 → 2"
       }
     },
     {
-      "name": "soak/polar/reward-2: iron-bark has accurate visible preview",
+      "name": "soak/polar/reward-2: hearty-meal has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "2 → 5",
-        "actual": "角色防御\n2 → 5"
+        "expected": "100170 → 100195",
+        "actual": "生命上限\n100170 → 100195"
       }
     },
     {
@@ -7184,29 +7184,29 @@
       "pass": true,
       "evidence": {
         "before": {
-          "playerHp": 100100,
-          "playerMaxHp": 100100,
-          "playerDefense": 2,
+          "playerHp": 100170,
+          "playerMaxHp": 100170,
+          "playerDefense": 0,
           "attackDamageBonus": 0,
           "fireRateBonus": 0,
-          "gold": 147,
+          "gold": 141,
           "takenRewardIds": [
-            "bark-guard"
+            "vitality"
           ]
         },
         "actual": {
-          "playerHp": 100100,
-          "playerMaxHp": 100100,
+          "playerHp": 100170,
+          "playerMaxHp": 100170,
           "playerDefense": 2,
-          "attackDamageBonus": 6,
+          "attackDamageBonus": 0,
           "fireRateBonus": 0,
-          "gold": 147,
+          "gold": 141,
           "takenRewardIds": [
-            "bark-guard",
-            "sharpened-tips"
+            "vitality",
+            "bark-guard"
           ]
         },
-        "selected": "sharpened-tips"
+        "selected": "bark-guard"
       }
     },
     {
@@ -7219,34 +7219,34 @@
       "pass": true,
       "evidence": {
         "ids": [
-          "trail-armor",
-          "wind-feather",
-          "war-horn"
+          "hearty-meal",
+          "sharpened-tips",
+          "quick-draw"
         ]
       }
     },
     {
-      "name": "soak/polar/reward-3: trail-armor has accurate visible preview",
+      "name": "soak/polar/reward-3: hearty-meal has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "2 → 3",
-        "actual": "角色防御\n2 → 3"
+        "expected": "100170 → 100195",
+        "actual": "生命上限\n100170 → 100195"
       }
     },
     {
-      "name": "soak/polar/reward-3: wind-feather has accurate visible preview",
+      "name": "soak/polar/reward-3: sharpened-tips has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "3.0 → 4.2",
-        "actual": "每秒射击\n3.0 → 4.2"
+        "expected": "16 → 22",
+        "actual": "攻击力\n16 → 22"
       }
     },
     {
-      "name": "soak/polar/reward-3: war-horn has accurate visible preview",
+      "name": "soak/polar/reward-3: quick-draw has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "22 → 36",
-        "actual": "攻击力\n22 → 36"
+        "expected": "3.0 → 3.6",
+        "actual": "每秒射击\n3.0 → 3.6"
       }
     },
     {
@@ -7264,31 +7264,31 @@
       "pass": true,
       "evidence": {
         "before": {
-          "playerHp": 100100,
-          "playerMaxHp": 100100,
+          "playerHp": 100170,
+          "playerMaxHp": 100170,
           "playerDefense": 2,
-          "attackDamageBonus": 6,
+          "attackDamageBonus": 0,
           "fireRateBonus": 0,
-          "gold": 268,
+          "gold": 251,
           "takenRewardIds": [
-            "bark-guard",
-            "sharpened-tips"
+            "vitality",
+            "bark-guard"
           ]
         },
         "actual": {
-          "playerHp": 100100,
-          "playerMaxHp": 100100,
+          "playerHp": 100170,
+          "playerMaxHp": 100170,
           "playerDefense": 2,
-          "attackDamageBonus": 20,
-          "fireRateBonus": 0,
-          "gold": 268,
+          "attackDamageBonus": 0,
+          "fireRateBonus": 0.6,
+          "gold": 251,
           "takenRewardIds": [
+            "vitality",
             "bark-guard",
-            "sharpened-tips",
-            "war-horn"
+            "quick-draw"
           ]
         },
-        "selected": "war-horn"
+        "selected": "quick-draw"
       }
     },
     {
@@ -7301,34 +7301,34 @@
       "pass": true,
       "evidence": {
         "ids": [
-          "trail-armor",
-          "wind-feather",
-          "hearty-meal"
+          "hearty-meal",
+          "war-horn",
+          "sharpened-tips"
         ]
-      }
-    },
-    {
-      "name": "soak/polar/reward-4: trail-armor has accurate visible preview",
-      "pass": true,
-      "evidence": {
-        "expected": "2 → 3",
-        "actual": "角色防御\n2 → 3"
-      }
-    },
-    {
-      "name": "soak/polar/reward-4: wind-feather has accurate visible preview",
-      "pass": true,
-      "evidence": {
-        "expected": "3.0 → 4.2",
-        "actual": "每秒射击\n3.0 → 4.2"
       }
     },
     {
       "name": "soak/polar/reward-4: hearty-meal has accurate visible preview",
       "pass": true,
       "evidence": {
-        "expected": "100100 → 100125",
-        "actual": "生命上限\n100100 → 100125"
+        "expected": "100170 → 100195",
+        "actual": "生命上限\n100170 → 100195"
+      }
+    },
+    {
+      "name": "soak/polar/reward-4: war-horn has accurate visible preview",
+      "pass": true,
+      "evidence": {
+        "expected": "16 → 30",
+        "actual": "攻击力\n16 → 30"
+      }
+    },
+    {
+      "name": "soak/polar/reward-4: sharpened-tips has accurate visible preview",
+      "pass": true,
+      "evidence": {
+        "expected": "16 → 22",
+        "actual": "攻击力\n16 → 22"
       }
     },
     {
@@ -7346,33 +7346,33 @@
       "pass": true,
       "evidence": {
         "before": {
-          "playerHp": 100100,
-          "playerMaxHp": 100100,
+          "playerHp": 100170,
+          "playerMaxHp": 100170,
           "playerDefense": 2,
-          "attackDamageBonus": 20,
-          "fireRateBonus": 0,
-          "gold": 418,
+          "attackDamageBonus": 0,
+          "fireRateBonus": 0.6,
+          "gold": 399,
           "takenRewardIds": [
+            "vitality",
             "bark-guard",
-            "sharpened-tips",
-            "war-horn"
+            "quick-draw"
           ]
         },
         "actual": {
-          "playerHp": 100100,
-          "playerMaxHp": 100100,
-          "playerDefense": 3,
-          "attackDamageBonus": 20,
-          "fireRateBonus": 0,
-          "gold": 418,
+          "playerHp": 100195,
+          "playerMaxHp": 100195,
+          "playerDefense": 2,
+          "attackDamageBonus": 0,
+          "fireRateBonus": 0.6,
+          "gold": 399,
           "takenRewardIds": [
+            "vitality",
             "bark-guard",
-            "sharpened-tips",
-            "war-horn",
-            "trail-armor"
+            "quick-draw",
+            "hearty-meal"
           ]
         },
-        "selected": "trail-armor"
+        "selected": "hearty-meal"
       }
     },
     {
@@ -7395,10 +7395,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 1466130.4333343008,
+        "simulatedTimeMs": 1468213.100001001,
         "width": 960,
         "height": 540,
-        "colors": 307
+        "colors": 316
       }
     },
     {
@@ -7455,10 +7455,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 1475047.100001009,
+        "simulatedTimeMs": 1477129.7666677092,
         "width": 960,
         "height": 540,
-        "colors": 364
+        "colors": 346
       }
     },
     {
@@ -7489,10 +7489,10 @@
         "scene": [
           "Result"
         ],
-        "simulatedTimeMs": 1476463.7666676822,
+        "simulatedTimeMs": 1478546.4333343825,
         "width": 960,
         "height": 540,
-        "colors": 403
+        "colors": 402
       }
     },
     {
@@ -7599,8 +7599,8 @@
           "difficulty": "hard",
           "wave": 4,
           "totalWaves": 5,
-          "kills": 178,
-          "gold": 613,
+          "kills": 180,
+          "gold": 620,
           "elapsedMs": 286933.3323333089,
           "takenRewardIds": []
         }
@@ -7616,10 +7616,10 @@
         "scene": [
           "Result"
         ],
-        "simulatedTimeMs": 1784087.1000024478,
+        "simulatedTimeMs": 1786169.766669148,
         "width": 960,
         "height": 540,
-        "colors": 378
+        "colors": 376
       }
     },
     {
@@ -8098,10 +8098,10 @@
         "scene": [
           "MainMenu"
         ],
-        "simulatedTimeMs": 62992.83333333333,
+        "simulatedTimeMs": 77090.33333333334,
         "width": 960,
         "height": 540,
-        "colors": 1731
+        "colors": 1721
       }
     },
     {
@@ -8423,10 +8423,10 @@
         "scene": [
           "Difficulty"
         ],
-        "simulatedTimeMs": 63042.83333333332,
+        "simulatedTimeMs": 77140.33333333336,
         "width": 960,
         "height": 540,
-        "colors": 1117
+        "colors": 1121
       }
     },
     {
@@ -8791,7 +8791,7 @@
         "scene": [
           "Difficulty"
         ],
-        "simulatedTimeMs": 63159.49999999997,
+        "simulatedTimeMs": 77257.00000000006,
         "width": 960,
         "height": 540,
         "colors": 306
@@ -9043,10 +9043,10 @@
         "scene": [
           "RunLoading"
         ],
-        "simulatedTimeMs": 63259.499999999956,
+        "simulatedTimeMs": 77357.00000000009,
         "width": 960,
         "height": 540,
-        "colors": 428
+        "colors": 429
       }
     },
     {
@@ -9822,10 +9822,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 66582.83333333326,
+        "simulatedTimeMs": 80680.33333333438,
         "width": 960,
         "height": 540,
-        "colors": 320
+        "colors": 307
       }
     },
     {
@@ -9837,7 +9837,7 @@
         "bounds": {
           "type": 5,
           "x": 217.5,
-          "y": 259,
+          "y": 256,
           "width": 55,
           "height": 18
         }
@@ -9852,7 +9852,7 @@
         "bounds": {
           "type": 5,
           "x": 467.5,
-          "y": 397,
+          "y": 394,
           "width": 55,
           "height": 18
         }
@@ -9867,7 +9867,7 @@
         "bounds": {
           "type": 5,
           "x": 712.5,
-          "y": 276,
+          "y": 273,
           "width": 55,
           "height": 18
         }
@@ -10138,10 +10138,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 72583.83333333499,
+        "simulatedTimeMs": 86681.33333333611,
         "width": 960,
         "height": 540,
-        "colors": 351
+        "colors": 313
       }
     },
     {
@@ -10153,7 +10153,7 @@
         "bounds": {
           "type": 5,
           "x": 217.5,
-          "y": 259,
+          "y": 256,
           "width": 55,
           "height": 18
         }
@@ -10168,7 +10168,7 @@
         "bounds": {
           "type": 5,
           "x": 467.5,
-          "y": 397,
+          "y": 394,
           "width": 55,
           "height": 18
         }
@@ -10183,7 +10183,7 @@
         "bounds": {
           "type": 5,
           "x": 712.5,
-          "y": 276,
+          "y": 273,
           "width": 55,
           "height": 18
         }
@@ -10454,10 +10454,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 74783.83333333563,
+        "simulatedTimeMs": 88881.33333333675,
         "width": 960,
         "height": 540,
-        "colors": 374
+        "colors": 323
       }
     },
     {
@@ -10701,10 +10701,10 @@
         "scene": [
           "RunLoading"
         ],
-        "simulatedTimeMs": 74917.166666669,
+        "simulatedTimeMs": 89014.66666667012,
         "width": 960,
         "height": 540,
-        "colors": 296
+        "colors": 302
       }
     },
     {
@@ -11194,7 +11194,7 @@
         "bounds": {
           "type": 5,
           "x": 117,
-          "y": 245,
+          "y": 248,
           "width": 36,
           "height": 16
         }
@@ -11209,7 +11209,7 @@
         "bounds": {
           "type": 5,
           "x": 802,
-          "y": 385,
+          "y": 388,
           "width": 36,
           "height": 16
         }
@@ -11510,10 +11510,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 78240.50000000329,
+        "simulatedTimeMs": 92338.00000000441,
         "width": 960,
         "height": 540,
-        "colors": 252
+        "colors": 255
       }
     },
     {
@@ -11525,7 +11525,7 @@
         "bounds": {
           "type": 5,
           "x": 117,
-          "y": 245,
+          "y": 248,
           "width": 36,
           "height": 16
         }
@@ -11540,7 +11540,7 @@
         "bounds": {
           "type": 5,
           "x": 802,
-          "y": 385,
+          "y": 388,
           "width": 36,
           "height": 16
         }
@@ -11555,7 +11555,7 @@
         "bounds": {
           "type": 5,
           "x": 452.5,
-          "y": 320,
+          "y": 317,
           "width": 55,
           "height": 18
         }
@@ -11569,8 +11569,8 @@
         "text": "预警 2.6s",
         "bounds": {
           "type": 5,
-          "x": 64.5,
-          "y": 234,
+          "x": 258.5,
+          "y": 231,
           "width": 55,
           "height": 18
         }
@@ -11841,10 +11841,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 84241.50000000502,
+        "simulatedTimeMs": 98339.00000000614,
         "width": 960,
         "height": 540,
-        "colors": 271
+        "colors": 253
       }
     },
     {
@@ -11856,7 +11856,7 @@
         "bounds": {
           "type": 5,
           "x": 117,
-          "y": 245,
+          "y": 248,
           "width": 36,
           "height": 16
         }
@@ -11871,7 +11871,7 @@
         "bounds": {
           "type": 5,
           "x": 802,
-          "y": 385,
+          "y": 388,
           "width": 36,
           "height": 16
         }
@@ -11886,7 +11886,7 @@
         "bounds": {
           "type": 5,
           "x": 452.5,
-          "y": 320,
+          "y": 317,
           "width": 55,
           "height": 18
         }
@@ -11900,8 +11900,8 @@
         "text": "喷发 2.4s",
         "bounds": {
           "type": 5,
-          "x": 64.5,
-          "y": 234,
+          "x": 258.5,
+          "y": 231,
           "width": 55,
           "height": 18
         }
@@ -12172,7 +12172,7 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 86841.50000000578,
+        "simulatedTimeMs": 100939.0000000069,
         "width": 960,
         "height": 540,
         "colors": 280
@@ -12419,10 +12419,10 @@
         "scene": [
           "RunLoading"
         ],
-        "simulatedTimeMs": 86974.83333333915,
+        "simulatedTimeMs": 101072.33333334027,
         "width": 960,
         "height": 540,
-        "colors": 282
+        "colors": 287
       }
     },
     {
@@ -12912,7 +12912,7 @@
         "bounds": {
           "type": 5,
           "x": 150,
-          "y": 257,
+          "y": 259,
           "width": 64,
           "height": 18
         }
@@ -12927,7 +12927,7 @@
         "bounds": {
           "type": 5,
           "x": 448,
-          "y": 387,
+          "y": 389,
           "width": 64,
           "height": 18
         }
@@ -12942,7 +12942,7 @@
         "bounds": {
           "type": 5,
           "x": 746,
-          "y": 257,
+          "y": 259,
           "width": 64,
           "height": 18
         }
@@ -13243,10 +13243,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 90298.16666667344,
+        "simulatedTimeMs": 104395.66666667456,
         "width": 960,
         "height": 540,
-        "colors": 287
+        "colors": 308
       }
     },
     {
@@ -13258,7 +13258,7 @@
         "bounds": {
           "type": 5,
           "x": 150,
-          "y": 257,
+          "y": 259,
           "width": 64,
           "height": 18
         }
@@ -13273,7 +13273,7 @@
         "bounds": {
           "type": 5,
           "x": 448,
-          "y": 387,
+          "y": 389,
           "width": 64,
           "height": 18
         }
@@ -13288,7 +13288,7 @@
         "bounds": {
           "type": 5,
           "x": 746,
-          "y": 257,
+          "y": 259,
           "width": 64,
           "height": 18
         }
@@ -13303,7 +13303,7 @@
         "bounds": {
           "type": 5,
           "x": 391.5,
-          "y": 138.5,
+          "y": 144.5,
           "width": 177,
           "height": 19
         }
@@ -13574,10 +13574,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 96299.16666667517,
+        "simulatedTimeMs": 110396.66666667629,
         "width": 960,
         "height": 540,
-        "colors": 289
+        "colors": 288
       }
     },
     {
@@ -13589,7 +13589,7 @@
         "bounds": {
           "type": 5,
           "x": 150,
-          "y": 257,
+          "y": 259,
           "width": 64,
           "height": 18
         }
@@ -13604,7 +13604,7 @@
         "bounds": {
           "type": 5,
           "x": 448,
-          "y": 387,
+          "y": 389,
           "width": 64,
           "height": 18
         }
@@ -13619,7 +13619,7 @@
         "bounds": {
           "type": 5,
           "x": 746,
-          "y": 257,
+          "y": 259,
           "width": 64,
           "height": 18
         }
@@ -13634,7 +13634,7 @@
         "bounds": {
           "type": 5,
           "x": 391.5,
-          "y": 138.5,
+          "y": 144.5,
           "width": 177,
           "height": 19
         }
@@ -13905,10 +13905,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 99799.16666667619,
+        "simulatedTimeMs": 113896.66666667731,
         "width": 960,
         "height": 540,
-        "colors": 296
+        "colors": 291
       }
     },
     {
@@ -13956,10 +13956,10 @@
       "pass": true,
       "evidence": {
         "sampleContrast": [
-          5.154240818215451,
-          5.147444841873386,
-          5.10311934924115,
-          5.205567052327008
+          2.6574901771779142,
+          2.6114004379566294,
+          2.604132207654901,
+          2.6574901771779142
         ]
       }
     },
@@ -13968,10 +13968,10 @@
       "pass": true,
       "evidence": {
         "sampleContrast": [
-          1.69168191717198,
-          1.6358069573503604,
-          7.944599502800645,
-          1.7177712953402455
+          1.8126489110307749,
+          1.1886115218662312,
+          2.390249442167102,
+          2.0761759238224364
         ]
       }
     },
@@ -13980,10 +13980,10 @@
       "pass": true,
       "evidence": {
         "sampleContrast": [
-          4.654504945478006,
-          4.682151794324287,
-          4.7731285676158315,
-          4.8939052870600825
+          2.367144420875234,
+          2.4061837923194638,
+          2.4349257605733197,
+          2.441770763909931
         ]
       }
     },
@@ -14431,7 +14431,7 @@
         "bounds": {
           "type": 5,
           "x": 150,
-          "y": 257,
+          "y": 259,
           "width": 64,
           "height": 18
         }
@@ -14446,7 +14446,7 @@
         "bounds": {
           "type": 5,
           "x": 448,
-          "y": 387,
+          "y": 389,
           "width": 64,
           "height": 18
         }
@@ -14461,7 +14461,7 @@
         "bounds": {
           "type": 5,
           "x": 746,
-          "y": 257,
+          "y": 259,
           "width": 64,
           "height": 18
         }
@@ -14807,10 +14807,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 100915.83333334318,
+        "simulatedTimeMs": 115013.3333333443,
         "width": 960,
         "height": 540,
-        "colors": 294
+        "colors": 312
       }
     },
     {
@@ -14832,7 +14832,7 @@
         "bounds": {
           "type": 5,
           "x": 150,
-          "y": 257,
+          "y": 259,
           "width": 64,
           "height": 18
         }
@@ -14847,7 +14847,7 @@
         "bounds": {
           "type": 5,
           "x": 448,
-          "y": 387,
+          "y": 389,
           "width": 64,
           "height": 18
         }
@@ -14862,7 +14862,7 @@
         "bounds": {
           "type": 5,
           "x": 746,
-          "y": 257,
+          "y": 259,
           "width": 64,
           "height": 18
         }
@@ -15223,10 +15223,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 100932.50000000985,
+        "simulatedTimeMs": 115030.00000001097,
         "width": 960,
         "height": 540,
-        "colors": 296
+        "colors": 309
       }
     },
     {
@@ -15274,7 +15274,7 @@
         "bounds": {
           "type": 5,
           "x": 150,
-          "y": 257,
+          "y": 259,
           "width": 64,
           "height": 18
         }
@@ -15289,7 +15289,7 @@
         "bounds": {
           "type": 5,
           "x": 448,
-          "y": 387,
+          "y": 389,
           "width": 64,
           "height": 18
         }
@@ -15304,7 +15304,7 @@
         "bounds": {
           "type": 5,
           "x": 746,
-          "y": 257,
+          "y": 259,
           "width": 64,
           "height": 18
         }
@@ -15787,10 +15787,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 101232.50000000994,
+        "simulatedTimeMs": 115330.00000001106,
         "width": 960,
         "height": 540,
-        "colors": 349
+        "colors": 340
       }
     },
     {
@@ -16166,7 +16166,7 @@
       "pass": true,
       "evidence": {
         "name": "",
-        "text": "橡木之心",
+        "text": "旅人干粮",
         "bounds": {
           "type": 5,
           "x": 190,
@@ -16181,7 +16181,7 @@
       "pass": true,
       "evidence": {
         "name": "",
-        "text": "生命上限 +50，并恢复 50 点生命。",
+        "text": "生命上限 +25，并恢复 25 点生命。",
         "bounds": {
           "type": 5,
           "x": 178,
@@ -16196,7 +16196,7 @@
       "pass": true,
       "evidence": {
         "name": "reward-preview",
-        "text": "生命上限\n100 → 150",
+        "text": "生命上限\n100 → 125",
         "bounds": {
           "type": 5,
           "x": 185.5,
@@ -16211,7 +16211,7 @@
       "pass": true,
       "evidence": {
         "name": "",
-        "text": "稀有",
+        "text": "普通",
         "bounds": {
           "type": 5,
           "x": 215,
@@ -16241,7 +16241,7 @@
       "pass": true,
       "evidence": {
         "name": "",
-        "text": "硬化箭尖",
+        "text": "生命源泉",
         "bounds": {
           "type": 5,
           "x": 442,
@@ -16256,13 +16256,13 @@
       "pass": true,
       "evidence": {
         "name": "",
-        "text": "所有攻击伤害 +6。",
+        "text": "生命上限 +70，并恢复 70 点生命。",
         "bounds": {
           "type": 5,
-          "x": 423.5,
+          "x": 430,
           "y": 284,
-          "width": 113,
-          "height": 15
+          "width": 100,
+          "height": 45
         }
       }
     },
@@ -16271,12 +16271,12 @@
       "pass": true,
       "evidence": {
         "name": "reward-preview",
-        "text": "攻击力\n16 → 22",
+        "text": "生命上限\n100 → 170",
         "bounds": {
           "type": 5,
-          "x": 447.5,
+          "x": 437.5,
           "y": 352.5,
-          "width": 65,
+          "width": 85,
           "height": 43
         }
       }
@@ -16286,7 +16286,7 @@
       "pass": true,
       "evidence": {
         "name": "",
-        "text": "普通",
+        "text": "史诗",
         "bounds": {
           "type": 5,
           "x": 467,
@@ -16316,12 +16316,12 @@
       "pass": true,
       "evidence": {
         "name": "",
-        "text": "烈日祝福",
+        "text": "风之羽",
         "bounds": {
           "type": 5,
-          "x": 694,
+          "x": 703.5,
           "y": 248,
-          "width": 76,
+          "width": 57,
           "height": 24
         }
       }
@@ -16331,12 +16331,12 @@
       "pass": true,
       "evidence": {
         "name": "",
-        "text": "所有攻击伤害 +22。",
+        "text": "永久射速 +1.2 发/秒。",
         "bounds": {
           "type": 5,
-          "x": 672,
+          "x": 665.5,
           "y": 284,
-          "width": 120,
+          "width": 133,
           "height": 15
         }
       }
@@ -16346,12 +16346,12 @@
       "pass": true,
       "evidence": {
         "name": "reward-preview",
-        "text": "攻击力\n16 → 38",
+        "text": "每秒射击\n3.0 → 4.2",
         "bounds": {
           "type": 5,
-          "x": 699.5,
+          "x": 694.5,
           "y": 352.5,
-          "width": 65,
+          "width": 75,
           "height": 43
         }
       }
@@ -16361,7 +16361,7 @@
       "pass": true,
       "evidence": {
         "name": "",
-        "text": "史诗",
+        "text": "稀有",
         "bounds": {
           "type": 5,
           "x": 719,
@@ -16396,10 +16396,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 102215.83333334356,
+        "simulatedTimeMs": 116313.33333334468,
         "width": 960,
         "height": 540,
-        "colors": 605
+        "colors": 610
       }
     },
     {
@@ -16412,7 +16412,7 @@
       "pass": true,
       "evidence": {
         "name": "player-health",
-        "text": "生命 150 / 150",
+        "text": "生命 125 / 125",
         "bounds": {
           "type": 5,
           "x": 136,
@@ -16684,7 +16684,7 @@
       "pass": true,
       "evidence": {
         "name": "",
-        "text": "橡木之心 · 已生效",
+        "text": "旅人干粮 · 已生效",
         "bounds": {
           "type": 5,
           "x": 524,
@@ -16719,10 +16719,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 102499.16666667697,
+        "simulatedTimeMs": 116596.6666666781,
         "width": 960,
         "height": 540,
-        "colors": 320
+        "colors": 309
       }
     },
     {
@@ -16740,7 +16740,7 @@
       "pass": true,
       "evidence": {
         "name": "player-health",
-        "text": "生命 150 / 150",
+        "text": "生命 125 / 125",
         "bounds": {
           "type": 5,
           "x": 136,
@@ -16982,7 +16982,7 @@
       "pass": true,
       "evidence": {
         "name": "",
-        "text": "橡木之心 · 已生效",
+        "text": "旅人干粮 · 已生效",
         "bounds": {
           "type": 5,
           "x": 524,
@@ -17049,10 +17049,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 102499.16666667697,
+        "simulatedTimeMs": 116596.6666666781,
         "width": 960,
         "height": 540,
-        "colors": 328
+        "colors": 320
       }
     },
     {
@@ -17144,7 +17144,7 @@
       "pass": true,
       "evidence": {
         "name": "player-health",
-        "text": "生命 150 / 150",
+        "text": "生命 125 / 125",
         "bounds": {
           "type": 5,
           "x": 136,
@@ -17569,7 +17569,7 @@
       "pass": true,
       "evidence": {
         "name": "player-health",
-        "text": "生命 150 / 150",
+        "text": "生命 125 / 125",
         "bounds": {
           "type": 5,
           "x": 136,
@@ -17876,10 +17876,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 105065.83333334439,
+        "simulatedTimeMs": 119163.33333334551,
         "width": 960,
         "height": 540,
-        "colors": 330
+        "colors": 322
       }
     },
     {
@@ -18139,7 +18139,7 @@
       "pass": true,
       "evidence": {
         "name": "",
-        "text": "橡木之心",
+        "text": "旅人干粮",
         "bounds": {
           "type": 5,
           "x": 264,
@@ -18154,7 +18154,7 @@
       "pass": true,
       "evidence": {
         "name": "",
-        "text": "生命上限 +50",
+        "text": "生命上限 +25",
         "bounds": {
           "type": 5,
           "x": 585,
@@ -18169,7 +18169,7 @@
       "pass": true,
       "evidence": {
         "name": "",
-        "text": "稀有",
+        "text": "普通",
         "bounds": {
           "type": 5,
           "x": 704,
@@ -18189,10 +18189,10 @@
         "scene": [
           "Result"
         ],
-        "simulatedTimeMs": 106482.50000001147,
+        "simulatedTimeMs": 120580.00000001259,
         "width": 960,
         "height": 540,
-        "colors": 447
+        "colors": 448
       }
     },
     {
@@ -18490,10 +18490,10 @@
         "scene": [
           "Result"
         ],
-        "simulatedTimeMs": 108382.50000001202,
+        "simulatedTimeMs": 122480.00000001314,
         "width": 960,
         "height": 540,
-        "colors": 422
+        "colors": 420
       }
     },
     {
@@ -18548,7 +18548,7 @@
         "bounds": {
           "type": 5,
           "x": 217.5,
-          "y": 259,
+          "y": 256,
           "width": 55,
           "height": 18
         }
@@ -18563,7 +18563,7 @@
         "bounds": {
           "type": 5,
           "x": 467.5,
-          "y": 397,
+          "y": 394,
           "width": 55,
           "height": 18
         }
@@ -18578,7 +18578,7 @@
         "bounds": {
           "type": 5,
           "x": 712.5,
-          "y": 276,
+          "y": 273,
           "width": 55,
           "height": 18
         }
@@ -18849,10 +18849,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 114616.83333334715,
+        "simulatedTimeMs": 128714.33333334827,
         "width": 960,
         "height": 540,
-        "colors": 362
+        "colors": 321
       }
     },
     {
@@ -18902,7 +18902,7 @@
         "bounds": {
           "type": 5,
           "x": 117,
-          "y": 245,
+          "y": 248,
           "width": 36,
           "height": 16
         }
@@ -18917,7 +18917,7 @@
         "bounds": {
           "type": 5,
           "x": 802,
-          "y": 385,
+          "y": 388,
           "width": 36,
           "height": 16
         }
@@ -18932,7 +18932,7 @@
         "bounds": {
           "type": 5,
           "x": 452.5,
-          "y": 320,
+          "y": 317,
           "width": 55,
           "height": 18
         }
@@ -18946,8 +18946,8 @@
         "text": "预警 2.4s",
         "bounds": {
           "type": 5,
-          "x": 840.5,
-          "y": 424,
+          "x": 64.5,
+          "y": 421,
           "width": 55,
           "height": 18
         }
@@ -19218,10 +19218,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 120851.16666668229,
+        "simulatedTimeMs": 134948.66666668002,
         "width": 960,
         "height": 540,
-        "colors": 279
+        "colors": 259
       }
     },
     {
@@ -19271,7 +19271,7 @@
         "bounds": {
           "type": 5,
           "x": 150,
-          "y": 257,
+          "y": 259,
           "width": 64,
           "height": 18
         }
@@ -19286,7 +19286,7 @@
         "bounds": {
           "type": 5,
           "x": 448,
-          "y": 387,
+          "y": 389,
           "width": 64,
           "height": 18
         }
@@ -19301,7 +19301,7 @@
         "bounds": {
           "type": 5,
           "x": 746,
-          "y": 257,
+          "y": 259,
           "width": 64,
           "height": 18
         }
@@ -19316,7 +19316,7 @@
         "bounds": {
           "type": 5,
           "x": 391.5,
-          "y": 138.5,
+          "y": 144.5,
           "width": 177,
           "height": 19
         }
@@ -19587,10 +19587,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 127085.50000001742,
+        "simulatedTimeMs": 141183.0000000097,
         "width": 960,
         "height": 540,
-        "colors": 297
+        "colors": 293
       }
     },
     {
@@ -19607,7 +19607,7 @@
         "bounds": {
           "type": 5,
           "x": 150,
-          "y": 257,
+          "y": 259,
           "width": 64,
           "height": 18
         }
@@ -19622,7 +19622,7 @@
         "bounds": {
           "type": 5,
           "x": 448,
-          "y": 387,
+          "y": 389,
           "width": 64,
           "height": 18
         }
@@ -19637,7 +19637,7 @@
         "bounds": {
           "type": 5,
           "x": 746,
-          "y": 257,
+          "y": 259,
           "width": 64,
           "height": 18
         }
@@ -19652,7 +19652,7 @@
         "bounds": {
           "type": 5,
           "x": 391.5,
-          "y": 138.5,
+          "y": 144.5,
           "width": 177,
           "height": 19
         }
@@ -19950,7 +19950,7 @@
       "pass": true,
       "evidence": {
         "name": "",
-        "text": "旅人干粮",
+        "text": "硬化箭尖",
         "bounds": {
           "type": 5,
           "x": 190,
@@ -19965,13 +19965,13 @@
       "pass": true,
       "evidence": {
         "name": "",
-        "text": "生命上限 +25，并恢复 25 点生命。",
+        "text": "所有攻击伤害 +6。",
         "bounds": {
           "type": 5,
-          "x": 178,
+          "x": 171.5,
           "y": 284,
-          "width": 100,
-          "height": 45
+          "width": 113,
+          "height": 15
         }
       }
     },
@@ -19980,12 +19980,12 @@
       "pass": true,
       "evidence": {
         "name": "reward-preview",
-        "text": "生命上限\n100 → 125",
+        "text": "攻击力\n16 → 22",
         "bounds": {
           "type": 5,
-          "x": 185.5,
+          "x": 195.5,
           "y": 352.5,
-          "width": 85,
+          "width": 65,
           "height": 43
         }
       }
@@ -20100,7 +20100,7 @@
       "pass": true,
       "evidence": {
         "name": "",
-        "text": "战争号角",
+        "text": "铁木壁垒",
         "bounds": {
           "type": 5,
           "x": 694,
@@ -20115,13 +20115,13 @@
       "pass": true,
       "evidence": {
         "name": "",
-        "text": "所有攻击伤害 +14。",
+        "text": "防御 +3，每次受伤最低 1 点。",
         "bounds": {
           "type": 5,
-          "x": 672,
+          "x": 670,
           "y": 284,
-          "width": 120,
-          "height": 15
+          "width": 124,
+          "height": 45
         }
       }
     },
@@ -20130,12 +20130,12 @@
       "pass": true,
       "evidence": {
         "name": "reward-preview",
-        "text": "攻击力\n16 → 30",
+        "text": "角色防御\n0 → 3",
         "bounds": {
           "type": 5,
-          "x": 699.5,
+          "x": 700,
           "y": 352.5,
-          "width": 65,
+          "width": 64,
           "height": 43
         }
       }
@@ -20145,7 +20145,7 @@
       "pass": true,
       "evidence": {
         "name": "",
-        "text": "稀有",
+        "text": "史诗",
         "bounds": {
           "type": 5,
           "x": 719,
@@ -20180,10 +20180,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 127085.50000001742,
+        "simulatedTimeMs": 141183.0000000097,
         "width": 960,
         "height": 540,
-        "colors": 554
+        "colors": 623
       }
     },
     {
@@ -20241,8 +20241,8 @@
         "duration": 7.619041666666667,
         "sampleRate": 24000,
         "peak": 0.8199999928474426,
-        "rms": 0.14834656526655413,
-        "hash": 2173531405
+        "rms": 0.14833597453851569,
+        "hash": 24369495
       }
     },
     {
@@ -20509,10 +20509,10 @@
         "scene": [
           "MainMenu"
         ],
-        "simulatedTimeMs": 73517.9333333332,
+        "simulatedTimeMs": 89160.53333338103,
         "width": 960,
         "height": 540,
-        "colors": 1731
+        "colors": 1721
       }
     },
     {
@@ -20788,10 +20788,10 @@
         "scene": [
           "Difficulty"
         ],
-        "simulatedTimeMs": 73551.26666666655,
+        "simulatedTimeMs": 89193.86666671437,
         "width": 960,
         "height": 540,
-        "colors": 1117
+        "colors": 1121
       }
     },
     {
@@ -21238,7 +21238,7 @@
         "bounds": {
           "type": 5,
           "x": 150,
-          "y": 257,
+          "y": 259,
           "width": 64,
           "height": 18
         }
@@ -21253,7 +21253,7 @@
         "bounds": {
           "type": 5,
           "x": 448,
-          "y": 387,
+          "y": 389,
           "width": 64,
           "height": 18
         }
@@ -21268,7 +21268,7 @@
         "bounds": {
           "type": 5,
           "x": 746,
-          "y": 257,
+          "y": 259,
           "width": 64,
           "height": 18
         }
@@ -21569,10 +21569,10 @@
         "scene": [
           "Battle"
         ],
-        "simulatedTimeMs": 73601.26666666656,
+        "simulatedTimeMs": 89243.86666671438,
         "width": 960,
         "height": 540,
-        "colors": 276
+        "colors": 297
       }
     }
   ],
@@ -21582,10 +21582,10 @@
       "message": "\"Failed to process file: %s \\\"%s\\\"\" \"image\" \"map-forest\""
     }
   ],
-  "browser": "C:\\Users\\黄成源\\AppData\\Local/Google/Chrome/Application/chrome.exe",
+  "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
   "completed": true,
-  "finishedAt": "2026-11-24T03:17:24.334Z",
-  "pass": true,
+  "finishedAt": "2026-11-29T04:17:01.151Z",
+  "pass": false,
   "screenshots": [
     {
       "name": "survival-loading-forest",
@@ -21593,8 +21593,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-loading-forest.png",
       "width": 960,
       "height": 540,
-      "bytes": 669305,
-      "sha256": "d9c8689ce9bf0ff447d5eace14c814db644adeeb748fc8e1ecde91fd4364adb9"
+      "bytes": 658863,
+      "sha256": "0df5fd6eb65a20081e7a713e5b02b2e90afd7be295f1910832782216851a9255"
     },
     {
       "name": "survival-entry-forest",
@@ -21602,8 +21602,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-entry-forest.png",
       "width": 960,
       "height": 540,
-      "bytes": 931512,
-      "sha256": "33ed312eac573faa885d9dee28d2d315c376de13f5f69bf217a0247db4b64160"
+      "bytes": 835237,
+      "sha256": "308cc97be6dc74622103430563580806878723f75f7e021bab422549f5533adf"
     },
     {
       "name": "survival-loading-volcano",
@@ -21611,8 +21611,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-loading-volcano.png",
       "width": 960,
       "height": 540,
-      "bytes": 578466,
-      "sha256": "9a215eb057b3844ce2c66003bfb4543bacf366bce7f6baa8a96802e7379381ce"
+      "bytes": 559256,
+      "sha256": "40995f9fbeb0ee96f13221e122b18ac1c1ea3ff094672fe9dd31c4c754f65368"
     },
     {
       "name": "survival-entry-volcano",
@@ -21620,8 +21620,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-entry-volcano.png",
       "width": 960,
       "height": 540,
-      "bytes": 771092,
-      "sha256": "a1851bd9c7fafd6e320090605fb08f1538ec0e3f3322bfc9da82cb8465ad3e13"
+      "bytes": 653726,
+      "sha256": "604807b6f87f2464058cfaca8124b20baec695b825783142c2340565df0b07f1"
     },
     {
       "name": "survival-loading-polar",
@@ -21629,8 +21629,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-loading-polar.png",
       "width": 960,
       "height": 540,
-      "bytes": 554427,
-      "sha256": "fc66c22788ee99bf9fbf1473d41a7debf837cd98ab8e4b70a404660fe7eb1a04"
+      "bytes": 540661,
+      "sha256": "e85a69bd7d6c92b7bb9029ba2370107a6abeb4d8dfd2521e70e9febe3fe7c23e"
     },
     {
       "name": "survival-entry-polar",
@@ -21638,8 +21638,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-entry-polar.png",
       "width": 960,
       "height": 540,
-      "bytes": 604228,
-      "sha256": "b465bfb8463083e96ba94829f648e7064a87aed76be96da1d2522750bbdc267d"
+      "bytes": 562568,
+      "sha256": "5eb360182a54623efd908c0e3875a052a88707f40f90909f67a15b42957ff232"
     },
     {
       "name": "survival-loading-cached",
@@ -21647,8 +21647,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-loading-cached.png",
       "width": 960,
       "height": 540,
-      "bytes": 669042,
-      "sha256": "ef2991fa4ae2fab2c1ed28d95a8e63193b34029bad5b10ef8e4b6a0d696776b0"
+      "bytes": 658746,
+      "sha256": "e19e56d4b59ba8e82ec0b416012b787076c155505cf1941306d8a6f03f928754"
     },
     {
       "name": "survival-loading-failed",
@@ -21665,8 +21665,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-loading-retry.png",
       "width": 960,
       "height": 540,
-      "bytes": 669099,
-      "sha256": "ea2e311920e92bbffde09b1ed3854fb467191376b7ae7a2f030a6f1b0499df67"
+      "bytes": 658793,
+      "sha256": "a041f35843d4b887635c4dbbbc0f3c16e7a9670299ff5f4bdc7a7cb660d14914"
     },
     {
       "name": "survival-forest-warning",
@@ -21674,8 +21674,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-forest-warning.png",
       "width": 960,
       "height": 540,
-      "bytes": 942817,
-      "sha256": "be5713445d3b2ac1666be62ad9d998437f202e329bab14d3a4450312b993ecaa"
+      "bytes": 842460,
+      "sha256": "f70a2ead28cb2de8b2377eedbbdf017526a576ea8555ea64ea7291cf8ecf12b3"
     },
     {
       "name": "survival-forest-active",
@@ -21683,8 +21683,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-forest-active.png",
       "width": 960,
       "height": 540,
-      "bytes": 939843,
-      "sha256": "c7b1d0b55dedd8dec4070d52b008492ff788b5173769252e5297a4b3403e3591"
+      "bytes": 835091,
+      "sha256": "239fc12002fcc88b0b88c4803b6d36c3734f6941571b64aa00f67de4ddc1064a"
     },
     {
       "name": "survival-volcano-warning",
@@ -21692,8 +21692,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-volcano-warning.png",
       "width": 960,
       "height": 540,
-      "bytes": 774480,
-      "sha256": "d517171301bfb093cd5035194bcb66e97c82605bbbd6a96b4a9d076afad5a1f4"
+      "bytes": 655569,
+      "sha256": "11364878e98e19ac459ee06d1e07ab23dab13c8e92221b959cd561d262d53444"
     },
     {
       "name": "survival-volcano-active",
@@ -21701,8 +21701,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-volcano-active.png",
       "width": 960,
       "height": 540,
-      "bytes": 771611,
-      "sha256": "d4ad5fb4db5eb2e74657c30ac3476fc3163c5cfb263b5b508675cd2b1fc2cd81"
+      "bytes": 649966,
+      "sha256": "7b0a4ce6844e2d6fe7184285adb3e79ea632f0f24acdd26922d0d73ad30bbd00"
     },
     {
       "name": "survival-polar-warning",
@@ -21710,8 +21710,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-polar-warning.png",
       "width": 960,
       "height": 540,
-      "bytes": 599064,
-      "sha256": "cbfba74b9a0f20046b91678c1d368fc192f2cc7cbbdbea92269fccf230a65d85"
+      "bytes": 552931,
+      "sha256": "06a97164668932531050e31baafb2f089342ea5270ed0526ed8bef01fba706dc"
     },
     {
       "name": "survival-polar-frozen",
@@ -21719,8 +21719,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-polar-frozen.png",
       "width": 960,
       "height": 540,
-      "bytes": 569817,
-      "sha256": "436124bcea4380ee2c2c33f69c5a11d1a71a90604e1d550d2eac85926072bcc9"
+      "bytes": 543582,
+      "sha256": "6874442ea8f17e602934d59c897dabaffba7b2f58102b4749c80c4cc358eec91"
     },
     {
       "name": "survival-polar-active",
@@ -21728,8 +21728,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-polar-active.png",
       "width": 960,
       "height": 540,
-      "bytes": 579812,
-      "sha256": "2a594dd8c880ad4a90eb094077a768ad25c37a282a14d67548c0088cae1b4d20"
+      "bytes": 553101,
+      "sha256": "6f6bacbb045bb62e0a1a1939dce713ecf0c652daee4e85b2b383089cb097c61f"
     },
     {
       "name": "survival-reward-forest",
@@ -21737,8 +21737,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-reward-forest.png",
       "width": 960,
       "height": 540,
-      "bytes": 845907,
-      "sha256": "c1bb7b4a7f177af945f55cc642c5ecfead0e5ed78db9373de2e53fe3d117c4e5"
+      "bytes": 707464,
+      "sha256": "069beeea76b3cfd085fd21e9ecae6a01861048840058d3d3fa6bbbcfc2b7e504"
     },
     {
       "name": "survival-boss-intro-forest",
@@ -21746,8 +21746,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-boss-intro-forest.png",
       "width": 960,
       "height": 540,
-      "bytes": 960152,
-      "sha256": "a47a0ea0205e4cbb05c2fe3aeb4a00ebdc0919b56d0233a2dd8ff5352f000d5f"
+      "bytes": 864190,
+      "sha256": "b57eb255064d47f88121d1465e2a348c26081c39c866049728f951f141b81c5d"
     },
     {
       "name": "survival-boss-forest",
@@ -21755,8 +21755,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-boss-forest.png",
       "width": 960,
       "height": 540,
-      "bytes": 957582,
-      "sha256": "3b3ff874f9cf07e3092d7f9c5b35169801cdb39adc981c85c7bf78dcebb1938e"
+      "bytes": 859546,
+      "sha256": "ade51e97c30a0658a747de80260bf75da5205234097e862a6c87254dda811928"
     },
     {
       "name": "survival-victory-forest",
@@ -21764,8 +21764,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-victory-forest.png",
       "width": 960,
       "height": 540,
-      "bytes": 1009986,
-      "sha256": "3a2be95be203eb921f7a3014625b1fe5b972562c46ddfc4c599081dbd42b60d0"
+      "bytes": 982101,
+      "sha256": "385ebbc9013a0dd76f145b30524a6d689d212be23463ed9c3b3179063b7d9db2"
     },
     {
       "name": "survival-defeat-forest",
@@ -21773,8 +21773,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-defeat-forest.png",
       "width": 960,
       "height": 540,
-      "bytes": 995797,
-      "sha256": "b71fc5732c45d64d8f5ede5194f0a37981a1ecbe70ce23abcf81aca08a69143b"
+      "bytes": 968930,
+      "sha256": "008111ba6e5e1f44581928db645bbf99210813e20cbb4010cbe747139bd0a32c"
     },
     {
       "name": "survival-reward-volcano",
@@ -21782,8 +21782,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-reward-volcano.png",
       "width": 960,
       "height": 540,
-      "bytes": 676400,
-      "sha256": "382097a50a4247cc9aff385d6f894a43a44dfee78da5206645b8176feefbdccd"
+      "bytes": 587829,
+      "sha256": "407fe4a58697de3a9cab31d1e7f5f115e63f0261d853095cea761674ac8a1820"
     },
     {
       "name": "survival-boss-intro-volcano",
@@ -21791,8 +21791,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-boss-intro-volcano.png",
       "width": 960,
       "height": 540,
-      "bytes": 808573,
-      "sha256": "3d547c70e1f8509945c8be6261a464c85d76290e13c845cdc797d3deb849aa67"
+      "bytes": 691386,
+      "sha256": "061797f5898159a64ad0bbb42944929803c37b159770cb29edfa12de7cd3e033"
     },
     {
       "name": "survival-boss-volcano",
@@ -21800,8 +21800,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-boss-volcano.png",
       "width": 960,
       "height": 540,
-      "bytes": 796935,
-      "sha256": "5a0e6e24a6722955a8c427b90fa3a1c335163e7929ece105b6ed6dd5c709d5e8"
+      "bytes": 688151,
+      "sha256": "a36a7ed1f098103761e89fb97be75517adface9fc33a2a57f3c910ec3c24fa6d"
     },
     {
       "name": "survival-victory-volcano",
@@ -21809,8 +21809,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-victory-volcano.png",
       "width": 960,
       "height": 540,
-      "bytes": 916350,
-      "sha256": "c689c3cdb066b50e7d233bc5b481666767bc2dac49a17a154967be63f0a03402"
+      "bytes": 881856,
+      "sha256": "75257340f0216e6b03f519cb20b604df6923b4973fc35a6626d68c541a49afa1"
     },
     {
       "name": "survival-defeat-volcano",
@@ -21818,8 +21818,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-defeat-volcano.png",
       "width": 960,
       "height": 540,
-      "bytes": 900969,
-      "sha256": "541268f9b08bc45dcd46f247cf6957ebd06206d19b493d0e959ede94ade0e1a3"
+      "bytes": 868409,
+      "sha256": "cdea9dbe2465e03d55a8db898e3db5abf45d0b3a86f5c56a39ce44ff059acd17"
     },
     {
       "name": "survival-reward-polar",
@@ -21827,8 +21827,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-reward-polar.png",
       "width": 960,
       "height": 540,
-      "bytes": 527464,
-      "sha256": "919202dfafb439d74f6370e8c077b499a6638830a3b7a4bf00dcffd58ad61921"
+      "bytes": 489530,
+      "sha256": "fe56ccef0affb4a72d1922fa7b3a427e178db6fc84691c68e03640010b8f4331"
     },
     {
       "name": "survival-boss-intro-polar",
@@ -21836,8 +21836,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-boss-intro-polar.png",
       "width": 960,
       "height": 540,
-      "bytes": 646303,
-      "sha256": "1da6fa3949fabb60876cc8dd3ad6271c9247460181b04090521c4260dad5997f"
+      "bytes": 604032,
+      "sha256": "470ec92c4efd7ff331841db5e4ae1f7d295d833375db8d789b343bcb69340ada"
     },
     {
       "name": "survival-boss-polar",
@@ -21845,8 +21845,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-boss-polar.png",
       "width": 960,
       "height": 540,
-      "bytes": 628944,
-      "sha256": "9fc8e147cd89f20795e1031bc7274d075e3970592a309a48058b6a4663d80bb8"
+      "bytes": 580582,
+      "sha256": "59df9df46733ffde6de55b1d2fbf2d7af708cc567a1fb7016387cb98f4f24f4f"
     },
     {
       "name": "survival-victory-polar",
@@ -21854,8 +21854,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-victory-polar.png",
       "width": 960,
       "height": 540,
-      "bytes": 882508,
-      "sha256": "916bda0b2d5f5e872c4ca5eb369a93a0c9897bb69f0cbe2d37adf75ddfe15dee"
+      "bytes": 861412,
+      "sha256": "1f85146a2359fc87479d240adf572a9beafcfb478ac5f1b2ba8a50936f3f7336"
     },
     {
       "name": "survival-defeat-polar",
@@ -21863,8 +21863,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\survival-defeat-polar.png",
       "width": 960,
       "height": 540,
-      "bytes": 877110,
-      "sha256": "3ea0c7a22db4bf2d4c032e74acfee6fcf66612bcf074a76b0de6a006ad6f7fe5"
+      "bytes": 855201,
+      "sha256": "52331eb7e24ee97b725e019e5641d9928a6fb6fc490ec583b9bfd6a4aaab239d"
     },
     {
       "name": "visual-title",
@@ -21872,8 +21872,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-title.png",
       "width": 960,
       "height": 540,
-      "bytes": 1404601,
-      "sha256": "587f34e6dfa8d9a5fb20039ea5d7cf623ab05cc7a01ebea6efad47a2eb6ef52f"
+      "bytes": 1361594,
+      "sha256": "7e02f9626a168f02c1fd479844a368e0ecde3ce574420cc716bf7975618f0984"
     },
     {
       "name": "visual-difficulty",
@@ -21881,8 +21881,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-difficulty.png",
       "width": 960,
       "height": 540,
-      "bytes": 1125016,
-      "sha256": "51157d71072aa93a01da67d37b265024f81d5425e14face0877ff7631f95420a"
+      "bytes": 1089667,
+      "sha256": "79ee8c5729355e69ed5c343c76fffed183a8c0c9d185be2d55115a50c10459c2"
     },
     {
       "name": "visual-help",
@@ -21890,8 +21890,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-help.png",
       "width": 960,
       "height": 540,
-      "bytes": 824615,
-      "sha256": "c810705b4a8ef3b65980b0b11f9137c7c39388fd762460c58ec35fe134da6c2c"
+      "bytes": 814240,
+      "sha256": "3b747b8763debc8f3e525a7010ee8aa53e5fa0131581b6f290c880d0195a0d19"
     },
     {
       "name": "visual-loading-forest",
@@ -21899,8 +21899,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-loading-forest.png",
       "width": 960,
       "height": 540,
-      "bytes": 669042,
-      "sha256": "ef2991fa4ae2fab2c1ed28d95a8e63193b34029bad5b10ef8e4b6a0d696776b0"
+      "bytes": 658746,
+      "sha256": "e19e56d4b59ba8e82ec0b416012b787076c155505cf1941306d8a6f03f928754"
     },
     {
       "name": "visual-battle-forest",
@@ -21908,8 +21908,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-battle-forest.png",
       "width": 960,
       "height": 540,
-      "bytes": 951785,
-      "sha256": "e9985382c0eb2b09d5f15db977d1f797256e44b5e1a20c710f603ad6b1d95133"
+      "bytes": 856317,
+      "sha256": "f25648b1e297d35102cd2f54c48a8f026e1e9a5819e8db0a21b6416b68d45eef"
     },
     {
       "name": "visual-forest-warning",
@@ -21917,8 +21917,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-forest-warning.png",
       "width": 960,
       "height": 540,
-      "bytes": 944271,
-      "sha256": "32a9d57c313091e82bd3abc40232a8d14058aa73d49254c47c839d8ca201eb23"
+      "bytes": 844115,
+      "sha256": "75cf7a8feff748d0ec8c3e47fd47067709f8f8582680adedb17854cde72c33af"
     },
     {
       "name": "visual-forest-active",
@@ -21926,8 +21926,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-forest-active.png",
       "width": 960,
       "height": 540,
-      "bytes": 943321,
-      "sha256": "8f568d5d40f304b7968b9ea04124ee6a9267e5fc5149383ca7ee6a9b2ee42d07"
+      "bytes": 838473,
+      "sha256": "a7cc0cb4e6323aaaece19827508c4337f4027fa463175b94fe2298ad33c78de8"
     },
     {
       "name": "visual-loading-volcano",
@@ -21935,8 +21935,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-loading-volcano.png",
       "width": 960,
       "height": 540,
-      "bytes": 578426,
-      "sha256": "8c0a1c7d882346316bf4fb5981d6a4ce5dbfe152b437e1b11481a2d56453d5bb"
+      "bytes": 559209,
+      "sha256": "66e0fe36999c94fffa3f50cec8cb772201e1735f501939cb3cb1a214bf58f499"
     },
     {
       "name": "visual-battle-volcano",
@@ -21944,8 +21944,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-battle-volcano.png",
       "width": 960,
       "height": 540,
-      "bytes": 798153,
-      "sha256": "007213f18369af15c2a05c3cbbfa2e16ee289feefd21a12491ea13d21e3d1f4f"
+      "bytes": 687140,
+      "sha256": "d3abb774db1a6fc96aa0ac30b744ce4eed7d23d110d2508ff0fc89fc6173c82c"
     },
     {
       "name": "visual-volcano-warning",
@@ -21953,8 +21953,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-volcano-warning.png",
       "width": 960,
       "height": 540,
-      "bytes": 778727,
-      "sha256": "d7c1b4c70683f1ca350813bf0badaa4b8c4726a590054376358c4f184ef8a3d5"
+      "bytes": 660716,
+      "sha256": "89c9cc4c83b99d30df80bdd053b2418e189e2c11a11515d542fd1347fbe9b2e6"
     },
     {
       "name": "visual-volcano-active",
@@ -21962,8 +21962,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-volcano-active.png",
       "width": 960,
       "height": 540,
-      "bytes": 789195,
-      "sha256": "bde5788daf5b275f04deec6ebc5aafea916cb5cda15ffe6d47a30292ab053479"
+      "bytes": 660014,
+      "sha256": "ef7fef01ddb60cd95651fee47eba49d1e9a509080b29ee8c7ad1c3a2294eeb42"
     },
     {
       "name": "visual-loading-polar",
@@ -21971,8 +21971,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-loading-polar.png",
       "width": 960,
       "height": 540,
-      "bytes": 554922,
-      "sha256": "d5cdc1ecf90ab91552dbf36a016a627eb4aa28879d1d8e4b87161f7e89641ebf"
+      "bytes": 541221,
+      "sha256": "3882c152f9c4a4c27e32e20523f42a55d7dcc6a9935214caef96060a0a0253f5"
     },
     {
       "name": "visual-battle-polar",
@@ -21980,8 +21980,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-battle-polar.png",
       "width": 960,
       "height": 540,
-      "bytes": 639150,
-      "sha256": "d7d250f1b18a2f53d598e94301da35007376c73a7588749624b39b8d33e21747"
+      "bytes": 596528,
+      "sha256": "670da183c3b734b319dc1a499cdbbd07d4ffe2cc46e4781e0971c333ac9a9f81"
     },
     {
       "name": "visual-polar-warning",
@@ -21989,8 +21989,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-polar-warning.png",
       "width": 960,
       "height": 540,
-      "bytes": 603961,
-      "sha256": "e4db55eef80dcec9000ff58bc3264046bf4f59df6c0492d503543cc490d5b543"
+      "bytes": 556777,
+      "sha256": "8d18c1841a8f09a939d375880158409dc4978420aa44a26d9518e193bb62df89"
     },
     {
       "name": "visual-polar-active",
@@ -21998,8 +21998,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-polar-active.png",
       "width": 960,
       "height": 540,
-      "bytes": 578201,
-      "sha256": "db7b1733debfb4516e419a0855569a3001dcd08e7842f70cd513a18cce1cf385"
+      "bytes": 551142,
+      "sha256": "365ea0eb5e2bee43928f5080d91d618fb770db0f1633fdfce2d000ba9e5acf8b"
     },
     {
       "name": "visual-polar-pickups-shield",
@@ -22007,8 +22007,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-polar-pickups-shield.png",
       "width": 960,
       "height": 540,
-      "bytes": 635603,
-      "sha256": "93aa431ba178955fe4574d879229a5d5e58eb258b24246de888a0379a7ec8372"
+      "bytes": 594196,
+      "sha256": "d236360c1d36296c774e52845a8a50e84159f9b3d5df4ae2f9e5a80eeb0ea3de"
     },
     {
       "name": "visual-polar-haste",
@@ -22016,8 +22016,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-polar-haste.png",
       "width": 960,
       "height": 540,
-      "bytes": 636692,
-      "sha256": "8c49493fefa6a398d2530c80ebe8391babef5101a9d20424a09f2fb227348a69"
+      "bytes": 595335,
+      "sha256": "3431f22b921fff4289eea4252d465667992fd16ca6a75c21cad323d6f802fd56"
     },
     {
       "name": "visual-pause",
@@ -22025,8 +22025,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-pause.png",
       "width": 960,
       "height": 540,
-      "bytes": 688050,
-      "sha256": "7f87ba4bfa58267d1934e92dacd39dc20dc2e6490b4f92403dfdceb4c832a412"
+      "bytes": 678663,
+      "sha256": "72dd2f3a3a7f143a5174fc2c8a1a2000fbf124f484ed68fa4d5b460d7090f084"
     },
     {
       "name": "visual-rewards",
@@ -22034,8 +22034,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-rewards.png",
       "width": 960,
       "height": 540,
-      "bytes": 715024,
-      "sha256": "0987df0380a7be64cb58f6b7313401b4b4c848bc010393e6b26dd41f4a29a536"
+      "bytes": 666656,
+      "sha256": "dd2119eb068b4baaf55133859ad30aaa4020c6b033a611cc8bfc726cf7f8153e"
     },
     {
       "name": "visual-upgrade",
@@ -22043,8 +22043,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-upgrade.png",
       "width": 960,
       "height": 540,
-      "bytes": 980854,
-      "sha256": "f68340261b45ed582516a316ed00144e6a3367504fbac1535cfed5c9552656f2"
+      "bytes": 882259,
+      "sha256": "f4bf72463e8805b4390a36fd495c500e77c989ad6c10780a0f224b0269468b5b"
     },
     {
       "name": "visual-boss-intro",
@@ -22052,8 +22052,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-boss-intro.png",
       "width": 960,
       "height": 540,
-      "bytes": 981397,
-      "sha256": "a8f0d9034e4a1532fa773063ee52cf5326cff90f6b6a79b46176923051a7987a"
+      "bytes": 882808,
+      "sha256": "c6fef34342fafb4070c5740eacc12bf660908a6746366fc535e0b22eb6b4e8bc"
     },
     {
       "name": "visual-boss",
@@ -22061,8 +22061,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-boss.png",
       "width": 960,
       "height": 540,
-      "bytes": 958913,
-      "sha256": "f6bb6c0a25042fce81e59df2a68c089c1294a9d7c8f71692d9679f55d66262d5"
+      "bytes": 863473,
+      "sha256": "7cf438da0f8e19f200cc19436b130857ac42e7ed3de593568e3b59a02cca390f"
     },
     {
       "name": "visual-victory",
@@ -22070,8 +22070,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-victory.png",
       "width": 960,
       "height": 540,
-      "bytes": 998997,
-      "sha256": "82060d3780645e9fb9a0c5750c549c1c785faf3437fd53c907f4a65e1ec0caa3"
+      "bytes": 971381,
+      "sha256": "c48eab6b3be804f5f12d159096f877577abaaf12b108bb82e5aa51e360a66020"
     },
     {
       "name": "visual-defeat",
@@ -22079,8 +22079,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-defeat.png",
       "width": 960,
       "height": 540,
-      "bytes": 995043,
-      "sha256": "e0721639442c43abbeef99022d943087510be6f1d783bd5208914d545580340f"
+      "bytes": 968019,
+      "sha256": "68734fc100dd9f609a4dee13f84343654ceb426d7c59f901b06f15366a9b35ae"
     },
     {
       "name": "visual-reduced-forest",
@@ -22088,8 +22088,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-reduced-forest.png",
       "width": 960,
       "height": 540,
-      "bytes": 942659,
-      "sha256": "24bb29347e4ea0b5117e8dac4cc9fb43b8aae10b88c38f4b8f7eff298221c412"
+      "bytes": 844177,
+      "sha256": "6cc14ebaa8a58fe5ece454903017c3c9e0e3fa3dc28547196da0209b7d6156f1"
     },
     {
       "name": "visual-reduced-volcano",
@@ -22097,8 +22097,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-reduced-volcano.png",
       "width": 960,
       "height": 540,
-      "bytes": 777669,
-      "sha256": "e317e6cd9b452bb2236afae147bc5cd33b684b82ee14b5a126026a376ec3b284"
+      "bytes": 661552,
+      "sha256": "aa482eace6534272dcd448b5ed0f0e0b17ea3a83bdd2b1e99d145bb3ec5b3e1c"
     },
     {
       "name": "visual-reduced-polar",
@@ -22106,8 +22106,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-reduced-polar.png",
       "width": 960,
       "height": 540,
-      "bytes": 603887,
-      "sha256": "b3f6acc832ffeecc7422890df72fad777795ea5e0faaffa657635e30fa1161aa"
+      "bytes": 557607,
+      "sha256": "ce51f6b1c19202d3c5dd0c18a77ecf3b80c69259057b74faa0b5398e140c1395"
     },
     {
       "name": "visual-reduced-reward",
@@ -22115,8 +22115,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\visual-reduced-reward.png",
       "width": 960,
       "height": 540,
-      "bytes": 500070,
-      "sha256": "aa0e26060e934b9f14ad0805f967d388922e93a1da9f47e340ecbfd53f6bc2c2"
+      "bytes": 523107,
+      "sha256": "9b6b95341b3be7b2130ecf52fdce58a7dc0f5bc7787020852c6f2477c1e5c0e1"
     },
     {
       "name": "viewport-960-title",
@@ -22124,8 +22124,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\viewport-960-title.png",
       "width": 960,
       "height": 540,
-      "bytes": 1404601,
-      "sha256": "587f34e6dfa8d9a5fb20039ea5d7cf623ab05cc7a01ebea6efad47a2eb6ef52f"
+      "bytes": 1361594,
+      "sha256": "7e02f9626a168f02c1fd479844a368e0ecde3ce574420cc716bf7975618f0984"
     },
     {
       "name": "viewport-960-difficulty",
@@ -22133,8 +22133,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\viewport-960-difficulty.png",
       "width": 960,
       "height": 540,
-      "bytes": 1125016,
-      "sha256": "51157d71072aa93a01da67d37b265024f81d5425e14face0877ff7631f95420a"
+      "bytes": 1089667,
+      "sha256": "79ee8c5729355e69ed5c343c76fffed183a8c0c9d185be2d55115a50c10459c2"
     },
     {
       "name": "viewport-960-polar",
@@ -22142,8 +22142,8 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\viewport-960-polar.png",
       "width": 960,
       "height": 540,
-      "bytes": 637312,
-      "sha256": "886c9768bbf8e72158ffdbc313a62e81a15fea07edb01495bacc6cc1125c3d9c"
+      "bytes": 594205,
+      "sha256": "879c2c84bc89ef852606155414c894ae0f9d539243820ca37b2e6f4ef1d72008"
     },
     {
       "name": "combat-final-viewport",
@@ -22151,11 +22151,14 @@
       "file": "D:\\main\\NKU\\大三上\\Qoder_Game\\validation\\combat-final-viewport.png",
       "width": 960,
       "height": 540,
-      "bytes": 413095,
-      "sha256": "07301384327d4810d50e9e937b757a50238fde3113f21a9e419b5ac2ae9411a3"
+      "bytes": 376834,
+      "sha256": "cfc4acc0446744b90bbdeebec1e03c3f841723c6a191230aa7cc8dc0c1d16451"
     }
   ],
-  "errors": [],
+  "errors": [
+    "Error: Timed out waiting for browser shutdown\n    at waitFor (file:///D:/main/NKU/%E5%A4%A7%E4%B8%89%E4%B8%8A/Qoder_Game/scripts/check-combat.mjs:29:9)\n    at async file:///D:/main/NKU/%E5%A4%A7%E4%B8%89%E4%B8%8A/Qoder_Game/scripts/check-combat.mjs:224:11",
+    "Error: Timed out waiting for browser termination\n    at waitFor (file:///D:/main/NKU/%E5%A4%A7%E4%B8%89%E4%B8%8A/Qoder_Game/scripts/check-combat.mjs:29:9)\n    at async file:///D:/main/NKU/%E5%A4%A7%E4%B8%89%E4%B8%8A/Qoder_Game/scripts/check-combat.mjs:227:13"
+  ],
   "runtimeErrors": [],
   "expectedNetworkErrors": []
 }

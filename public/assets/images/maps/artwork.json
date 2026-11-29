@@ -20,7 +20,7 @@
     "gameAcceptance": "The 22 final PNGs are integrated into Phaser and covered by combat, visual, viewport and production browser checks. See validation/combat-checks.json and validation/production-survival.json.",
     "assetTaskBoundary": "The asset-only processing task did not change TypeScript; gameplay integration and browser acceptance were completed in subsequent implementation work."
   },
-  "notes": "Original generated artwork only. Source PNGs preserved under public/assets/images/maps/sources; original ImageGen files in vibe_images are also retained. No network stock assets, no added dependencies. Landscape sources are center-cropped to exact 16:9 without stretching. Cards retain exact 2:3. Title background algorithm adapted from prepare-title-assets.mjs without executing or editing it. The processing task did not change TypeScript; subsequent game integration is recorded in validation.gameAcceptance.",
+  "notes": "Original generated artwork only. Source PNGs are preserved in vibe_images and are excluded from the public build. No network stock assets, no added dependencies. Landscape sources are center-cropped to exact 16:9 without stretching, then runtime backgrounds are area-averaged to 1280x720. Cards retain exact 2:3 and are reduced to 640x960 for deployment. Title background algorithm adapted from prepare-title-assets.mjs without executing or editing it. The processing task did not change TypeScript; subsequent game integration is recorded in validation.gameAcceptance.",
   "assets": [
     {
       "id": "landmark-campfire-v1",
@@ -28,7 +28,7 @@
       "generator": "ImageGen",
       "version": 1,
       "file": "public/assets/images/maps/campfire-v1.png",
-      "source": "public/assets/images/maps/sources/survival-landmark-campfire-v1_1795438779937_cf8da46c.png",
+      "source": "vibe_images/survival-landmark-campfire-v1_1795438779937_cf8da46c.png",
       "generationSize": "1024x1024",
       "references": [],
       "prompt": "Use case: one isolated original hand-painted 2D fantasy game environmental landmark sprite. Scene/backdrop: perfectly flat pure magenta RGB(255,0,255), #FF00FF, for later edge-connected background removal. Subject: a single compact campfire viewed from high overhead, near top-down 75-degree camera, a small irregular ring of gray fieldstones around crossed brown logs and bright warm orange and golden-yellow flames. Style: premium hand-painted storybook fantasy game, gouache brushwork, sculpted organic shapes, clear dark warm-brown outlines, matching a woodland survival game. Composition: centered single object, all stones, logs and flame tips entirely inside middle 65 percent of square canvas, generous blank magenta margins. Flame is vivid readable solid-painted orange/yellow with cream core; no translucent smoke, haze or broad glow extending into background. Constraints: no magenta/pink/purple in the object, no ground tile, no surrounding scenery, no extra objects or fire piles, no danger circle, no text, UI, frame, watermark or background shadows. Keep the sprite self-contained and visibly top-down, not a side-view camp scene.",
@@ -76,7 +76,7 @@
       "generator": "ImageGen",
       "version": 1,
       "file": "public/assets/images/maps/vent-v1.png",
-      "source": "public/assets/images/maps/sources/survival-landmark-vent-v1_1795438796045_a6e7dd93.png",
+      "source": "vibe_images/survival-landmark-vent-v1_1795438796045_a6e7dd93.png",
       "generationSize": "1024x1024",
       "references": [],
       "prompt": "Use case: one isolated original hand-painted 2D fantasy game environmental landmark sprite. Scene/backdrop: perfectly flat pure magenta RGB(255,0,255), #FF00FF, for later edge-connected background removal. Subject: a single small volcanic vent viewed directly overhead, an irregular low charcoal basalt rim enclosing a compact orange-red glowing lava opening, a few copper-lit rock facets, no tall cone. Style: premium hand-painted storybook fantasy game, gouache brushwork, sculpted organic shapes, clear dark warm-brown/charcoal outlines, matching a woodland survival game's volcanic biome. Composition: centered one compact rocky vent, entire silhouette inside middle 65 percent of square canvas, generous blank magenta margins. Solid-painted vivid orange/gold lava contained within rocks. Constraints: no magenta/pink/purple in the object, no smoke, haze, eruption plume or outer glow, no ground tile, scenery or scattered distant rocks, no other vents, no danger indicator circle, no symbols, text, UI, border or watermark; no cast shadow on background. Top-down, not a perspective volcano landscape.",
@@ -124,7 +124,7 @@
       "generator": "ImageGen",
       "version": 1,
       "file": "public/assets/images/maps/thorns-v1.png",
-      "source": "public/assets/images/maps/sources/survival-landmark-thorns-v1_1795438815374_e848b036.png",
+      "source": "vibe_images/survival-landmark-thorns-v1_1795438815374_e848b036.png",
       "generationSize": "1024x1024",
       "references": [],
       "includeEnclosedBackground": true,
@@ -174,10 +174,10 @@
       "generator": "ImageGen",
       "version": 1,
       "file": "public/assets/images/titles/start-v1.png",
-      "source": "public/assets/images/maps/sources/survival-title-start-v1-padding_1795437776680_f3deeac3.png",
+      "source": "vibe_images/survival-title-start-v1-padding_1795437776680_f3deeac3.png",
       "generationSize": "1536x1024",
       "references": [
-        "public/assets/images/maps/sources/survival-title-start-v1_1795437705032_52f2ae54.png"
+        "vibe_images/survival-title-start-v1_1795437705032_52f2ae54.png"
       ],
       "prompt": "Precise typography layout correction. Input image 1 is the edit target. Keep the exact Chinese text \"开始游戏\", all four glyphs, parchment-gold faces, dark carved wooden outlines, green shading, leaf shapes and hand-painted style unchanged. Change ONLY the size/layout: shrink the entire lettering plus end leaves uniformly to 75 percent of its current width and height and center it within the 1536x1024 canvas. The complete silhouette MUST fit within x=190..1346 and y=300..724, with empty magenta margins on all sides; do not crop or extend any leaf off-canvas. Background remains perfectly solid #FF00FF including counters and gaps, no shadows on background. No other text, objects, UI, watermark or border.",
       "generationHistory": [
@@ -186,7 +186,7 @@
           "version": "v1-initial-superseded",
           "width": 1536,
           "height": 1024,
-          "source": "public/assets/images/maps/sources/survival-title-start-v1_1795437705032_52f2ae54.png",
+          "source": "vibe_images/survival-title-start-v1_1795437705032_52f2ae54.png",
           "generationSize": "1536x1024",
           "references": [
             "public/assets/images/titles/game-v1.png"
@@ -239,7 +239,7 @@
       "generator": "ImageGen",
       "version": 1,
       "file": "public/assets/images/titles/difficulty-v1.png",
-      "source": "public/assets/images/maps/sources/survival-title-difficulty-v1_1795437815122_62ab458e.png",
+      "source": "vibe_images/survival-title-difficulty-v1_1795437815122_62ab458e.png",
       "generationSize": "1536x1024",
       "references": [
         "public/assets/images/titles/game-v1.png"
@@ -289,7 +289,7 @@
       "generator": "ImageGen",
       "version": 1,
       "file": "public/assets/images/titles/easy-v1.png",
-      "source": "public/assets/images/maps/sources/survival-title-easy-v1_1795437867692_57d74c87.png",
+      "source": "vibe_images/survival-title-easy-v1_1795437867692_57d74c87.png",
       "generationSize": "1536x1024",
       "references": [
         "public/assets/images/titles/game-v1.png"
@@ -339,7 +339,7 @@
       "generator": "ImageGen",
       "version": 1,
       "file": "public/assets/images/titles/normal-v1.png",
-      "source": "public/assets/images/maps/sources/survival-title-normal-v1_1795437890256_8e63b9af.png",
+      "source": "vibe_images/survival-title-normal-v1_1795437890256_8e63b9af.png",
       "generationSize": "1536x1024",
       "references": [
         "public/assets/images/titles/game-v1.png"
@@ -389,10 +389,10 @@
       "generator": "ImageGen",
       "version": 1,
       "file": "public/assets/images/titles/hard-v1.png",
-      "source": "public/assets/images/maps/sources/survival-title-hard-v1-magenta_1795437988853_f50ff6b1.png",
+      "source": "vibe_images/survival-title-hard-v1-magenta_1795437988853_f50ff6b1.png",
       "generationSize": "1536x1024",
       "references": [
-        "public/assets/images/maps/sources/survival-title-hard-v1_1795437934163_f97524c8.png"
+        "vibe_images/survival-title-hard-v1_1795437934163_f97524c8.png"
       ],
       "prompt": "Precise background-only edit. Input image 1 is the edit target. Preserve the exact title \"困难\", its two Chinese glyphs, shape, size, position, creamy antique-gold faces, dark wooden outlines, green lower shading, all leaf accents and every foreground detail unchanged. Replace ONLY the current reddish-pink backdrop with pure fully saturated MAGENTA RGB(255,0,255), hexadecimal #FF00FF, the bright purple-pink chroma screen color with equal maximum red and blue and zero green. It must be perfectly flat and uniform in the exterior and inside every glyph counter and gap. No texture, gradient, shadow or red-pink tint on background. No additional text or objects, no crop.",
       "generationHistory": [
@@ -401,7 +401,7 @@
           "version": "v1-initial-superseded",
           "width": 1536,
           "height": 1024,
-          "source": "public/assets/images/maps/sources/survival-title-hard-v1_1795437934163_f97524c8.png",
+          "source": "vibe_images/survival-title-hard-v1_1795437934163_f97524c8.png",
           "generationSize": "1536x1024",
           "references": [
             "public/assets/images/titles/game-v1.png"
@@ -454,7 +454,7 @@
       "generator": "ImageGen",
       "version": 1,
       "file": "public/assets/images/titles/forest-v1.png",
-      "source": "public/assets/images/maps/sources/survival-title-forest-v1_1795438048930_d565ee43.png",
+      "source": "vibe_images/survival-title-forest-v1_1795438048930_d565ee43.png",
       "generationSize": "1536x1024",
       "references": [
         "public/assets/images/titles/game-v1.png"
@@ -504,7 +504,7 @@
       "generator": "ImageGen",
       "version": 1,
       "file": "public/assets/images/titles/volcano-v1.png",
-      "source": "public/assets/images/maps/sources/survival-title-volcano-v1_1795438089780_f89aed62.png",
+      "source": "vibe_images/survival-title-volcano-v1_1795438089780_f89aed62.png",
       "generationSize": "1536x1024",
       "references": [
         "public/assets/images/titles/game-v1.png"
@@ -554,7 +554,7 @@
       "generator": "ImageGen",
       "version": 1,
       "file": "public/assets/images/titles/polar-v1.png",
-      "source": "public/assets/images/maps/sources/survival-title-polar-v1_1795438127305_54ddd434.png",
+      "source": "vibe_images/survival-title-polar-v1_1795438127305_54ddd434.png",
       "generationSize": "1536x1024",
       "references": [
         "public/assets/images/titles/game-v1.png"
@@ -604,7 +604,7 @@
       "generator": "ImageGen",
       "version": 2,
       "file": "public/assets/images/titles/reward-v2.png",
-      "source": "public/assets/images/maps/sources/survival-title-reward-v2_1795438207407_e7a900fa.png",
+      "source": "vibe_images/survival-title-reward-v2_1795438207407_e7a900fa.png",
       "generationSize": "1536x1024",
       "references": [
         "public/assets/images/titles/game-v1.png"
@@ -654,7 +654,7 @@
       "generator": "ImageGen",
       "version": 2,
       "file": "public/assets/images/titles/victory-v2.png",
-      "source": "public/assets/images/maps/sources/survival-title-victory-v2_1795438228887_2774d647.png",
+      "source": "vibe_images/survival-title-victory-v2_1795438228887_2774d647.png",
       "generationSize": "1536x1024",
       "references": [
         "public/assets/images/titles/game-v1.png"
@@ -704,7 +704,7 @@
       "generator": "ImageGen",
       "version": 2,
       "file": "public/assets/images/titles/defeat-v2.png",
-      "source": "public/assets/images/maps/sources/survival-title-defeat-v2_1795438255009_3c74f234.png",
+      "source": "vibe_images/survival-title-defeat-v2_1795438255009_3c74f234.png",
       "generationSize": "1536x1024",
       "references": [
         "public/assets/images/titles/game-v1.png"
@@ -754,7 +754,7 @@
       "generator": "ImageGen",
       "version": 2,
       "file": "public/assets/images/titles/help-v2.png",
-      "source": "public/assets/images/maps/sources/survival-title-help-v2_1795438312106_8b48fd49.png",
+      "source": "vibe_images/survival-title-help-v2_1795438312106_8b48fd49.png",
       "generationSize": "1536x1024",
       "references": [
         "public/assets/images/titles/game-v1.png"
@@ -803,16 +803,20 @@
       "generator": "ImageGen",
       "version": 1,
       "file": "public/assets/images/ui/cover-v1.png",
-      "source": "public/assets/images/maps/sources/survival-cover-v1_1795437065101_99344be6.png",
+      "source": "vibe_images/survival-cover-v1_1795437065101_99344be6.png",
       "generationSize": "1792x1024",
+      "runtimeSize": {
+        "width": 1280,
+        "height": 720
+      },
       "references": [],
       "prompt": "Use case: original hand-painted fantasy survival game cover, widescreen composition to crop to exact 16:9. Scene: a beautiful continuous fantasy world merging lush ancient woodland on the left, distant copper-red volcanic peaks at upper right, and crystalline ice-blue polar mountains farther right. Style: premium hand-painted 2D game illustration, visible gouache brushwork, warm parchment-gold highlights, sculpted organic forms, charming adventurous storybook atmosphere, not photorealistic. Composition: rich detailed foliage, rocks and landscape frame the outer edges, a broad softly lit misty woodland clearing fills the central 55% and lower central area, calm low-detail negative space for an existing title and one start button. No central hero or focal object. Keep scenery coherent rather than separate panels. Lighting: magical dawn, subtle warm sunbeams meeting cool blue distance. Constraints: no text, no letters, no logo, no watermark, no UI, no buttons, no border, no frame, no characters; keep central title and button zones uncluttered.",
       "visualReview": "Viewed source individually: coherent woodland/volcano/polar cover, no text or UI, open central mist and lower clearing.",
       "sourceWidth": 1792,
       "sourceHeight": 1024,
       "sourceSha256": "6b03fc4e6650367e2abe13dd26511cf063c439612840ddafd88d7d01dc49fa24",
-      "width": 1792,
-      "height": 1008,
+      "width": 1280,
+      "height": 720,
       "crop": {
         "x": 0,
         "y": 8,
@@ -822,12 +826,12 @@
       },
       "backgroundRemoval": null,
       "normalizedAlphaPixels": 0,
-      "sha256": "aa9726463cee31aa0518389318f330576352b5ccd490b3746d27682fc0d4d255",
+      "sha256": "af9cf3b1d50643d648a382d1f8d70f31d34a500451dd1bc4ba7c3e39951ad1ed",
       "pixelValidation": {
         "transparentPixels": 0,
         "antialiasedPixels": 0,
-        "opaquePixels": 1806336,
-        "nontransparentEdgePixels": 5596,
+        "opaquePixels": 921600,
+        "nontransparentEdgePixels": 3996,
         "magentaSpillPixels": 0
       }
     },
@@ -837,16 +841,20 @@
       "generator": "ImageGen",
       "version": 1,
       "file": "public/assets/images/maps/forest-v1.png",
-      "source": "public/assets/images/maps/sources/survival-forest-v1_1795437102085_6a6c62a7.png",
+      "source": "vibe_images/survival-forest-v1_1795437102085_6a6c62a7.png",
       "generationSize": "1792x1024",
+      "runtimeSize": {
+        "width": 1280,
+        "height": 720
+      },
       "references": [],
       "prompt": "Use case: original 2D hand-painted fantasy game battle background, single-screen open survival arena, widescreen to crop to exact 16:9. Scene: woodland ground seen from directly overhead, orthographic top-down camera, no horizon, no sky. Primary subject: one enormous uninterrupted flat walkable muted moss-green and warm earth clearing, occupying roughly 80 percent of the image area, with extremely subtle low-contrast grass and soil brush textures. Composition: decorative leafy tree canopy tips, ferns, tiny mushrooms, mossy stones confined to a very thin outermost edge band, at most 5 percent of width/height on each side, no inward obstructions. Most of the canvas is plain low-detail navigable ground. Style: premium hand-painted storybook fantasy game, soft gouache shapes, organic warm brown outlines on edge details, golden sunlight and forest greens, readable behind small character sprites. Constraints: no paths dividing arena, no central trees, walls, rocks, ruins, fire, pits, water, thorns, hazards, danger circles, rings or ground symbols; no characters, no buildings, no text, no UI, no border. Flat overhead ground, NOT a perspective landscape or a bowl-shaped enclosed arena.",
       "visualReview": "Viewed source individually: top-down continuous moss/earth floor, decoration at outer edges only, no central obstacles, text, UI or hazard markings.",
       "sourceWidth": 1792,
       "sourceHeight": 1024,
       "sourceSha256": "89a04e22407614a619ad031be48b1dd1aa541c73f66b20ba349838a2cfcf039b",
-      "width": 1792,
-      "height": 1008,
+      "width": 1280,
+      "height": 720,
       "crop": {
         "x": 0,
         "y": 8,
@@ -856,12 +864,12 @@
       },
       "backgroundRemoval": null,
       "normalizedAlphaPixels": 0,
-      "sha256": "06b06e707e7e013a2f1129c02dbea3a62aabb315a046e42d25a93da9150e4f36",
+      "sha256": "2520818722bcf3db7c7fe5ca3b3613bc7d4bb4d49777ca2f221c44dd4d87e1be",
       "pixelValidation": {
         "transparentPixels": 0,
         "antialiasedPixels": 0,
-        "opaquePixels": 1806336,
-        "nontransparentEdgePixels": 5596,
+        "opaquePixels": 921600,
+        "nontransparentEdgePixels": 3996,
         "magentaSpillPixels": 0
       }
     },
@@ -871,18 +879,22 @@
       "generator": "ImageGen",
       "version": 1,
       "file": "public/assets/images/maps/volcano-v1.png",
-      "source": "public/assets/images/maps/sources/survival-volcano-v1_1795437217629_7cc59238.png",
+      "source": "vibe_images/survival-volcano-v1_1795437217629_7cc59238.png",
       "generationSize": "1792x1024",
+      "runtimeSize": {
+        "width": 1280,
+        "height": 720
+      },
       "references": [
-        "public/assets/images/maps/sources/survival-forest-v1_1795437102085_6a6c62a7.png"
+        "vibe_images/survival-forest-v1_1795437102085_6a6c62a7.png"
       ],
       "prompt": "Use case: original 2D hand-painted fantasy game battle background, widescreen to crop to exact 16:9. Input image 1 is STYLE AND OPEN ARENA LAYOUT reference only: keep its overhead camera, painterly brushwork, broad empty floor and extremely thin edge decoration, but replace all woodland content with a volcanic biome. Scene: directly overhead orthographic view of an enormous uninterrupted flat copper-brown ash and cooled basalt plain. Roughly 80 percent of image area is completely navigable low-detail ground, muted warm gray-brown, subtle softly painted mineral texture, no high contrast cracks. Decorations only in the outermost 5 percent edge band: a few charcoal rocks and copper-red glowing lava visible beyond the extreme frame corners. Warm low dramatic lighting, readable silhouettes for game sprites. Constraints: NO lava or fissures within central floor, no central rocks, walls, ruins, vent, crater, fire, pits, danger circles, rings, symbols, buildings or characters; no horizon, sky or perspective landscape; no text, UI, watermark, border. NOT a bowl or enclosed ring. The open ground must remain flat and safe-looking throughout the center.",
       "visualReview": "Viewed source individually: low-detail flat copper-brown floor, lava confined to extreme corners, no central vents/fissures/hazards/text.",
       "sourceWidth": 1792,
       "sourceHeight": 1024,
       "sourceSha256": "931a069b625bad3b78d5e1cf633cccd9550e187017f51ba422d8e97753eb2ee8",
-      "width": 1792,
-      "height": 1008,
+      "width": 1280,
+      "height": 720,
       "crop": {
         "x": 0,
         "y": 8,
@@ -891,13 +903,13 @@
         "padding": 0
       },
       "backgroundRemoval": null,
-      "normalizedAlphaPixels": 17830,
-      "sha256": "86d38b435ee847f2bdf1a5d5ebcbbd12f475540899b09195716ac8b483e5055b",
+      "normalizedAlphaPixels": 4195,
+      "sha256": "08e9e2fa18b2328b648d8e36509a9a9794d61120396ea18640fa73644d29938e",
       "pixelValidation": {
         "transparentPixels": 0,
         "antialiasedPixels": 0,
-        "opaquePixels": 1806336,
-        "nontransparentEdgePixels": 5596,
+        "opaquePixels": 921600,
+        "nontransparentEdgePixels": 3996,
         "magentaSpillPixels": 0
       }
     },
@@ -907,18 +919,22 @@
       "generator": "ImageGen",
       "version": 1,
       "file": "public/assets/images/maps/polar-v1.png",
-      "source": "public/assets/images/maps/sources/survival-polar-v1_1795437274227_aa814579.png",
+      "source": "vibe_images/survival-polar-v1_1795437274227_aa814579.png",
       "generationSize": "1792x1024",
+      "runtimeSize": {
+        "width": 1280,
+        "height": 720
+      },
       "references": [
-        "public/assets/images/maps/sources/survival-forest-v1_1795437102085_6a6c62a7.png"
+        "vibe_images/survival-forest-v1_1795437102085_6a6c62a7.png"
       ],
       "prompt": "Use case: original 2D hand-painted fantasy game battle background, widescreen to crop to exact 16:9. Input image 1 is STYLE AND OPEN ARENA LAYOUT reference only: borrow overhead camera, painterly brushwork, broad empty floor and thin edge decoration; do not retain the forest biome. Scene: directly overhead orthographic view of an enormous uninterrupted flat polar snowfield. Roughly 80 percent of image area is entirely walkable low-detail muted ice-blue snow, very subtle soft wind-brushed texture and tiny blue-gray shading, not glaring pure white. Decorations confined to outermost 5 percent edge band: a few frost-covered stones, snow-laden pine canopy tips and small pale ice crystals, nothing protruding toward center. Style: premium hand-painted storybook fantasy, soft gouache, cool blue palette, gentle diffuse winter light, readable behind small sprites. Constraints: no central boulders, cliffs, walls, trees, campfire, holes, pools, crevasses, ice cracks, paths, danger circles, rings or symbols; no characters or structures; no horizon, sky or landscape perspective; no text, UI, watermark, border. Flat continuous safe-looking snow throughout the center, NOT an enclosed bowl.",
       "visualReview": "Viewed source individually: continuous ice-blue snowfield, thin sparse edge decoration, no central campfire, walls, crevasses or danger markings.",
       "sourceWidth": 1792,
       "sourceHeight": 1024,
       "sourceSha256": "daf2dba71eed2e4bbb9352e4777c863b4f4579bcb5be1d74e313a72f969d8c1e",
-      "width": 1792,
-      "height": 1008,
+      "width": 1280,
+      "height": 720,
       "crop": {
         "x": 0,
         "y": 8,
@@ -927,13 +943,13 @@
         "padding": 0
       },
       "backgroundRemoval": null,
-      "normalizedAlphaPixels": 3016,
-      "sha256": "0dc5141ff153124f8e2b87ba288c5736291088f5f379dd04ef355e2e00ca08a7",
+      "normalizedAlphaPixels": 1027,
+      "sha256": "648813a275fc4f7396cbdc65182362630833ff74b665468a56e0ef6c8b3e3136",
       "pixelValidation": {
         "transparentPixels": 0,
         "antialiasedPixels": 0,
-        "opaquePixels": 1806336,
-        "nontransparentEdgePixels": 5596,
+        "opaquePixels": 921600,
+        "nontransparentEdgePixels": 3996,
         "magentaSpillPixels": 0
       }
     },
@@ -943,16 +959,20 @@
       "generator": "ImageGen",
       "version": 1,
       "file": "public/assets/images/ui/difficulty-easy-v1.png",
-      "source": "public/assets/images/maps/sources/survival-difficulty-easy-v1_1795437315492_d0684511.png",
+      "source": "vibe_images/survival-difficulty-easy-v1_1795437315492_d0684511.png",
       "generationSize": "1024x1536",
+      "runtimeSize": {
+        "width": 640,
+        "height": 960
+      },
       "references": [],
       "prompt": "Use case: original vertical 2:3 illustration for an easy difficulty selection card in a hand-painted fantasy survival game. Scene: a gentle welcoming woodland camp in a sunlit clearing, a small simple canvas tent beneath ancient green trees, a tidy little campfire with warm amber light, soft moss and ferns, restful trail into a luminous forest. Style: premium hand-painted storybook fantasy game illustration, visible gouache brush strokes, sculpted organic silhouettes, rich but soft forest greens, warm brown and parchment-gold accents, painterly rather than photorealistic. Composition: one full-bleed vertical scene, camp in lower-middle third, lovely layered trees framing depth, readable at small card size; no close-up objects cropped awkwardly. Mood: peaceful, inviting, a safe beginning to adventure. Constraints: no text, letters, numbers, logo, watermark, UI, frame, card border, banners or labels; no people; NOT a card mockup, only the edge-to-edge illustration.",
       "visualReview": "Viewed source individually: peaceful sunlit camp, full-bleed 2:3, no frame or text. Style reference for the two other cards.",
       "sourceWidth": 1024,
       "sourceHeight": 1536,
       "sourceSha256": "614eb92455d563d9ce1fc0de8eb162e249a0e00bae542c93fbebd7cd11a3f4b5",
-      "width": 1024,
-      "height": 1536,
+      "width": 640,
+      "height": 960,
       "crop": {
         "x": 0,
         "y": 0,
@@ -962,12 +982,12 @@
       },
       "backgroundRemoval": null,
       "normalizedAlphaPixels": 0,
-      "sha256": "18320fbc8aefda355659c9e26c1bf993e3933b31cd82cbc894f1e62d1a119f7a",
+      "sha256": "327c4363a7c9c7224bda92e91e30c9aacd1d5ee9fb5c38096c384f0ab0153177",
       "pixelValidation": {
         "transparentPixels": 0,
         "antialiasedPixels": 0,
-        "opaquePixels": 1572864,
-        "nontransparentEdgePixels": 5116,
+        "opaquePixels": 614400,
+        "nontransparentEdgePixels": 3196,
         "magentaSpillPixels": 0
       }
     },
@@ -977,18 +997,22 @@
       "generator": "ImageGen",
       "version": 1,
       "file": "public/assets/images/ui/difficulty-normal-v1.png",
-      "source": "public/assets/images/maps/sources/survival-difficulty-normal-v1_1795437409641_3d98fa9d.png",
+      "source": "vibe_images/survival-difficulty-normal-v1_1795437409641_3d98fa9d.png",
       "generationSize": "1024x1536",
+      "runtimeSize": {
+        "width": 640,
+        "height": 960
+      },
       "references": [
-        "public/assets/images/maps/sources/survival-difficulty-easy-v1_1795437315492_d0684511.png"
+        "vibe_images/survival-difficulty-easy-v1_1795437315492_d0684511.png"
       ],
       "prompt": "Use case: original vertical 2:3 illustration for normal difficulty selection, matching a set of hand-painted fantasy survival game cards. Input image 1 is strictly the STYLE reference: match its gouache brushwork, organic silhouette shapes, level of detail, woodland world, layered composition, and painterly lighting exactly. Do not copy its campsite. New scene: one small courageous hooded woodland ranger with bow and quiver, seen from behind in the lower-middle third, setting out on a moonlit trail through an ancient mysterious night forest. Tall twisted trees frame blue-green darkness, a few fireflies and faint golden light along the trail, distant mist promises adventure. Medium challenge, brave and adventurous rather than horrific. Ranger remains small in the grand forest. Palette: rich forest greens, moonlit blue, subtle warm parchment-gold highlights. Constraints: full-bleed illustration only, no text, letters, numbers, logo, watermark, UI, border, card frame, banner or label. Keep exactly the same hand-painted storybook fantasy art direction as the reference.",
       "visualReview": "Viewed source individually: brave ranger entering night forest, consistent gouache style, full-bleed 2:3, no frame/text.",
       "sourceWidth": 1024,
       "sourceHeight": 1536,
       "sourceSha256": "ac779f77106c889b9ac78179eb3a72804b95c99e55ed637fac88a946f31dc419",
-      "width": 1024,
-      "height": 1536,
+      "width": 640,
+      "height": 960,
       "crop": {
         "x": 0,
         "y": 0,
@@ -997,13 +1021,13 @@
         "padding": 0
       },
       "backgroundRemoval": null,
-      "normalizedAlphaPixels": 16283,
-      "sha256": "e252b4322d1632c4d21b0a7955e940211070bfe8511b2fbd74eb371ffe646905",
+      "normalizedAlphaPixels": 3773,
+      "sha256": "0426b1c7f3bbb63e41afc80ebeeecc47d2219b13912539397178e484ff5f5857",
       "pixelValidation": {
         "transparentPixels": 0,
         "antialiasedPixels": 0,
-        "opaquePixels": 1572864,
-        "nontransparentEdgePixels": 5116,
+        "opaquePixels": 614400,
+        "nontransparentEdgePixels": 3196,
         "magentaSpillPixels": 0
       }
     },
@@ -1013,19 +1037,23 @@
       "generator": "ImageGen",
       "version": 1,
       "file": "public/assets/images/ui/difficulty-hard-v1.png",
-      "source": "public/assets/images/maps/sources/survival-difficulty-hard-v1_1795437479714_dadc6262.png",
+      "source": "vibe_images/survival-difficulty-hard-v1_1795437479714_dadc6262.png",
       "generationSize": "1024x1536",
+      "runtimeSize": {
+        "width": 640,
+        "height": 960
+      },
       "references": [
-        "public/assets/images/maps/sources/survival-difficulty-easy-v1_1795437315492_d0684511.png",
-        "public/assets/images/maps/sources/survival-difficulty-normal-v1_1795437409641_3d98fa9d.png"
+        "vibe_images/survival-difficulty-easy-v1_1795437315492_d0684511.png",
+        "vibe_images/survival-difficulty-normal-v1_1795437409641_3d98fa9d.png"
       ],
       "prompt": "Use case: original vertical 2:3 illustration for hard difficulty selection, completing a matching hand-painted fantasy survival game card set. Input images 1 and 2 are STYLE references only: match their gouache brushwork, sculpted organic forms, painterly lighting, detail level and layered epic composition exactly; image 2 also establishes the small hooded ranger's appearance. New scene: a dangerous copper-red volcanic battlefield, lava flowing between broken black basalt ridges, distant erupting volcano beneath smoky ember-lit sky. A small brave hooded ranger with bow and quiver, viewed from behind in the lower-middle third, stands on stable dark stone facing the dangerous landscape. Convey difficult survival through jagged terrain and blazing distant lava, not gore. Palette: charcoal, copper, burnt red, ancient golden firelight; keep the same storybook fantasy world as the gentle woodland and night forest cards. Constraints: one full-bleed vertical illustration only; no text, letters, numbers, logo, watermark, UI, border, card frame, banners or labels. Not photorealistic, not a different rendering style.",
       "visualReview": "Viewed source individually: dangerous lava battlefield and ranger, consistent painterly style with the other cards, full-bleed 2:3, no frame/text.",
       "sourceWidth": 1024,
       "sourceHeight": 1536,
       "sourceSha256": "d07c591238957614003c2a0ff9716acfe3c24e912881cf284ed8df564453bb92",
-      "width": 1024,
-      "height": 1536,
+      "width": 640,
+      "height": 960,
       "crop": {
         "x": 0,
         "y": 0,
@@ -1034,13 +1062,13 @@
         "padding": 0
       },
       "backgroundRemoval": null,
-      "normalizedAlphaPixels": 20022,
-      "sha256": "ca9d13fc518d13687ef950f6cc02a6ad9f026807b8b5310a334b5a8f2730f5e0",
+      "normalizedAlphaPixels": 2374,
+      "sha256": "4a9ce32ecbb1097b06ae02baad46e8ca9eac4bafac418b3df657c941bdbdd81e",
       "pixelValidation": {
         "transparentPixels": 0,
         "antialiasedPixels": 0,
-        "opaquePixels": 1572864,
-        "nontransparentEdgePixels": 5116,
+        "opaquePixels": 614400,
+        "nontransparentEdgePixels": 3196,
         "magentaSpillPixels": 0
       }
     }

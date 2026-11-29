@@ -67,6 +67,20 @@ git diff --check
 
 三张地图的实玩均使用真实 Phaser 时间和自动键盘操作，未加速模拟；报告中的墙钟时间与战斗时间一致。验收过程未提交或推送 Git。
 
+## 发布瘦身验收（2026-11-28）
+
+| 验收项 | 结果 | 证据 |
+| --- | --- | --- |
+| 构建目录清理 | 显式清空旧 hash 文件与旧公共资源，只保留当前 JS/CSS | `scripts/clean-dist.mjs`，`package.json` |
+| 发布体积 | 122 MiB / 113 文件降至 36.19 MiB / 63 文件；ZIP 估算 35.24 MiB | `dist/` |
+| 大图优化 | 封面与地图 1792×1008 → 1280×720；难度卡 1024×1536 → 640×960 | `public/assets/images/maps/artwork.json` |
+| 素材完整性 | 22 / 22 通过解码、尺寸、透明边界与哈希校验 | `node scripts/prepare-survival-assets.mjs check` |
+| 纯规则测试 | 56 / 56 通过 | `npm test` |
+| 浏览器回归 | 2,049 / 2,049 通过，0 运行错误 | `validation/combat-checks.json` |
+| 生产预览 | 通过；4 张截图，无资源或运行错误 | `validation/production-survival.json` |
+
+原始生成图仍保留在 `vibe_images/`，旧版未使用处理图移至 `vibe_images/legacy-processed/`，原 `public` 源图副本移至 `art-sources/survival/`。本次瘦身未新增第三方依赖，也未执行 Git 提交或远端推送。
+
 ## 证据边界
 
 - 纯规则测试验证状态、伤害、计时、奖励、拾取、环境与几何边界。

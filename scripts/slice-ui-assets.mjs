@@ -199,6 +199,41 @@ export function crop(img, box, pad = 2) {
   return { width: w, height: h, data: out, x, y };
 }
 
+export function resize(img, width, height) {
+  if (img.width === width && img.height === height) return img;
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width <= 0 || height <= 0) throw new Error('Invalid resize dimensions');
+  const out = Buffer.alloc(width * height * 4);
+  for (let y = 0; y < height; y++) {
+    const sy0 = y * img.height / height;
+    const sy1 = (y + 1) * img.height / height;
+    const iy0 = Math.floor(sy0);
+    const iy1 = Math.min(img.height - 1, Math.ceil(sy1) - 1);
+    for (let x = 0; x < width; x++) {
+      const sx0 = x * img.width / width;
+      const sx1 = (x + 1) * img.width / width;
+      const ix0 = Math.floor(sx0);
+      const ix1 = Math.min(img.width - 1, Math.ceil(sx1) - 1);
+      const sums = [0, 0, 0, 0];
+      let totalWeight = 0;
+      for (let sy = iy0; sy <= iy1; sy++) {
+        const wy = Math.min(sy1, sy + 1) - Math.max(sy0, sy);
+        if (wy <= 0) continue;
+        for (let sx = ix0; sx <= ix1; sx++) {
+          const wx = Math.min(sx1, sx + 1) - Math.max(sx0, sx);
+          if (wx <= 0) continue;
+          const weight = wx * wy;
+          const source = (sy * img.width + sx) * 4;
+          for (let channel = 0; channel < 4; channel++) sums[channel] += img.data[source + channel] * weight;
+          totalWeight += weight;
+        }
+      }
+      const target = (y * width + x) * 4;
+      for (let channel = 0; channel < 4; channel++) out[target + channel] = Math.round(sums[channel] / totalWeight);
+    }
+  }
+  return { width, height, data: out, color: 6, x: img.x, y: img.y };
+}
+
 /* ---------------- 主流程 ---------------- */
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {

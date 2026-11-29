@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { decodePng, encodePng, crop } from './slice-ui-assets.mjs';
+import { decodePng, encodePng, crop, resize } from './slice-ui-assets.mjs';
 
 // Only this new manifest and its explicitly listed new outputs are managed here.
 // Usage: node scripts/prepare-survival-assets.mjs [prepare|check] [asset-id ...]
@@ -15,7 +15,7 @@ if (!['prepare', 'check'].includes(mode)) throw new Error('Use prepare or check'
 const hash = buffer => createHash('sha256').update(buffer).digest('hex');
 function local(relative) {
   const result = path.resolve(root, relative);
-  if (!relative.startsWith('public/assets/images/') || !result.startsWith(path.resolve(root) + path.sep)) {
+  if ((!relative.startsWith('public/assets/images/') && !relative.startsWith('vibe_images/')) || !result.startsWith(path.resolve(root) + path.sep)) {
     throw new Error(`Not an asset path: ${relative}`);
   }
   return result;
@@ -196,6 +196,8 @@ for (const asset of manifest.assets) {
       removal = asset.kind === 'title' ? removeTitleBackground(source) : removeLandmarkBackground(source, asset.includeEnclosedBackground === true);
       result = crop(source, alphaBounds(source), 8);
     } else throw new Error(`Unsupported kind: ${asset.kind}`);
+    const sourceCrop = { x: result.x, y: result.y, width: result.width, height: result.height, padding: transparent ? 8 : 0 };
+    if (asset.runtimeSize) result = resize(result, asset.runtimeSize.width, asset.runtimeSize.height);
     let normalizedAlphaPixels = 0;
     if (!transparent) {
       // Image-to-image PNGs can contain incidental alpha 243..254. These are
@@ -221,8 +223,7 @@ for (const asset of manifest.assets) {
     Object.assign(asset, {
       sourceWidth: source.width, sourceHeight: source.height, sourceSha256: hash(sourceBuffer),
       width: result.width, height: result.height,
-      crop: { x: result.x, y: result.y, width: result.width, height: result.height, padding: transparent ? 8 : 0 },
-      backgroundRemoval: removal, normalizedAlphaPixels, sha256: hash(outputBuffer), pixelValidation: qa
+      crop: sourceCrop, backgroundRemoval: removal, normalizedAlphaPixels, sha256: hash(outputBuffer), pixelValidation: qa
     });
     writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
   } else {

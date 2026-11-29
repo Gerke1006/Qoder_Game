@@ -288,8 +288,8 @@ export async function runVisualChecks() {
       b = h.arena('normal', mapId); b.fireClock = 1e9;
       h.ms(ENVIRONMENT_CONFIG[mapId].calmMs + 1);
       const mapWorld = h.named(b, `map-world-${mapId}`);
-      h.check(`reduced/${mapId}: static hazard geometry and countdown survive`, b.mapRenderer.graphics.commandBuffer.length > 0 &&
-        objects(mapWorld).some(o => o instanceof Phaser.GameObjects.Text && visible(o) && /预警/.test(o.text)));
+      h.check(`reduced/${mapId}: static hazard geometry survives with no annotation text`, b.mapRenderer.graphics.commandBuffer.length > 0 &&
+        !objects(mapWorld).some(o => o instanceof Phaser.GameObjects.Text && visible(o)));
       const enemy = h.spawn('grunt', 850, 220, true);
       b.player.recoil(); b.hitSpark(400, 240, true); h.key(' ');
       h.check(`reduced/${mapId}: skill still creates real radial arrows`, h.s.skillRemainingMs > 0 && b.projectiles.length === PLAYER_CONFIG.skillArrows,

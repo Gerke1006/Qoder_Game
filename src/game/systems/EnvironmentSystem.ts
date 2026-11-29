@@ -119,28 +119,6 @@ export class EnvironmentSystem {
     return this.zones.some(zone => inside(point, zone));
   }
 
-  label(point: Vec2, status: ColdStatus): string {
-    const seconds = `${(Math.max(0, this.remainingMs) / 1000).toFixed(1)}秒`;
-    if (this.mapId === 'forest') {
-      if (this.phase === 'calm') return `荆棘休眠 · ${seconds}`;
-      if (this.phase === 'warning') return `荆棘预警 · ${seconds} · 避开标记区`;
-      return `${this.inZone(point, 'thorns') ? '荆棘减速' : '荆棘生长'} · ${seconds}`;
-    }
-    if (this.mapId === 'volcano') {
-      if (this.phase === 'calm') return `火山平息 · ${seconds}`;
-      if (this.phase === 'warning') return `喷发预警 · ${seconds} · 落点已锁定`;
-      return `${this.inZone(point, 'eruption') ? '熔岩灼烧 · 快离开' : '火山喷发'} · ${seconds}`;
-    }
-    if (this.inZone(point, 'campfire')) return '火堆取暖 · 免冻 / 清除暴露';
-    if (status.frozenMs > 0) return `冻结 · ${(status.frozenMs / 1000).toFixed(1)}秒`;
-    if (status.immunityMs > 0) return `解冻保护 · ${(status.immunityMs / 1000).toFixed(1)}秒`;
-    if (this.phase === 'warning') return `寒风将至 · ${seconds} · 靠近火堆`;
-    if (this.phase === 'active') {
-      return `寒风暴露 · ${(status.exposureMs / 1000).toFixed(1)}/${ENVIRONMENT_CONFIG.polar.exposureMs / 1000}秒`;
-    }
-    return `风雪暂歇 · ${seconds}`;
-  }
-
   private inZone(point: Vec2, kind: EnvironmentZone['kind']): boolean {
     return this.zones.some(zone => zone.kind === kind && inside(point, zone));
   }
