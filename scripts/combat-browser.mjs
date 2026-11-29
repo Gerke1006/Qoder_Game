@@ -127,14 +127,109 @@ export async function runCombatChecks() {
     check('G2-02: second timed spawn', battle.enemies.length === 2 && battle.spawnQueue.length === 3);
 
     arena();
+    spawn('boss', 900, 270);
+    const player = battle.player;
+    const restingHand = player.getHandPosition();
+    const shortArmSize = [player.armImage.displayWidth, player.armImage.displayHeight];
+    const restingAngle = player.shortArm.angle;
+    battle.shoot(700, 270);
+    check('orange: windup holds the fruit without emitting a projectile',
+      player.isAttacking && player.heldOrange.visible && battle.projectiles.length === 0);
+    player.stepAttack(144);
+    const raisedHand = player.getHandPosition();
+    check('orange: a fixed-length short paw lifts slightly while retaining its angle',
+      raisedHand.y < restingHand.y - 3 && raisedHand.y > restingHand.y - 5 &&
+      player.shortArm.angle === restingAngle && player.armImage.displayWidth <= 25 &&
+      JSON.stringify(shortArmSize) === JSON.stringify([player.armImage.displayWidth, player.armImage.displayHeight]) &&
+      player.sprite.angle === 0 && battle.projectiles.length === 0);
+    const frozenThrow = [player.attackElapsed, player.shortArm.y, raisedHand.x, raisedHand.y];
+    battle.togglePause();
+    step(60);
+    check('orange: pausing freezes the held fruit and the release clock',
+      JSON.stringify(frozenThrow) === JSON.stringify([
+        player.attackElapsed, player.shortArm.y, player.getHandPosition().x, player.getHandPosition().y
+      ]) && battle.projectiles.length === 0 && player.heldOrange.visible);
+    battle.togglePause();
+    player.stepAttack(72);
+    const thrownFruit = battle.projectiles[0];
+    const releaseHand = player.getHandPosition();
+    check('orange: the projectile leaves the palm at release exactly once',
+      battle.projectiles.length === 1 && !player.heldOrange.visible &&
+      Math.hypot(thrownFruit.x - releaseHand.x, thrownFruit.y - releaseHand.y) < 0.01 &&
+      thrownFruit.displayWidth === 16 && thrownFruit.displayHeight === 16);
+    player.stepAttack(144);
+    check('orange: release and recovery preserve short-paw length and angle',
+      !player.isAttacking && player.shortArm.y === 0 && player.shortArm.angle === restingAngle &&
+      JSON.stringify(shortArmSize) === JSON.stringify([player.armImage.displayWidth, player.armImage.displayHeight]) &&
+      battle.projectiles.length === 1);
+    for (const [direction, x, y, texture] of [
+      ['left', 30, 270, 'player-capybara-body-side'],
+      ['front', 168, 500, 'player-capybara-body-front'],
+      ['back', 168, 80, 'player-capybara-body-back']
+    ]) {
+      battle.shoot(x, y);
+      const facingTexture = player.sprite.texture.key;
+      player.stepAttack(216);
+      const fruit = battle.projectiles.at(-1);
+      check(`orange: ${direction} throw keeps its facing and aims from the hand`,
+        facingTexture === texture &&
+        Math.abs(Phaser.Math.Angle.Wrap(fruit.velocity.angle() - Phaser.Math.Angle.Between(fruit.x, fruit.y, x, y))) < 1e-6);
+      player.stepAttack(144);
+    }
+    player.cancelAttack();
+    battle.shoot(700, 270);
+    battle.castSkill();
+    const beforeQueued = battle.projectiles.length;
+    player.stepAttack(360);
+    check('orange: skill requested during a basic throw waits for its own arm motion',
+      battle.projectiles.length === beforeQueued + 1 && player.isAttacking && player.heldOrange.visible);
+    player.stepAttack(216);
+    check('orange: queued skill releases the configured orange fan from one palm',
+      battle.projectiles.length === beforeQueued + 1 + PLAYER_CONFIG.skillArrows &&
+      battle.projectiles.slice(-PLAYER_CONFIG.skillArrows).every(fruit =>
+        Math.hypot(fruit.x - player.getHandPosition().x, fruit.y - player.getHandPosition().y) < 0.01));
+    player.cancelAttack();
+    battle.skillRemaining = 0;
+    check('traits: Lulu skill projectiles use their skill damage multiplier',
+      battle.projectiles.slice(-PLAYER_CONFIG.skillArrows).every(projectile => projectile.damageMultiplier === 1));
+    for (const [random, expected] of [[0, 1.5], [0.5, 1.75], [1, 2]]) {
+      Math.random = () => random;
+      battle.shoot(700, 270);
+      player.stepAttack(216);
+      check(`traits: each released orange samples its own multiplier at ${random}`,
+        battle.projectiles.at(-1).damageMultiplier === expected);
+      player.stepAttack(144);
+    }
+    Math.random = nonCriticalRandom;
+    battle.shoot(700, 270);
+    battle.castSkill();
+    battle.waveCleared();
+    player.stepAttack(1000);
+    check('orange: reward transition discards both windup and queued releases',
+      !player.isAttacking && !player.heldOrange.visible && battle.projectiles.length === 0);
+    arena();
+    spawn('boss', 900, 270);
+    state.addFireRateBonus(3);
+    battle.shoot(700, 270);
+    const fastDuration = battle.player.attack.duration;
+    battle.player.stepAttack(fastDuration * 0.6);
+    check('orange: upgraded fire rate speeds up the full throw while preserving release timing',
+      fastDuration < 170 && battle.projectiles.length === 1);
+    battle.player.stepAttack(fastDuration * 0.4 + 0.001);
+    check('orange: fast throw finishes before the next attack interval', !battle.player.isAttacking);
+
+    arena();
     const far = spawn('grunt', 580, 280);
     const nearest = spawn('grunt', 510, 270);
     const dead = spawn('grunt', 501, 270);
     dead.takeDamage(100);
     battle.shoot(500, 270);
+    battle.player.stepAttack(216);
     const aimed = battle.projectiles.at(-1);
     check('G2-04: lock nearest living target to cursor', aimed.target === nearest && aimed.target !== far);
+    battle.player.stepAttack(144);
     battle.shoot(750, 450);
+    battle.player.stepAttack(216);
     check('G2-04: empty aim stays unlocked', battle.projectiles.at(-1).target === null);
     aimed.launch(-0.4, PLAYER_CONFIG.projectileSpeed, PLAYER_CONFIG.homingTurnRate);
     const beforeAngle = aimed.velocity.angle();
@@ -235,7 +330,8 @@ export async function runCombatChecks() {
     arena();
     const pausedEnemy = spawn('boss', 650, 270);
     click(906, 486);
-    check('G2-04: skill creates configured arrows and starts cooldown', battle.projectiles.length === PLAYER_CONFIG.skillArrows && battle.skillRemaining > 7900);
+    step(12);
+    check('G2-04: skill creates configured arrows and starts cooldown', battle.projectiles.length === PLAYER_CONFIG.skillArrows && battle.skillRemaining > 7700);
     const arrowsBefore = battle.projectiles.length;
     key(' ', 32);
     check('G2-04: skill cannot bypass cooldown', battle.projectiles.length === arrowsBefore);
@@ -359,11 +455,15 @@ export async function runCombatChecks() {
         const dummy = spawn('boss', id === 'sharpened-tips' ? 230 : 700, 270);
         if (id === 'sharpened-tips') {
           battle.shoot(dummy.x, dummy.y);
+          battle.player.stepAttack(216);
+          const basicDamage = Math.round(18 * battle.projectiles.at(-1).damageMultiplier);
           battle.stepProjectiles(16);
-          check('G3-07: selected damage upgrade increases real basic projectile damage', dummy.hp === dummy.maxHp - 18);
+          check('G3-07: selected damage upgrade increases real basic projectile damage', dummy.hp === dummy.maxHp - basicDamage);
+          battle.player.stepAttack(144);
           battle.castSkill();
+          battle.player.stepAttack(216);
           battle.stepProjectiles(16);
-          check('G3-07: the same damage upgrade also increases every skill arrow', dummy.hp === dummy.maxHp - 18 - PLAYER_CONFIG.skillArrows * 16);
+          check('G3-07: the same damage upgrade also increases every skill arrow', dummy.hp === dummy.maxHp - basicDamage - PLAYER_CONFIG.skillArrows * 16);
         } else {
           game.step(time, 0);
           mouse('mousedown', dummy.x, dummy.y);
@@ -371,7 +471,7 @@ export async function runCombatChecks() {
           check('G3-07: selected fire-rate upgrade shortens the real firing interval', Math.abs(battle.fireClock - 1000 / 3) < 1e-6);
           step(18);
           check('G3-07: upgraded fire still respects its cooldown', battle.projectiles.length === 1);
-          step(3);
+          step(14);
           mouse('mouseup', dummy.x, dummy.y);
           check('G3-07: upgraded attack fires again before the original interval', battle.projectiles.length === 2);
         }

@@ -11,7 +11,7 @@ export const PLAYER_CONFIG = {
   lockRadius: 90,
   homingTurnRate: 3.2,
   skillSpread: 0.84,
-  /** 箭雨：扇形弹数 / 单发伤害 / 冷却毫秒。 */
+  /** 角色扇形技能的弹数、单发伤害和冷却毫秒。 */
   skillArrows: 10,
   skillDamage: 10,
   skillCooldownMs: 8000

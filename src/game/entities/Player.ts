@@ -1,40 +1,175 @@
 import * as Phaser from 'phaser';
 import { AssetKeys } from '../types';
 import { prefersReducedMotion } from '../ui/Theme';
+import { getSelectedCharacter } from '../state/GameState';
 
-/**
- * 玩家实体：林地弓手。
- *
- * 只负责形象与瞄准/后坐表现；开火时机、命中与伤害由 BattleScene + CombatSystem 决定。
- * 玩家本身不承伤——防守目标是基地，血量在 GameState.baseHp。
- */
+type AttackRequest = {
+  x: number;
+  y: number;
+  duration: number;
+  release: (hand: Phaser.Math.Vector2) => void;
+};
+
+/** 角色共用短手骨架，按配置执行抛橘子或拉弓放箭。 */
 export class Player extends Phaser.GameObjects.Container {
+  readonly character = getSelectedCharacter();
   private sprite: Phaser.GameObjects.Image;
+  private restingArm: Phaser.GameObjects.Image;
+  private shoulder: Phaser.GameObjects.Container;
+  private shortArm: Phaser.GameObjects.Container;
+  private armImage: Phaser.GameObjects.Image;
+  private heldOrange: Phaser.GameObjects.Image;
+  private bowRig: Phaser.GameObjects.Container | null = null;
+  private bow: Phaser.GameObjects.Graphics | null = null;
+  private heldArrow: Phaser.GameObjects.Image | null = null;
+  private drawingHand: Phaser.GameObjects.Image | null = null;
   private baseY: number;
+  private attack: AttackRequest | null = null;
+  private queuedAttacks: AttackRequest[] = [];
+  private attackElapsed = 0;
+  private released = false;
 
   constructor(scene: Phaser.Scene, x: number, y: number) {
     super(scene, x, y);
     this.baseY = y;
-    this.sprite = scene.add.image(0, 0, AssetKeys.Player);
-    this.add(this.sprite);
+    const shadow = scene.add.ellipse(0, 48, 52, 12, 0x102017, 0.35);
+    this.setName(this.character.name).setData('characterId', this.character.id);
+    this.sprite = scene.add.image(0, 0, this.character.side).setDisplaySize(88, 110);
+    this.restingArm = scene.add.image(-22, 22, this.character.arm).setDisplaySize(25, 12).setAngle(80);
+    this.shoulder = scene.add.container(0, 12);
+    this.shortArm = scene.add.container(0, 0).setAngle(16);
+    this.armImage = scene.add.image(-3, 0, this.character.arm).setOrigin(0, 0.5).setDisplaySize(25, 15);
+    this.heldOrange = scene.add.image(19, -4, AssetKeys.Projectile).setDisplaySize(16, 16).setVisible(false);
+    this.shortArm.add([this.armImage, this.heldOrange]);
+    if (this.character.attack === 'bow') {
+      this.bow = scene.add.graphics();
+      this.heldArrow = scene.add.image(4, 0, AssetKeys.Arrow).setDisplaySize(36, 9).setVisible(false);
+      this.drawingHand = scene.add.image(-8, 0, this.character.arm).setDisplaySize(14, 10).setVisible(false);
+      this.bowRig = scene.add.container(19, -4, [this.bow, this.heldArrow, this.drawingHand]);
+      this.shortArm.add(this.bowRig);
+    }
+    this.shoulder.add(this.shortArm);
+    this.add([shadow, this.restingArm, this.sprite, this.shoulder]);
     scene.add.existing(this);
     this.setDepth(24);
+    this.aimAt(x + 100, y);
+    this.pose(0);
+  }
+
+  get isAttacking(): boolean {
+    return this.attack !== null;
   }
 
   aimAt(x: number, y: number): void {
-    const angle = Phaser.Math.Angle.Between(this.x, this.y, x, y);
-    this.sprite.setRotation(Phaser.Math.Clamp(angle, -0.7, 0.7) * 0.55);
+    if (this.attack) return;
+    const dx = x - this.x;
+    const dy = y - this.y;
+    let texture: string = this.character.side;
+    if (Math.abs(dy) > Math.abs(dx) * 1.6) {
+      texture = dy < 0 ? this.character.back : this.character.front;
+    }
+    this.sprite.setTexture(texture).setDisplaySize(88, 110);
+    this.sprite.setFlipX(texture === this.character.side && dx < 0);
+    const facing = dx < 0 ? -1 : 1;
+    this.shoulder.setPosition(texture === this.character.side ? 0 : 20 * facing, 12).setScale(facing, 1);
+    this.restingArm.setVisible(texture !== this.character.side).setX(-20 * facing);
+    this.bowRig?.setRotation(Math.atan2(dy, dx * facing) - this.shortArm.rotation);
+  }
+
+  attackAt(x: number, y: number, release: AttackRequest['release'], duration = 360): void {
+    const request = { x, y, release, duration: Math.max(80, duration) };
+    if (this.attack) {
+      this.queuedAttacks.push(request);
+      return;
+    }
+    this.beginAttack(request);
+  }
+
+  private beginAttack(request: AttackRequest): void {
+    this.aimAt(request.x, request.y);
+    this.attack = request;
+    this.attackElapsed = 0;
+    this.released = false;
+    this.heldOrange.setVisible(this.character.attack === 'orange');
+    this.heldArrow?.setVisible(true);
+    this.drawingHand?.setVisible(true);
+    this.pose(0);
+  }
+
+  /** 由战斗帧推进，暂停时持物、拉弦和出手时机一起冻结。 */
+  stepAttack(delta: number): void {
+    const attack = this.attack;
+    if (!attack) return;
+    this.attackElapsed = Math.min(attack.duration, this.attackElapsed + delta);
+    const progress = this.attackElapsed / attack.duration;
+    if (!this.released && progress >= 0.6) {
+      this.pose(0.6);
+      const hand = this.getHandPosition();
+      this.released = true;
+      this.heldOrange.setVisible(false);
+      this.heldArrow?.setVisible(false);
+      attack.release(hand);
+      if (this.attack !== attack) return;
+    }
+    this.pose(progress);
+    if (progress >= 1) {
+      this.attack = null;
+      this.drawingHand?.setVisible(false);
+      this.pose(0);
+      const next = this.queuedAttacks.shift();
+      if (next) this.beginAttack(next);
+    }
+  }
+
+  private pose(progress: number): void {
+    if (this.bow && this.heldArrow && this.drawingHand) {
+      const pull = this.attack && !this.released ? 8 * Phaser.Math.SmoothStep(progress, 0, 0.6) : 0;
+      this.shortArm.y = 0;
+      this.heldArrow.x = 4 - pull;
+      this.drawingHand.x = -8 - pull;
+      this.bow.clear();
+      this.bow.lineStyle(1.5, 0xf7e9c9);
+      this.bow.strokePoints([{ x: -7, y: -17 }, { x: -7 - pull, y: 0 }, { x: -7, y: 17 }]);
+      const curve = new Phaser.Curves.QuadraticBezier(
+        new Phaser.Math.Vector2(-7, -17), new Phaser.Math.Vector2(14, 0), new Phaser.Math.Vector2(-7, 17)
+      );
+      this.bow.lineStyle(4, 0x50311e).strokePoints(curve.getPoints(24));
+      this.bow.lineStyle(2, 0xd9a45a).strokePoints(curve.getPoints(24));
+      this.bow.lineStyle(4, 0x6e4930).lineBetween(3, -4, 3, 4);
+      return;
+    }
+    const lift = progress <= 0.4
+      ? Phaser.Math.SmoothStep(progress, 0, 0.4)
+      : 1 - Phaser.Math.SmoothStep(progress, 0.4, 1);
+    this.shortArm.y = -4 * lift;
+    this.heldOrange.setAngle(-this.shortArm.angle);
+  }
+
+  getHandPosition(): Phaser.Math.Vector2 {
+    const hand = new Phaser.Math.Vector2();
+    if (this.bowRig) {
+      this.bowRig.getWorldTransformMatrix().transformPoint(4, 0, hand);
+      return hand;
+    }
+    this.heldOrange.getWorldTransformMatrix().transformPoint(0, 0, hand);
+    return hand;
+  }
+
+  cancelAttack(): void {
+    this.attack = null;
+    this.queuedAttacks = [];
+    this.attackElapsed = 0;
+    this.heldOrange.setVisible(false);
+    this.heldArrow?.setVisible(false);
+    this.drawingHand?.setVisible(false);
+    this.pose(0);
   }
 
   recoil(): void {
     if (prefersReducedMotion()) return;
-    this.scene.tweens.add({
-      targets: this.sprite,
-      x: -5,
-      duration: 60,
-      yoyo: true,
-      ease: 'Quad.easeOut'
-    });
+    this.scene.tweens.killTweensOf(this.sprite);
+    this.sprite.x = 0;
+    this.scene.tweens.add({ targets: this.sprite, x: -5, duration: 60, yoyo: true, ease: 'Quad.easeOut' });
   }
 
   idle(timeMs: number): void {

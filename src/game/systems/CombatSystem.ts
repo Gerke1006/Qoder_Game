@@ -11,8 +11,9 @@ import { getRunState } from '../state/GameState';
 export const CRIT_CHANCE = 0.15;
 export const CRIT_MULTIPLIER = 2;
 
-export function resolveBaseDamage(baseDamage: number): number {
-  return Math.max(1, Math.round(baseDamage - getRunState().baseDefense));
+export function resolveBaseDamage(baseDamage: number, damageReduction = 0): number {
+  const damage = Math.max(1, Math.round(baseDamage - getRunState().baseDefense));
+  return Number((damage * (1 - damageReduction)).toFixed(10));
 }
 
 export interface DamageRoll {
@@ -21,23 +22,23 @@ export interface DamageRoll {
 }
 
 /** 基础伤害 + 本局升级加成。 */
-export function resolveDamage(baseDamage: number): number {
-  return Math.max(1, Math.round(baseDamage + getRunState().attackDamageBonus));
+export function resolveDamage(baseDamage: number, multiplier = 1): number {
+  return Math.max(1, Math.round((baseDamage + getRunState().attackDamageBonus) * multiplier));
 }
 
 /** 掷一次伤害，含暴击判定；飘字样式由 crit 决定。 */
-export function rollDamage(baseDamage: number): DamageRoll {
+export function rollDamage(baseDamage: number, multiplier = 1): DamageRoll {
   const crit = Math.random() < CRIT_CHANCE;
-  const amount = resolveDamage(baseDamage) * (crit ? CRIT_MULTIPLIER : 1);
+  const amount = resolveDamage(baseDamage, multiplier) * (crit ? CRIT_MULTIPLIER : 1);
   return { amount, crit };
 }
 
 /** 对任意可受伤对象结算一次伤害；调用方负责判断"是否命中"。 */
-export function applyDamage(target: Damageable, baseDamage: number): DamageRoll {
+export function applyDamage(target: Damageable, baseDamage: number, multiplier = 1): DamageRoll {
   if (!target.alive) {
     return { amount: 0, crit: false };
   }
-  const roll = rollDamage(baseDamage);
+  const roll = rollDamage(baseDamage, multiplier);
   target.takeDamage(roll.amount);
   return roll;
 }

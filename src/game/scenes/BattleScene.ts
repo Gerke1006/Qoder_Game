@@ -137,13 +137,14 @@ export class BattleScene extends Phaser.Scene {
     const pointer = this.input.activePointer;
     this.player.idle(time);
     this.player.aimAt(pointer.worldX, pointer.worldY);
+    this.player.stepAttack(step);
     this.crosshair.update();
 
     if (this.mode === 'break') {
       this.breakRemaining -= step;
       this.breakText.setText(
         this.waveIndex === 0
-          ? '按住左键射击 · 空格释放箭雨'
+          ? `按住左键${this.player.character.attackLabel} · 空格释放${this.player.character.skillName}`
           : `下一波 ${Math.max(1, Math.ceil(this.breakRemaining / 1000))} 秒后来袭`
       );
       if (this.breakRemaining <= 0) {
@@ -171,7 +172,7 @@ export class BattleScene extends Phaser.Scene {
 
     if (this.pointerHeld && this.mode === 'fight') {
       this.fireClock -= step;
-      if (this.fireClock <= 0) {
+      if (this.fireClock <= 0 && !this.player.isAttacking) {
         this.fireClock = 1000 / (PLAYER_CONFIG.fireRate + getRunState().fireRateBonus);
         this.shoot(pointer.worldX, pointer.worldY);
       }
@@ -249,7 +250,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private hitBase(baseDamage: number): void {
-    const damage = resolveBaseDamage(baseDamage);
+    const damage = resolveBaseDamage(baseDamage, this.player.character.damageReduction);
     damageBase(damage);
     spawnBaseHitFloat(this, BASE_POSITION.x + 40, BASE_POSITION.y - 60, damage);
     this.hud.flashBase();
@@ -273,7 +274,7 @@ export class BattleScene extends Phaser.Scene {
         }
       }
       if (target) {
-        const roll = applyDamage(target, projectile.damage);
+        const roll = applyDamage(target, projectile.damage, projectile.damageMultiplier);
         spawnDamageFloat(this, target.x, target.y - target.stats.size * 0.6, roll.amount, roll.crit);
         this.hitSpark(
           Phaser.Math.Linear(projectile.previousX, projectile.x, firstHit),
@@ -315,25 +316,29 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private shoot(targetX: number, targetY: number): void {
-    const angle = Phaser.Math.Angle.Between(this.player.x, this.player.y, targetX, targetY);
-    const projectile = new Projectile(this, this.player.x + 24, this.player.y - 8, PLAYER_CONFIG.baseDamage);
-    let lock: Enemy | null = null;
-    let lockDist: number = PLAYER_CONFIG.lockRadius;
-    for (const enemy of this.enemies) {
-      if (!enemy.alive) {
-        continue;
+    if (this.paused || this.mode !== 'fight' || this.player.isAttacking) return;
+    const interval = 1000 / (PLAYER_CONFIG.fireRate + getRunState().fireRateBonus);
+    this.player.attackAt(targetX, targetY, (hand) => {
+      if (this.paused || this.mode !== 'fight') return;
+      const angle = Phaser.Math.Angle.Between(hand.x, hand.y, targetX, targetY);
+      const projectile = new Projectile(this, hand.x, hand.y, PLAYER_CONFIG.baseDamage, this.player.character.projectile);
+      const [minMultiplier, maxMultiplier] = this.player.character.basicDamageMultiplier;
+      projectile.damageMultiplier = Phaser.Math.FloatBetween(minMultiplier, maxMultiplier);
+      let lock: Enemy | null = null;
+      let lockDist: number = PLAYER_CONFIG.lockRadius;
+      for (const enemy of this.enemies) {
+        if (!enemy.alive) continue;
+        const d = Phaser.Math.Distance.Between(targetX, targetY, enemy.x, enemy.y);
+        if (d < lockDist) {
+          lockDist = d;
+          lock = enemy;
+        }
       }
-      const d = Phaser.Math.Distance.Between(targetX, targetY, enemy.x, enemy.y);
-      if (d < lockDist) {
-        lockDist = d;
-        lock = enemy;
-      }
-    }
-    projectile.target = lock;
-    projectile.launch(angle, PLAYER_CONFIG.projectileSpeed, lock ? PLAYER_CONFIG.homingTurnRate : 0);
-    this.projectiles.push(projectile);
-    this.player.recoil();
-    audio.play('shoot');
+      projectile.target = lock;
+      projectile.launch(angle, PLAYER_CONFIG.projectileSpeed, lock ? PLAYER_CONFIG.homingTurnRate : 0);
+      this.projectiles.push(projectile);
+      audio.play('shoot');
+    }, Math.min(360, interval * 0.9));
   }
 
   private castSkill(): void {
@@ -341,32 +346,35 @@ export class BattleScene extends Phaser.Scene {
       return;
     }
     this.skillRemaining = PLAYER_CONFIG.skillCooldownMs;
-    audio.play('skill');
-    if (!prefersReducedMotion()) this.cameras.main.shake(120, 0.003);
-    const count = PLAYER_CONFIG.skillArrows;
-    for (let i = 0; i < count; i++) {
-      const angle = -PLAYER_CONFIG.skillSpread / 2 + (PLAYER_CONFIG.skillSpread * i) / (count - 1);
-      const projectile = new Projectile(this, this.player.x + 20, this.player.y - 8, PLAYER_CONFIG.skillDamage);
-      projectile.launch(angle, PLAYER_CONFIG.projectileSpeed * 0.92);
-      this.projectiles.push(projectile);
-    }
-    if (!prefersReducedMotion()) {
-      const ring = this.add.particles(this.player.x, this.player.y, AssetKeys.Spark, {
-        speed: { min: 80, max: 220 },
-        lifespan: 380,
-        scale: { start: 0.8, end: 0 },
-        tint: 0xf0b429,
-        emitting: false
-      });
-      ring.setDepth(27);
-      ring.explode(18);
-      this.time.delayedCall(450, () => ring.destroy());
-    }
-    this.player.recoil();
+    this.player.attackAt(this.player.x + 500, this.player.y, (hand) => {
+      if (this.paused || this.mode !== 'fight') return;
+      audio.play('skill');
+      if (!prefersReducedMotion()) this.cameras.main.shake(120, 0.003);
+      const count = PLAYER_CONFIG.skillArrows;
+      for (let i = 0; i < count; i++) {
+        const angle = -PLAYER_CONFIG.skillSpread / 2 + (PLAYER_CONFIG.skillSpread * i) / (count - 1);
+        const projectile = new Projectile(this, hand.x, hand.y, PLAYER_CONFIG.skillDamage, this.player.character.projectile);
+        projectile.launch(angle, PLAYER_CONFIG.projectileSpeed * 0.92);
+        this.projectiles.push(projectile);
+      }
+      if (!prefersReducedMotion()) {
+        const ring = this.add.particles(this.player.x, this.player.y, AssetKeys.Spark, {
+          speed: { min: 80, max: 220 },
+          lifespan: 380,
+          scale: { start: 0.8, end: 0 },
+          tint: 0xf0b429,
+          emitting: false
+        });
+        ring.setDepth(27);
+        ring.explode(18);
+        this.time.delayedCall(450, () => ring.destroy());
+      }
+    });
   }
 
   private waveCleared(): void {
     if (this.mode !== 'fight') return;
+    this.player.cancelAttack();
     for (const projectile of this.projectiles) projectile.destroy();
     this.projectiles = [];
     if (isLastWave(this.waveIndex)) {
@@ -403,6 +411,7 @@ export class BattleScene extends Phaser.Scene {
       return;
     }
     this.mode = 'over';
+    this.player.cancelAttack();
     this.pointerHeld = false;
     this.setAimVisible(false);
     setPhase('finished');
@@ -484,6 +493,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private cleanUp(): void {
+    this.player?.cancelAttack();
     this.input.off('pointerdown', this.onPointerDown, this);
     this.input.off('pointerup', this.onPointerUp, this);
     this.input.off('pointerupoutside', this.onPointerUp, this);

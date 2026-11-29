@@ -20,6 +20,7 @@ export async function runVisualChecks() {
   const matchMediaDescriptor = Object.getOwnPropertyDescriptor(window, 'matchMedia');
   const rngState = Phaser.Math.RND.state();
   const originalAudio = { muted: audio.isMuted(), paused: audio.paused, hidden: audio.hidden };
+  const originalCharacter = state.getSelectedCharacter().id;
   const savedStorage = new Map(['qoder-defense-best', 'qoder-defense-muted'].map(key => [key, localStorage.getItem(key)]));
   const wasRunning = game?.loop.running;
   const loopCallback = game?.loop.callback;
@@ -236,6 +237,7 @@ export async function runVisualChecks() {
     }
     check('assets: all nine distinct AI title keys are present', Object.keys(TitleKeys).length === 9 && new Set(Object.values(TitleKeys)).size === 9);
 
+    state.selectCharacter('lulu');
     state.resetRun('normal');
     const menu = start('MainMenu');
     watchMood('menu');
@@ -250,6 +252,154 @@ export async function runVisualChecks() {
     check('menu: held/repeated difficulty key is ignored', state.getRunState().difficulty === 'hard');
     key('2');
     capture('menu');
+    button(menu, '人物选择 · 水豚噜噜');
+    const selection = menu.characterSelection;
+    check('characters: both named portraits appear inside the selection panel', ['水豚噜噜', '奶蛋'].every(name =>
+      objects(selection).some(item => item.text === name && visible(item) && inCanvas(item))) &&
+      [AssetKeys.Player, AssetKeys.Naidan].every(texture => objects(selection).some(item =>
+        item.texture?.key === texture && visible(item) && inCanvas(item))));
+    for (const texture of [AssetKeys.Naidan, AssetKeys.NaidanBody, AssetKeys.NaidanBodySide, AssetKeys.NaidanBodyBack, AssetKeys.NaidanArm]) {
+      const source = game.textures.get(texture).getSourceImage();
+      check(`characters: ${texture} is a decoded bitmap`, source instanceof HTMLImageElement && source.complete && source.naturalWidth > 0);
+    }
+    const beforeSelection = JSON.stringify(state.getRunState());
+    check('traits: selection shows both character descriptions inside their cards',
+      ['橘子普攻造成 1.5～2 倍伤害', '受到的伤害减少 10%'].every(text => {
+        const label = objects(selection).find(item => item.text === text);
+        const card = menu.characterCards.get(text.startsWith('橘子') ? 'lulu' : 'naidan').getBounds();
+        const bounds = label?.getBounds();
+        return visible(label) && bounds.left >= card.left && bounds.right <= card.right && bounds.bottom <= card.bottom;
+      }));
+    click(624, 237);
+    check('characters: pointer previews 奶蛋 without changing the active character or run',
+      menu.pendingCharacter === 'naidan' && state.getSelectedCharacter().id === 'lulu' && JSON.stringify(state.getRunState()) === beforeSelection);
+    capture('characters');
+    key('Escape');
+    check('characters: ESC cancels and removes the modal and keyboard listener',
+      state.getSelectedCharacter().id === 'lulu' && !selection.active && !menu.characterSelection && !menu.characterKeys);
+    button(menu, '人物选择 · 水豚噜噜');
+    key('2');
+    check('characters: selection shortcuts leave difficulty intact', menu.pendingCharacter === 'naidan' && state.getRunState().difficulty === 'normal');
+    key('Enter');
+    check('characters: Enter confirms without also starting a battle', game.scene.isActive('MainMenu') &&
+      state.getSelectedCharacter().id === 'naidan' && menu.characterPreview.texture.key === AssetKeys.Naidan && !menu.characterKeys);
+    key('Enter');
+    battle = game.scene.keys.Battle;
+    const naidan = battle.player;
+    check('characters: normal start creates 奶蛋 with its own body and short paw', game.scene.isActive('Battle') &&
+      naidan.name === '奶蛋' && naidan.getData('characterId') === 'naidan' &&
+      [AssetKeys.NaidanBody, AssetKeys.NaidanBodySide, AssetKeys.NaidanBodyBack].includes(naidan.sprite.texture.key) &&
+      naidan.armImage.texture.key === AssetKeys.NaidanArm);
+    for (const [dx, dy, texture, flipped] of [[100, 0, AssetKeys.NaidanBodySide, false], [-100, 0, AssetKeys.NaidanBodySide, true],
+      [0, 100, AssetKeys.NaidanBody, false], [0, -100, AssetKeys.NaidanBodyBack, false]]) {
+      naidan.aimAt(naidan.x + dx, naidan.y + dy);
+      check(`characters: 奶蛋 uses ${texture} facing ${dx},${dy}`, naidan.sprite.texture.key === texture && naidan.sprite.flipX === flipped);
+    }
+    battle.beginWave();
+    battle.spawnQueue = [];
+    battle.spawnClock = -1e9;
+    spawn('grunt', 900, 400);
+    spawn('grunt', BASE_LINE_X, 270);
+    battle.stepEnemies(16, time);
+    battle.hud.refresh();
+    check('traits: Naidan reduces contact damage and displays fractional HP and damage',
+      state.getRunState().baseHp === 94.6 && battle.hud.hpText.text === '基地 94.6 / 100' &&
+      objects(battle).some(item => item.text === '-5.4' && visible(item)));
+    state.addBaseDefense(3);
+    const siege = spawn('boss', BASE_LINE_X, 270);
+    battle.stepEnemies(16, time);
+    check('traits: Naidan mitigation stacks with defense on real boss siege damage', state.getRunState().baseHp === 77.5);
+    siege.destroy();
+    battle.enemies = battle.enemies.filter(enemy => enemy.active);
+    battle.hitBase(1);
+    battle.hud.refresh();
+    check('traits: small hits retain ten percent mitigation', state.getRunState().baseHp === 76.6 && battle.hud.hpText.text === '基地 76.6 / 100');
+    capture('naidan-trait');
+    state.addBaseDefense(-3);
+    state.healBase(1000);
+    battle.hud.refresh();
+    battle.shoot(800, 270);
+    const paw = [naidan.armImage.displayWidth, naidan.armImage.displayHeight, naidan.shortArm.angle];
+    naidan.stepAttack(140);
+    check('characters: 奶蛋 draws its bow with a fixed-size short paw', naidan.bowRig.visible && naidan.heldArrow.visible &&
+      !naidan.heldOrange.visible && naidan.heldArrow.x < 4 && naidan.drawingHand.x < -8 &&
+      naidan.shortArm.y === 0 && JSON.stringify(paw) === JSON.stringify([
+        naidan.armImage.displayWidth, naidan.armImage.displayHeight, naidan.shortArm.angle]));
+    check('characters: 奶蛋 HUD describes archery and arrow rain', objects(battle.hud.root).some(item =>
+      item.text === '按住左键射箭 · 空格箭雨 · ESC 暂停') && battle.hud.skillLabel.text === '箭雨');
+    capture('naidan-bow');
+    const frozenDraw = [naidan.attackElapsed, naidan.heldArrow.x, naidan.drawingHand.x];
+    key('Escape');
+    step(15);
+    check('characters: pause freezes the drawn arrow and string', battle.paused && JSON.stringify(frozenDraw) ===
+      JSON.stringify([naidan.attackElapsed, naidan.heldArrow.x, naidan.drawingHand.x]) && battle.projectiles.length === 0);
+    key('Escape');
+    naidan.stepAttack(80);
+    const arrow = battle.projectiles.at(-1);
+    check('traits: Naidan basic arrows use a one-times damage multiplier', arrow?.damageMultiplier === 1);
+    const palm = naidan.getHandPosition();
+    check('characters: 奶蛋 releases an arrow from its bow', arrow?.texture.key === AssetKeys.Arrow &&
+      !naidan.heldArrow.visible && !naidan.heldOrange.visible && Phaser.Math.Distance.Between(arrow.x, arrow.y, palm.x, palm.y) < 1,
+      { texture: arrow?.texture.key, held: naidan.heldArrow.visible, orange: naidan.heldOrange.visible,
+        arrow: arrow && [arrow.x, arrow.y], palm: [palm.x, palm.y], elapsed: naidan.attackElapsed });
+    arrow.step(16);
+    check('characters: flying arrow remains aligned to its velocity', Math.abs(Phaser.Math.Angle.Wrap(arrow.rotation - arrow.velocity.angle())) < 1e-6 &&
+      Math.abs(arrow.displayWidth - 36) < 1e-6 && Math.abs(arrow.displayHeight - 9) < 1e-6,
+      { rotation: arrow.rotation, direction: arrow.velocity.angle(), width: arrow.displayWidth, height: arrow.displayHeight });
+    naidan.stepAttack(360);
+    for (const [dx, dy] of [[100, 0], [-100, 0], [0, 100], [0, -100]]) {
+      naidan.aimAt(naidan.x + dx, naidan.y + dy);
+      const center = naidan.getHandPosition();
+      const tip = new Phaser.Math.Vector2();
+      naidan.bowRig.getWorldTransformMatrix().transformPoint(20, 0, tip);
+      const desired = new Phaser.Math.Vector2(dx, dy).normalize();
+      const actual = tip.subtract(center).normalize();
+      check(`characters: 奶蛋 bow aims toward ${dx},${dy}`, actual.dot(desired) > 0.999);
+    }
+    battle.shoot(800, 270);
+    battle.castSkill();
+    const beforeArrows = battle.projectiles.length;
+    naidan.stepAttack(360);
+    check('characters: arrow rain queues behind a basic shot', battle.projectiles.length === beforeArrows + 1 &&
+      naidan.isAttacking && naidan.heldArrow.visible);
+    naidan.stepAttack(216);
+    check('characters: 奶蛋 skill emits the configured arrow fan', battle.projectiles.length === beforeArrows + 1 + PLAYER_CONFIG.skillArrows &&
+      battle.projectiles.slice(-PLAYER_CONFIG.skillArrows).every(projectile => projectile.texture.key === AssetKeys.Arrow));
+    battle.castSkill();
+    check('characters: arrow rain respects the cooldown', battle.projectiles.length === beforeArrows + 1 + PLAYER_CONFIG.skillArrows);
+    const arrowTarget = spawn('grunt', 600, 270);
+    const targetHp = arrowTarget.hp;
+    const hitArrow = new Projectile(battle, 590, 270, PLAYER_CONFIG.baseDamage, AssetKeys.Arrow);
+    hitArrow.launch(0, PLAYER_CONFIG.projectileSpeed);
+    battle.projectiles.push(hitArrow);
+    battle.stepProjectiles(16);
+    check('characters: archery projectile damages enemies through normal combat', arrowTarget.hp < targetHp &&
+      !hitArrow.active && !battle.projectiles.includes(hitArrow));
+    key('Escape');
+    step(15);
+    button(battle.pausePanel.root, '重新开始');
+    check('characters: pause restart retains 奶蛋 and cancels the old shot', battle.player !== naidan && !naidan.isAttacking &&
+      !naidan.heldArrow.visible && battle.player.getData('characterId') === 'naidan');
+    key('Escape');
+    step(15);
+    button(battle.pausePanel.root, '返回主菜单');
+    check('characters: returning to menu retains the chosen portrait', game.scene.isActive('MainMenu') &&
+      menu.characterPreview.texture.key === AssetKeys.Naidan);
+    click(480, 448);
+    step(15);
+    check('characters: 奶蛋 help uses archery instructions', objects(menu.howto).some(item =>
+      typeof item.text === 'string' && item.text.includes('连续射箭') && item.text.includes('箭雨')));
+    key('Escape');
+    button(menu, '人物选择 · 奶蛋');
+    click(336, 237);
+    button(menu.characterSelection, '使用此人物');
+    check('characters: pointer confirmation switches back to 水豚噜噜', state.getSelectedCharacter().id === 'lulu' &&
+      menu.characterPreview.texture.key === AssetKeys.Player);
+    button(menu, '人物选择 · 水豚噜噜');
+    const abandonedSelection = menu.characterSelection;
+    const restartedMenu = start('MainMenu');
+    check('characters: scene shutdown destroys an open selector and unregisters its listener',
+      !abandonedSelection.active && !restartedMenu.characterSelection && !restartedMenu.characterKeys);
     click(480, 448);
     step(15);
     const help = menu.howto;
@@ -483,6 +633,7 @@ export async function runVisualChecks() {
     battle.player.recoil();
     battle.hitSpark(700, 230, true);
     key(' ');
+    step(12);
     check('reduced motion: skill still fires real projectiles', battle.projectiles.length === PLAYER_CONFIG.skillArrows && battle.skillRemaining > 0);
     let quiet = true;
     for (let frame = 0; frame < 12; frame++) {
@@ -586,6 +737,7 @@ export async function runVisualChecks() {
     audio.setMuted(originalAudio.muted);
     audio.setPaused(originalAudio.paused);
     audio.setHidden(originalAudio.hidden);
+    state.selectCharacter(originalCharacter);
     for (const [key, value] of savedStorage) {
       if (value === null) localStorage.removeItem(key);
       else localStorage.setItem(key, value);

@@ -1,6 +1,7 @@
 import type { Difficulty, RunState, RunSummary } from '../types';
 import { TOTAL_WAVES } from '../data/WaveConfig';
 import { DIFFICULTY_CONFIGS } from '../data/DifficultyConfig';
+import { getCharacter, type CharacterConfig, type CharacterId } from '../data/CharacterConfig';
 
 /**
  * 一局游戏的共享运行状态。
@@ -31,6 +32,15 @@ function createInitialRunState(difficulty: Difficulty): RunState {
 }
 
 const runState: RunState = createInitialRunState('normal');
+let selectedCharacter: CharacterId = 'lulu';
+
+export function getSelectedCharacter(): CharacterConfig {
+  return getCharacter(selectedCharacter);
+}
+
+export function selectCharacter(id: CharacterId): void {
+  selectedCharacter = getCharacter(id).id;
+}
 
 /** 读取当前状态；调用方只应把返回值用于展示或计算，不要绕过下面的 mutator 直接改。 */
 export function getRunState(): RunState {
@@ -69,11 +79,11 @@ export function addElapsed(deltaMs: number): void {
 
 /** 基地受伤，血量下限为 0；是否失败由调用方判断。 */
 export function damageBase(amount: number): void {
-  runState.baseHp = Math.max(0, runState.baseHp - amount);
+  runState.baseHp = Math.max(0, Number((runState.baseHp - amount).toFixed(10)));
 }
 
 export function healBase(amount: number): void {
-  runState.baseHp = Math.min(runState.baseMaxHp, runState.baseHp + amount);
+  runState.baseHp = Math.min(runState.baseMaxHp, Number((runState.baseHp + amount).toFixed(10)));
 }
 
 export function setBaseMaxHp(value: number): void {

@@ -251,6 +251,49 @@ describe('G2/G3 pure combat and progression modules', { concurrency: false }, ()
     assert.equal(state.getRunState().baseMaxHp, 100);
   });
 
+  test('Lulu basic damage multiplier stacks with upgrades and critical hits', (t) => {
+    state.addAttackDamageBonus(6);
+    assert.equal(combat.resolveDamage(12, 1.5), 27);
+    assert.equal(combat.resolveDamage(12, 2), 36);
+    assert.equal(combat.resolveDamage(10), 16);
+    withRandom(t, 0, () => {
+      const target = { alive: true, takeDamage: t.mock.fn() };
+      assert.deepEqual(combat.applyDamage(target, 12, 2), { amount: 72, crit: true });
+      assert.deepEqual(target.takeDamage.mock.calls[0].arguments, [72]);
+    });
+  });
+
+  test('Naidan reduces incoming damage by ten percent after defense, including small hits', () => {
+    assert.equal(combat.resolveBaseDamage(6, 0.1), 5.4);
+    state.addBaseDefense(3);
+    assert.equal(combat.resolveBaseDamage(22, 0.1), 17.1);
+    assert.equal(combat.resolveBaseDamage(1, 0.1), 0.9);
+    assert.equal(combat.resolveBaseDamage(22), 19);
+  });
+
+  test('fractional damage and healing keep terminal HP exact', () => {
+    state.damageBase(91);
+    for (let i = 0; i < 10; i++) state.damageBase(0.9);
+    assert.equal(state.getRunState().baseHp, 0);
+    for (let i = 0; i < 10; i++) state.healBase(0.9);
+    assert.equal(state.getRunState().baseHp, 9);
+  });
+
+  test('character selection and restarting retain the matching traits', () => {
+    const original = state.getSelectedCharacter().id;
+    try {
+      state.selectCharacter('naidan');
+      state.resetRun();
+      assert.deepEqual(state.getSelectedCharacter().basicDamageMultiplier, [1, 1]);
+      assert.equal(state.getSelectedCharacter().damageReduction, 0.1);
+      state.selectCharacter('lulu');
+      assert.deepEqual(state.getSelectedCharacter().basicDamageMultiplier, [1.5, 2]);
+      assert.equal(state.getSelectedCharacter().damageReduction, 0);
+    } finally {
+      state.selectCharacter(original);
+    }
+  });
+
   test('base healing adds HP and clamps to the current maximum', () => {
     state.damageBase(70);
     state.healBase(20);

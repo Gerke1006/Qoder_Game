@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { FontKeys, UiKeys } from '../types';
-import { prefersReducedMotion } from './Theme';
+import { creamStyle, prefersReducedMotion } from './Theme';
 
 type FloatTarget = Phaser.GameObjects.BitmapText | Phaser.GameObjects.Container;
 
@@ -49,7 +49,12 @@ export function spawnDamageFloat(scene: Phaser.Scene, x: number, y: number, amou
 }
 
 export function spawnBaseHitFloat(scene: Phaser.Scene, x: number, y: number, amount: number): void {
-  const text = scene.add.bitmapText(0, 0, FontKeys.Hit, `-${amount}`).setOrigin(0.5).setFontSize(32);
+  // 位图字体只有整数符号，小数受伤数值使用支持小数点的文字渲染。
+  const text = Number.isInteger(amount)
+    ? scene.add.bitmapText(0, 0, FontKeys.Hit, `-${amount}`).setOrigin(0.5).setFontSize(32)
+    : scene.add.text(0, 0, `-${amount}`, {
+      ...creamStyle(32, true), color: '#ff8d7e', stroke: '#451c1b', strokeThickness: 4
+    }).setOrigin(0.5);
   const arrow = scene.add.image(0, text.height / 2 + 8, UiKeys.DmgTakenArrow).setDisplaySize(30, 12);
   const group = scene.add.container(x, y, [text, arrow]);
   if (!prefersReducedMotion()) {

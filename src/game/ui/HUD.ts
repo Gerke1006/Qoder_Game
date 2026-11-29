@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { DESIGN_SIZE, TitleKeys, UiKeys, type TitleKey, type RewardOption } from '../types';
-import { getRunState } from '../state/GameState';
+import { getRunState, getSelectedCharacter } from '../state/GameState';
 import { PLAYER_CONFIG } from '../data/PlayerConfig';
 import { TOTAL_WAVES } from '../data/WaveConfig';
 import { formatTime } from '../utils/BestRecord';
@@ -11,7 +11,7 @@ import { createArtHeading, createPlaque, creamStyle, Palette, prefersReducedMoti
 import { rewardIcon } from '../data/RewardConfig';
 
 /**
- * 战斗 HUD：基地血条 / 波次 / 金币 / 用时 / 攻击与射速 / 箭雨冷却 / 静音与暂停。
+ * 战斗 HUD：基地血条 / 波次 / 金币 / 用时 / 攻击与射速 / 角色技能冷却 / 静音与暂停。
  *
  * 只读 GameState 做展示，所有交互通过回调交还 BattleScene；
  * 全部对象挂在一个根容器下，destroy 一次清干净。
@@ -51,6 +51,7 @@ export class HUD {
   private enemiesLeft = 0;
 
   constructor(scene: Phaser.Scene, callbacks: HudCallbacks) {
+    const character = getSelectedCharacter();
     this.root = scene.add.container(0, 0).setDepth(50);
 
     const chrome = scene.add.graphics();
@@ -91,14 +92,16 @@ export class HUD {
 
     const skillX = DESIGN_SIZE.width - 54;
     const skillY = DESIGN_SIZE.height - 54;
-    const skillBase = scene.add.image(0, 0, UiKeys.IconTime).setDisplaySize(SKILL_SIZE - 12, SKILL_SIZE - 12);
+    const skillBase = scene.add.image(0, 0, character.projectile);
+    skillBase.setDisplaySize(SKILL_SIZE - 12, character.attack === 'bow' ? 14 : SKILL_SIZE - 12);
+    if (character.attack === 'bow') skillBase.setAngle(-40);
     this.skillVeil = scene.add
       .image(0, 0, UiKeys.Cooldown)
       .setDisplaySize(SKILL_SIZE, SKILL_SIZE)
       .setAlpha(0)
       .setVisible(false);
     this.skillShade = scene.add.graphics();
-    this.skillLabel = scene.add.text(0, -6, '箭雨', creamStyle(16, true)).setOrigin(0.5);
+    this.skillLabel = scene.add.text(0, -6, character.skillName, creamStyle(13, true)).setOrigin(0.5);
     this.skillCount = scene.add.text(0, 14, '', creamStyle(14, true)).setOrigin(0.5);
     const skillHint = scene.add.text(0, -SKILL_SIZE / 2 - 12, '空格', creamStyle(12)).setOrigin(0.5);
     this.skillRoot = scene.add.container(skillX, skillY, [
@@ -114,7 +117,7 @@ export class HUD {
     this.skillRoot.on(Phaser.Input.Events.POINTER_DOWN, () => callbacks.onSkill());
     this.root.add(this.skillRoot);
 
-    this.root.add(scene.add.text(340, 512, '按住左键射击 · 空格箭雨 · ESC 暂停', creamStyle(12)).setOrigin(0, 0.5));
+    this.root.add(scene.add.text(340, 512, `按住左键${character.attackLabel} · 空格${character.skillName} · ESC 暂停`, creamStyle(12)).setOrigin(0, 0.5));
     for (const [x, label] of [[52, '攻击'], [142, '射速'], [236, '防御']] as const) {
       this.root.add(scene.add.text(x, 487, label, creamStyle(10)).setAlpha(0.8));
     }
@@ -142,7 +145,7 @@ export class HUD {
     const s = getRunState();
     this.hpBar.setRatio(s.baseHp / s.baseMaxHp);
     this.waveBar.setRatio((s.currentWave + 1) / TOTAL_WAVES);
-    this.setText('hp', this.hpText, `基地 ${Math.ceil(s.baseHp)} / ${s.baseMaxHp}`);
+    this.setText('hp', this.hpText, `基地 ${Number(s.baseHp.toFixed(1))} / ${s.baseMaxHp}`);
     const waveLabel = s.currentWave < 0 ? '准备中' : `第 ${s.currentWave + 1} / ${TOTAL_WAVES} 波`;
     this.setText('wave', this.waveText, this.enemiesLeft > 0 ? `${waveLabel} · 余 ${this.enemiesLeft}` : waveLabel);
     this.setText('gold', this.goldText, `${s.gold}`);

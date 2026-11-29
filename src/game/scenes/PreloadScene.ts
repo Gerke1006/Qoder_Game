@@ -11,6 +11,19 @@ interface ImageAsset {
 
 /** Formal art registry for this scene and the first playable slice. */
 const IMAGE_ASSETS: ImageAsset[] = [
+  { key: AssetKeys.Player, file: 'player/capybara-front.png' },
+  { key: AssetKeys.PlayerSide, file: 'player/capybara-side.png' },
+  { key: AssetKeys.PlayerBack, file: 'player/capybara-back.png' },
+  { key: AssetKeys.PlayerBody, file: 'player/capybara-body-front.png' },
+  { key: AssetKeys.PlayerBodySide, file: 'player/capybara-body-side.png' },
+  { key: AssetKeys.PlayerBodyBack, file: 'player/capybara-body-back.png' },
+  { key: AssetKeys.PlayerArm, file: 'player/capybara-arm.png' },
+  { key: AssetKeys.Naidan, file: 'player/naidan-front.png' },
+  { key: AssetKeys.NaidanBody, file: 'player/naidan-body-front.png' },
+  { key: AssetKeys.NaidanBodySide, file: 'player/naidan-body-side.png' },
+  { key: AssetKeys.NaidanBodyBack, file: 'player/naidan-body-back.png' },
+  { key: AssetKeys.NaidanArm, file: 'player/naidan-arm.png' },
+  { key: AssetKeys.Projectile, file: 'player/orange.png' },
   { key: AssetKeys.PreloadBarTrack, file: 'preload/bar-track.png' },
   { key: AssetKeys.PreloadBarFill, file: 'preload/bar-fill.png' },
   { key: AssetKeys.PreloadBarFrame, file: 'preload/bar-frame.png' },

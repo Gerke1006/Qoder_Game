@@ -4,9 +4,8 @@ import { AssetKeys } from '../types';
 /**
  * 世界纹理生成器。
  *
- * 交付美术只覆盖 UI（面板 / 进度条 / 图标 / 卡框 / 飘字），
- * 战场上的角色、弹体、粒子与背景仍由代码绘制，保持零外部素材依赖。
- * 全部纹理在 PreloadScene 一次性生成，之后场景只引用 key。
+ * 为敌人、弹体、粒子和背景生成纹理，并为主角提供资源加载失败时的备用形象。
+ * 保留预加载成功的角色贴图，之后场景只引用 key。
  */
 
 function mulberry32(seed: number): () => number {
@@ -22,6 +21,7 @@ function mulberry32(seed: number): () => number {
 type Draw = (g: Phaser.GameObjects.Graphics) => void;
 
 function bake(scene: Phaser.Scene, key: string, w: number, h: number, draw: Draw): void {
+  if (scene.textures.exists(key)) return;
   const g = scene.make.graphics({ x: 0, y: 0 }, false);
   draw(g);
   g.generateTexture(key, w, h);
@@ -81,31 +81,33 @@ export function createWorldTextures(scene: Phaser.Scene): void {
     }
   });
 
-  bake(scene, AssetKeys.Player, 72, 72, (g) => {
-    g.fillStyle(0x1d1410, 0.35);
-    g.fillEllipse(36, 64, 40, 12);
-    g.fillStyle(0x2f5a28, 1);
-    g.fillEllipse(32, 44, 34, 40);
-    g.fillStyle(0x3f7a34, 1);
-    g.fillEllipse(32, 42, 28, 34);
-    g.fillStyle(0x7a4a2b, 1);
-    g.fillRect(20, 40, 24, 6);
-    g.fillStyle(0xf0c9a0, 1);
-    g.fillCircle(34, 24, 11);
-    g.fillStyle(0x2f5a28, 1);
-    g.fillEllipse(32, 18, 26, 16);
-    g.fillStyle(0x1d1410, 1);
-    g.fillCircle(38, 24, 2);
-    g.lineStyle(4, 0xd9a441, 1);
+  bake(scene, AssetKeys.Player, 88, 110, (g) => {
+    g.fillStyle(0xffd66d, 1);
+    g.fillRoundedRect(23, 69, 42, 29, 12);
+    g.fillRoundedRect(25, 93, 16, 13, 5);
+    g.fillRoundedRect(47, 93, 16, 13, 5);
+    g.fillStyle(0xf58c35, 1);
+    g.fillRoundedRect(21, 82, 46, 18, 6);
+    g.fillStyle(0xffd66d, 1);
+    g.fillCircle(16, 32, 7);
+    g.fillCircle(72, 32, 7);
+    g.fillEllipse(44, 48, 67, 59);
+    g.fillStyle(0xffa044, 1);
+    g.fillEllipse(44, 58, 55, 33);
+    g.fillStyle(0xffffff, 1);
+    g.fillEllipse(30, 40, 11, 13);
+    g.fillEllipse(58, 40, 11, 13);
+    g.fillStyle(0x17212b, 1);
+    g.fillEllipse(31, 41, 7, 9);
+    g.fillEllipse(57, 41, 7, 9);
+    g.lineStyle(1.5, 0x6d3b20, 1);
     g.beginPath();
-    g.arc(48, 36, 18, -0.42 * Math.PI, 0.42 * Math.PI);
+    g.arc(44, 61, 7, 0.15 * Math.PI, 0.85 * Math.PI);
     g.strokePath();
-    g.lineStyle(2, 0xf3e2c0, 1);
-    g.lineBetween(48 + 18 * Math.cos(-0.42 * Math.PI), 36 + 18 * Math.sin(-0.42 * Math.PI), 48 + 18 * Math.cos(0.42 * Math.PI), 36 + 18 * Math.sin(0.42 * Math.PI));
-    g.fillStyle(0x7a4a2b, 1);
-    g.fillRect(14, 30, 8, 20);
-    g.fillStyle(0xd9a441, 1);
-    g.fillTriangle(14, 30, 22, 30, 18, 22);
+    g.fillStyle(0xffa02f, 1);
+    g.fillRoundedRect(33, 11, 22, 14, 6);
+    g.fillStyle(0x63843c, 1);
+    g.fillEllipse(49, 9, 8, 12);
   });
 
   bake(scene, AssetKeys.EnemyGrunt, 48, 48, (g) => slime(g, 48, 0x6fae4e, 0x3c6b2a, false));
@@ -127,14 +129,33 @@ export function createWorldTextures(scene: Phaser.Scene): void {
     g.fillCircle(56, 26, 3);
   });
 
-  bake(scene, AssetKeys.Projectile, 30, 12, (g) => {
-    g.fillStyle(0xd9a441, 1);
-    g.fillRect(6, 5, 18, 2);
-    g.fillStyle(0xf6e7c8, 1);
-    g.fillTriangle(24, 2, 24, 10, 30, 6);
-    g.fillStyle(0x6fae4e, 1);
-    g.fillTriangle(6, 6, 0, 1, 4, 6);
-    g.fillTriangle(6, 6, 0, 11, 4, 6);
+  for (const key of [AssetKeys.PlayerBody, AssetKeys.PlayerBodySide, AssetKeys.PlayerBodyBack]) {
+    if (scene.textures.exists(key)) continue;
+    const canvas = scene.textures.createCanvas(key, 88, 110);
+    if (canvas) {
+      canvas.getContext().drawImage(scene.textures.get(AssetKeys.Player).getSourceImage() as HTMLImageElement, 0, 0, 88, 110);
+      canvas.refresh();
+    }
+  }
+  bake(scene, AssetKeys.PlayerArm, 144, 76, (g) => {
+    g.fillStyle(0xffd66d, 1);
+    g.fillRoundedRect(8, 10, 128, 56, 28);
+  });
+  bake(scene, AssetKeys.Projectile, 32, 32, (g) => {
+    g.fillStyle(0xf48b27, 1);
+    g.fillEllipse(16, 19, 26, 24);
+    g.fillStyle(0xffb448, 1);
+    g.fillEllipse(13, 16, 17, 15);
+    g.fillStyle(0x6f943e, 1);
+    g.fillEllipse(21, 5, 12, 6);
+  });
+  bake(scene, AssetKeys.Arrow, 96, 24, (g) => {
+    g.lineStyle(6, 0x49301b).lineBetween(12, 12, 76, 12);
+    g.lineStyle(3, 0xe1ba77).lineBetween(12, 11, 76, 11);
+    g.fillStyle(0xe8eee8).fillTriangle(73, 2, 94, 12, 73, 22);
+    g.fillStyle(0x879c91).fillTriangle(73, 12, 94, 12, 73, 22);
+    g.fillStyle(0x679f53).fillTriangle(4, 1, 24, 10, 11, 10);
+    g.fillStyle(0x4b7c3c).fillTriangle(4, 23, 24, 14, 11, 14);
   });
 
   bake(scene, AssetKeys.CardFill, 64, 64, (g) => {

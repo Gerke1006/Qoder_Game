@@ -1,7 +1,8 @@
 import * as Phaser from 'phaser';
 import { AssetKeys, DESIGN_SIZE, SceneKeys, TitleKeys, UiKeys, type Difficulty } from '../types';
 import { DIFFICULTY_CONFIGS, DIFFICULTY_ORDER } from '../data/DifficultyConfig';
-import { getRunState, resetRun, setDifficulty, setPhase } from '../state/GameState';
+import { CHARACTERS, type CharacterId } from '../data/CharacterConfig';
+import { getRunState, getSelectedCharacter, resetRun, selectCharacter, setDifficulty, setPhase } from '../state/GameState';
 import { audio } from '../systems/AudioSystem';
 import { loadBest, formatTime } from '../utils/BestRecord';
 import { createForestBackground } from '../ui/ForestBackground';
@@ -19,6 +20,12 @@ export class MainMenuScene extends Phaser.Scene {
   private howto: Phaser.GameObjects.Container | null = null;
   private howtoKeys: ((event: KeyboardEvent) => void) | null = null;
   private menuKeys: ((event: KeyboardEvent) => void) | null = null;
+  private characterButton!: ArtButton;
+  private characterPreview!: Phaser.GameObjects.Image;
+  private characterSelection: Phaser.GameObjects.Container | null = null;
+  private characterKeys: ((event: KeyboardEvent) => void) | null = null;
+  private characterCards = new Map<CharacterId, Phaser.GameObjects.Rectangle>();
+  private pendingCharacter: CharacterId = 'lulu';
 
   constructor() {
     super(SceneKeys.MainMenu);
@@ -79,9 +86,11 @@ export class MainMenuScene extends Phaser.Scene {
 
     this.muteButton = createTopButton(this, 878, 30, '', () => this.toggleMute(), 132);
     this.syncMute();
+    this.characterButton = createTopButton(this, 154, 30, '', () => this.showCharacters(), 276);
+    this.syncCharacter();
 
     this.menuKeys = (event: KeyboardEvent): void => {
-      if (this.howto || event.repeat) return;
+      if (this.howto || this.characterSelection || event.repeat) return;
       if (event.key === 'Enter') this.startRun();
       if (event.key === '1') this.selectDifficulty('easy');
       if (event.key === '2') this.selectDifficulty('normal');
@@ -92,12 +101,13 @@ export class MainMenuScene extends Phaser.Scene {
 
   private drawDiorama(): void {
     const castle = this.add.image(118, 424, UiKeys.IconBase).setDisplaySize(150, 169).setDepth(6);
-    const archer = this.add.image(226, 452, AssetKeys.Player).setDepth(6);
+    const player = this.add.image(226, 452, getSelectedCharacter().portrait).setDisplaySize(96, 120).setDepth(6);
+    this.characterPreview = player;
     const slimeA = this.add.image(836, 440, AssetKeys.EnemyGrunt).setDisplaySize(52, 52).setDepth(6);
     const slimeB = this.add.image(892, 474, AssetKeys.EnemyRunner).setDisplaySize(40, 40).setDepth(6);
     if (!prefersReducedMotion()) {
       this.tweens.add({ targets: castle, y: 420, duration: 2400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-      this.tweens.add({ targets: archer, y: 448, duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      this.tweens.add({ targets: player, y: 448, duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
       this.tweens.add({ targets: slimeA, scaleY: 0.86, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
       this.tweens.add({ targets: slimeB, scaleY: 0.84, duration: 520, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     }
@@ -115,6 +125,7 @@ export class MainMenuScene extends Phaser.Scene {
   }
 
   private startRun(): void {
+    if (this.howto || this.characterSelection) return;
     resetRun(getRunState().difficulty);
     setPhase('battle');
     this.scene.start(SceneKeys.Battle);
@@ -129,8 +140,76 @@ export class MainMenuScene extends Phaser.Scene {
     this.muteButton.setLabel(audio.isMuted() ? '♪ 声音关' : '♪ 声音开');
   }
 
+  private syncCharacter(): void {
+    const character = getSelectedCharacter();
+    this.characterButton.setLabel(`人物选择 · ${character.name}`);
+    this.characterPreview.setTexture(character.portrait).setDisplaySize(96, 120);
+  }
+
+  private showCharacters(): void {
+    if (this.characterSelection || this.howto) return;
+    this.pendingCharacter = getSelectedCharacter().id;
+    const root = this.add.container(0, 0).setDepth(80).setName('character-selection');
+    this.characterSelection = root;
+    const scrim = this.add.rectangle(480, 270, 960, 540, 0x0c1206, 0.78).setInteractive();
+    const panel = createPanel(this, 480, 270, 720, 456);
+    const title = this.add.text(480, 100, '选择人物', inkStyle(28, true)).setOrigin(0.5);
+    root.add([scrim, panel, title]);
+    CHARACTERS.forEach((character, index) => {
+      const x = 336 + index * 288;
+      const card = this.add.rectangle(x, 251, 228, 236, 0xead8ae, 0.55)
+        .setName(`character-${character.id}`)
+        .setInteractive({ useHandCursor: true });
+      card.on(Phaser.Input.Events.POINTER_DOWN, () => this.previewCharacter(character.id));
+      const portrait = this.add.image(x, 224, character.portrait).setDisplaySize(136, 170);
+      const name = this.add.text(x, 322, character.name, inkStyle(21, true)).setOrigin(0.5);
+      const trait = this.add.text(x, 350, character.traitDescription, inkStyle(13)).setOrigin(0.5);
+      this.characterCards.set(character.id, card);
+      root.add([card, portrait, name, trait]);
+    });
+    const cancel = createArtButton(this, 354, 426, '返回', () => this.hideCharacters(), { width: 180, height: 44, fontSize: 17 });
+    const confirm = createArtButton(this, 606, 426, '使用此人物', () => this.confirmCharacter(), { width: 216, height: 44, fontSize: 18 });
+    const hint = this.add.text(480, 386, '← → / 1、2 选择   Enter 确认   ESC 返回', inkStyle(12)).setOrigin(0.5);
+    root.add([cancel.container, confirm.container, hint]);
+    this.previewCharacter(this.pendingCharacter, true);
+    this.characterKeys = (event: KeyboardEvent): void => {
+      if (event.repeat) return;
+      if (event.key === 'Escape') this.hideCharacters();
+      if (event.key === 'Enter') this.confirmCharacter();
+      if (event.key === '1' || event.key === 'ArrowLeft') this.previewCharacter('lulu');
+      if (event.key === '2' || event.key === 'ArrowRight') this.previewCharacter('naidan');
+    };
+    window.addEventListener('keydown', this.characterKeys);
+  }
+
+  private previewCharacter(id: CharacterId, silent = false): void {
+    this.pendingCharacter = id;
+    for (const [key, card] of this.characterCards) {
+      const selected = key === id;
+      card.setFillStyle(selected ? 0xf8ecd2 : 0xead8ae, selected ? 0.95 : 0.55);
+      card.setStrokeStyle(selected ? 4 : 1, selected ? 0x9c692c : 0xbba477);
+    }
+    if (!silent) audio.play('click');
+  }
+
+  private confirmCharacter(): void {
+    selectCharacter(this.pendingCharacter);
+    this.syncCharacter();
+    this.hideCharacters();
+  }
+
+  private hideCharacters(): void {
+    if (this.characterKeys) {
+      window.removeEventListener('keydown', this.characterKeys);
+      this.characterKeys = null;
+    }
+    this.characterSelection?.destroy();
+    this.characterSelection = null;
+    this.characterCards.clear();
+  }
+
   private showHowto(): void {
-    if (this.howto) {
+    if (this.howto || this.characterSelection) {
       return;
     }
     const root = this.add.container(0, 0).setDepth(80);
@@ -140,9 +219,10 @@ export class MainMenuScene extends Phaser.Scene {
       .setInteractive();
     const panel = createPanel(this, DESIGN_SIZE.width / 2, 272, 680, 400);
     const title = createArtHeading(this, DESIGN_SIZE.width / 2, 128, TitleKeys.Help, 250, 62);
+    const character = getSelectedCharacter();
     const lines = [
-      '按住鼠标左键：朝准星连续射击，暴击双倍伤害',
-      '空格 / 右下角按钮：箭雨扇形攻击，冷却 8 秒',
+      `按住鼠标左键：朝准星连续${character.attackLabel}，暴击双倍伤害`,
+      `空格 / 右下角按钮：${character.skillName}扇形攻击，冷却 8 秒`,
       '敌人触城扣基地血；血量耗尽则守卫失败',
       '防御减伤；生命上限强化提高上限并恢复等量生命',
       '波后 1 / 2 / 3 三选一强化；ESC 或点击空白跳过奖励',
@@ -186,6 +266,7 @@ export class MainMenuScene extends Phaser.Scene {
   }
 
   private cleanUp(): void {
+    this.hideCharacters();
     this.hideHowto();
     if (this.menuKeys) {
       window.removeEventListener('keydown', this.menuKeys);
