@@ -1,0 +1,5987 @@
+{
+  "mode": "polar",
+  "difficulty": "normal",
+  "startedAt": "2026-11-29T07:34:37.800Z",
+  "pass": true,
+  "errors": [],
+  "resources": [
+    {
+      "url": "http://127.0.0.1:57170/",
+      "status": 200,
+      "mimeType": "text/html"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/main.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/styles/main.css",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/systems/AudioSystem.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/config/gameConfig.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/@vite/client",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/types/index.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/scenes/PreloadScene.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/scenes/BootScene.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/scenes/DifficultyScene.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/scenes/MainMenuScene.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/scenes/RunLoadingScene.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/scenes/ResultScene.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/scenes/BattleScene.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/node_modules/vite/dist/client/env.mjs",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/utils/assetUrl.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/data/DifficultyConfig.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/utils/GeneratedTextures.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/ui/LoadingBar.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/state/GameState.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/data/CharacterConfig.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/data/MapConfig.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/utils/BestRecord.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/ui/Theme.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/ui/HelpPanel.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/ui/UpgradePanel.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/ui/Button.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/data/EnemyConfig.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/data/PlayerConfig.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/data/PickupConfig.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/data/WaveConfig.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/systems/CombatSystem.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/systems/WaveSystem.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/systems/PickupSystem.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/systems/RewardSystem.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/systems/UpgradeSystem.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/systems/EnvironmentSystem.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/entities/Player.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/entities/Boss.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/entities/Enemy.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/entities/Projectile.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/entities/Pickup.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/ui/PausePanel.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/ui/RewardPanel.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/ui/HUD.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/utils/Geometry.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/ui/MapRenderer.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/data/RewardConfig.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/ui/FloatingText.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/ui/Bar.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/src/game/utils/MapTextures.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/node_modules/.vite/deps/phaser.js?v=b7c1c510",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAABAQMAAADD8p2OAAAAA1BMVEX/AP804Oa6AAAACklEQVQI12NgAAAAAgAB4iG8MwAAAABJRU5ErkJggg==",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgAQMAAABJtOi3AAAAA1BMVEX///+nxBvIAAAAAXRSTlMAQObYZgAAABVJREFUeF7NwIEAAAAAgKD9qdeocAMAoAABm3DkcAAAAABJRU5ErkJggg==",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAJ9JREFUeNq01ssOwyAMRFG46v//Mt1ESmgh+DFmE2GPOBARKb2NVjo+17PXLD8a1+pl5+A+wSgFygymWYHBb0FtsKhJDdZlncG2IzJ4ayoMDv20wTmSMzClEgbWYNTAkQ0Z+OJ+A/eWnAaR9+oxCF4Os0H8htsMUp+pwcgBBiMNnAwF8GqIgL2hAzaGFFgZauDPKABmowZ4GL369/0rwACp2yA/ttmvsQAAAABJRU5ErkJggg==",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAABdJREFUeNpi/P//PwMMMDEgAdwcgAADAJZuAwXJYZOzAAAAAElFTkSuQmCC",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAABAQMAAADD8p2OAAAAA1BMVEX//wCKxvRFAAAACklEQVQI12NgAAAAAgAB4iG8MwAAAABJRU5ErkJggg==",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/player/capybara-front.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/player/capybara-back.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/player/capybara-side.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/player/capybara-body-front.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/player/capybara-body-side.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/player/capybara-body-back.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/player/capybara-arm.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/player/naidan-front.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/5b8c341d-ccf4-4c89-9b00-98e17333d6f7",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/player/naidan-body-front.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/b3e7f4b1-f107-4f90-aef9-440b74d5ee16",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/4757c4cc-a6c5-4923-af5c-1a7daf7a5526",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/183ab620-3d08-4e1e-abaa-297a80c22938",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/fa19fb09-2524-40b5-943f-a15143c67bf0",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/62cd9bbf-b5a2-493d-88c0-a5b642e6a45d",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/25183970-4e3b-459c-bb74-e65a11472349",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/bc6c4fef-bb90-4db4-9aaa-e948ff74d90f",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/85937d65-b207-4cf4-a5fd-85640046e4e4",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/player/naidan-body-side.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/player/naidan-arm.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/player/orange.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/preload/bar-track.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/player/naidan-body-back.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/75c1f348-37c1-4e0e-8b51-3c5d32919a39",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/preload/bar-fill.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/preload/bar-frame.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/preload/loading-icon.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/cover-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/difficulty-easy-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/difficulty-normal-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/difficulty-hard-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/titles/start-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/titles/difficulty-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/022682e4-4cdc-465a-81c2-ed816d789157",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/c1d4234a-0ae6-4d04-904d-cffaf0494237",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/fc833a41-6cab-40b4-8483-5530d582b681",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/020ac2ef-1971-4b2d-a0f6-d9c565714b88",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/8bfdb099-22e6-4668-9f27-ed6fd2c73c2b",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/7565cd02-70ae-4a4f-8ee5-5eebba22ca5f",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/a0b90246-ac6d-4a06-b474-da9892327df2",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/2e4a5d3e-e02d-4230-88f8-60ac7021050d",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/titles/easy-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/f96bf639-2b5f-4759-85d8-649fd9d2d9c0",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/3a7091de-31a5-4307-bdd5-419dfc00e355",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/03d0a606-1295-40c5-8162-5e499a5f4fa4",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/584ff2f8-2e9a-4aae-9f37-d8d7d0dec3f5",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/a56ba861-064a-40b2-9b6d-fc7ae1e6eeef",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/f4459c4b-9bb6-4544-bbee-048606434df6",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/titles/normal-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/titles/hard-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/titles/forest-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/titles/volcano-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/titles/polar-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/panel-large.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/dbb7d56c-4b0f-4eeb-b71b-bc5aba597be4",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/panel-small.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/bar-trough.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/bar-frame.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/bar-fill.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/icon-gold.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/icon-heart.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/icon-damage.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/icon-speed.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/icon-time.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/3d547216-b40b-4b33-9315-060a6487f6a0",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/98c898a4-6cbd-4310-af7a-0b7e0345243d",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/cc4c8f23-404f-4a96-a456-76483d604048",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/2f5e1cc5-ce94-4547-bef4-98415552aea2",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/9d87599c-db7a-4b32-a288-bb4c4e3418a8",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/86340b02-7ec5-43f4-9b11-7199f8dff691",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/7e9b7659-d50e-4453-ba49-fa1f6cfa67d0",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/b068224d-4ca2-4e0e-8a95-ace5e1d4ea8f",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/6cee4f55-1bb3-48e4-aacf-8f6f0532bb59",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/69857d70-b2b5-4614-88ee-10bdf2d447d3",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/df5ef4d3-ff6f-41f8-8225-30219c5e5425",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/e3f2739d-a240-4bad-ab3e-39a008a8ffda",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/91421155-abea-460c-9e52-addadad23433",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/b3bc129b-a3f6-4a67-9f59-1dd25a9d2615",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/preload/loading-icon.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/icon-wave.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/frame-common.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/frame-rare.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/frame-epic.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/ui-cooldown.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/icon_defense.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/dmg_crit_burst.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/dmg_taken_arrow.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/titles/game-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/titles/victory-v2.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/titles/reward-v2.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/titles/defeat-v2.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/titles/pause-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/titles/help-v2.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/titles/upgrade-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/titles/boss-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/titles/record-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/dmg-normal.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/a476c827-2c3e-4c57-ada7-ed8dbfc9f19e",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/df77741d-acbd-4a99-93cb-3f516de7bf03",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/40e0ba6e-53b8-4450-9892-10d05b4903c8",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/ad005fb7-fe79-4113-8551-22ee51ac4fdd",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/27bdbaca-da18-423f-9cdf-ffbdd1ed0792",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/3cc12cb1-c47d-4514-b3b1-4f31adf40122",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/ae6ff33e-24f0-4a12-a695-0e5760143dc7",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/d8f57d20-4a03-48df-ba69-04b659277cfb",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/796bce28-dd7b-4848-beec-875d4d211a30",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/1a5ae7ee-f816-4b0e-b0f6-d8ce20ec9bf3",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/8b5ba335-82b0-4e9d-a4ae-24b2a66b270b",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/7681f007-a34b-48c6-88db-1c0bc6b2b9f9",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/740c4f48-5010-4753-a29a-72d191483a86",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/33998489-828f-4887-8aac-b5e6fde4a2e6",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/14300dad-9ede-448f-bcfe-93b79e3f61c6",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/2c1e09b0-0ea8-49ef-a96e-99c009f47c1f",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/d162a053-40a7-4f4f-bf64-9a2cc2d592a6",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/310540e0-8378-40cd-be0c-c5e67479f1f2",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/fonts/dmg-normal.xml",
+      "status": 200,
+      "mimeType": "text/xml"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/dmg-hit.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/fonts/dmg-crit.xml",
+      "status": 200,
+      "mimeType": "text/xml"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/fonts/dmg-hit.xml",
+      "status": 200,
+      "mimeType": "text/xml"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/ui/dmg-crit.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/7b15282f-b0fc-49eb-88e9-b95dbc231739",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/4a453cbb-6ede-47f1-9d6f-cdb47b18bc95",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/scripts/play-browser.mjs",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/preload/loading-icon.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/maps/polar-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:57170/assets/images/maps/campfire-v1.png",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/a466e0a4-6a8f-4294-a10c-1290c541839f",
+      "status": 200,
+      "mimeType": "image/png"
+    },
+    {
+      "url": "blob:http://127.0.0.1:57170/ee2edb31-cea2-4603-9002-0cab4cb44167",
+      "status": 200,
+      "mimeType": "image/png"
+    }
+  ],
+  "screenshots": [
+    "realtime-polar-1-prepare.png",
+    "realtime-polar-1-survival.png",
+    "realtime-polar-warning.png",
+    "realtime-polar-active.png",
+    "realtime-polar-1-reward.png",
+    "realtime-polar-2-prepare.png",
+    "realtime-polar-2-survival.png",
+    "realtime-polar-2-reward.png",
+    "realtime-polar-3-prepare.png",
+    "realtime-polar-3-survival.png",
+    "realtime-polar-3-reward.png",
+    "realtime-polar-4-prepare.png",
+    "realtime-polar-4-survival.png",
+    "realtime-polar-4-reward.png",
+    "realtime-polar-5-prepare.png",
+    "realtime-polar-5-survival.png",
+    "realtime-polar-5-boss-intro.png",
+    "realtime-polar-5-boss.png",
+    "realtime-polar-5-finished.png",
+    "realtime-polar-result.png"
+  ],
+  "play": {
+    "mapId": "polar",
+    "difficulty": "normal",
+    "automatedKeyboard": true,
+    "accelerated": false,
+    "samples": [
+      {
+        "wallMs": 1,
+        "combatMs": 0,
+        "phase": "prepare",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 0,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          480,
+          282
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 1105,
+        "combatMs": 0,
+        "phase": "prepare",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 0,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          679,
+          296
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 2161,
+        "combatMs": 0,
+        "phase": "prepare",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 0,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          708,
+          352
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 3244,
+        "combatMs": 660.7299999999994,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 0,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          585,
+          393
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 4305,
+        "combatMs": 1715.8499999999979,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 0,
+        "enemies": 1,
+        "projectiles": 1,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          428,
+          393
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 5381,
+        "combatMs": 2794.009999999999,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 1,
+        "enemies": 1,
+        "projectiles": 10,
+        "pickups": 1,
+        "environment": "calm",
+        "position": [
+          294,
+          379
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 6416,
+        "combatMs": 3813.3799999999987,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 2,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 1,
+        "environment": "calm",
+        "position": [
+          208,
+          352
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 7468,
+        "combatMs": 4876.400000000004,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 2,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 1,
+        "environment": "calm",
+        "position": [
+          167,
+          311
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 8509,
+        "combatMs": 5921.390000000013,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 3,
+        "enemies": 1,
+        "projectiles": 1,
+        "pickups": 1,
+        "environment": "calm",
+        "position": [
+          167,
+          266
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 9558,
+        "combatMs": 6975.840000000018,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 3,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 1,
+        "environment": "warning",
+        "position": [
+          180,
+          253
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 10625,
+        "combatMs": 8037.710000000027,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 3,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 1,
+        "environment": "warning",
+        "position": [
+          180,
+          253
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 11694,
+        "combatMs": 9109.129999999992,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 3,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 1,
+        "environment": "warning",
+        "position": [
+          180,
+          253
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 12740,
+        "combatMs": 10157.609999999951,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 3,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 1,
+        "environment": "active",
+        "position": [
+          180,
+          253
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 13783,
+        "combatMs": 11195.889999999901,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 4,
+        "enemies": 2,
+        "projectiles": 1,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          180,
+          253
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 14850,
+        "combatMs": 12266.719999999881,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 4,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          180,
+          253
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 15929,
+        "combatMs": 13339.27999999984,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 5,
+        "enemies": 2,
+        "projectiles": 1,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          180,
+          253
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 16990,
+        "combatMs": 14398.729999999838,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 6,
+        "enemies": 1,
+        "projectiles": 1,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          180,
+          253
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 18045,
+        "combatMs": 15455.679999999811,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 6,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          180,
+          253
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 19106,
+        "combatMs": 16521.059999999805,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 7,
+        "enemies": 1,
+        "projectiles": 2,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          180,
+          253
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 20191,
+        "combatMs": 17605.89999999982,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 8,
+        "enemies": 1,
+        "projectiles": 1,
+        "pickups": 3,
+        "environment": "calm",
+        "position": [
+          180,
+          253
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 21285,
+        "combatMs": 18693.26999999985,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 9,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 4,
+        "environment": "calm",
+        "position": [
+          208,
+          343
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 22366,
+        "combatMs": 19776.23999999985,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 9,
+        "enemies": 1,
+        "projectiles": 1,
+        "pickups": 4,
+        "environment": "calm",
+        "position": [
+          161,
+          316
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 23436,
+        "combatMs": 20848.309999999867,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 9,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 4,
+        "environment": "calm",
+        "position": [
+          176,
+          261
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 24504,
+        "combatMs": 21921.049999999927,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 9,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 4,
+        "environment": "calm",
+        "position": [
+          259,
+          218
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 25575,
+        "combatMs": 22984.109999999986,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 9,
+        "enemies": 3,
+        "projectiles": 1,
+        "pickups": 4,
+        "environment": "calm",
+        "position": [
+          385,
+          191
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 26635,
+        "combatMs": 24041.010000000013,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 10,
+        "enemies": 2,
+        "projectiles": 3,
+        "pickups": 4,
+        "environment": "warning",
+        "position": [
+          462,
+          289
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 27724,
+        "combatMs": 25138.580000000016,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 11,
+        "enemies": 2,
+        "projectiles": 1,
+        "pickups": 5,
+        "environment": "warning",
+        "position": [
+          462,
+          329
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 28808,
+        "combatMs": 26222.820000000014,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 13,
+        "enemies": 0,
+        "projectiles": 2,
+        "pickups": 4,
+        "environment": "warning",
+        "position": [
+          462,
+          329
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 29886,
+        "combatMs": 27298.01000000005,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 13,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 4,
+        "environment": "active",
+        "position": [
+          462,
+          329
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 30962,
+        "combatMs": 28375.460000000086,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 14,
+        "enemies": 0,
+        "projectiles": 2,
+        "pickups": 4,
+        "environment": "active",
+        "position": [
+          462,
+          329
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 32025,
+        "combatMs": 29442.120000000134,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 14,
+        "enemies": 1,
+        "projectiles": 1,
+        "pickups": 4,
+        "environment": "active",
+        "position": [
+          462,
+          329
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 33087,
+        "combatMs": 30498.49000000019,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 15,
+        "enemies": 1,
+        "projectiles": 8,
+        "pickups": 4,
+        "environment": "active",
+        "position": [
+          462,
+          329
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 34154,
+        "combatMs": 31569.36000000024,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 15,
+        "enemies": 1,
+        "projectiles": 2,
+        "pickups": 4,
+        "environment": "active",
+        "position": [
+          462,
+          329
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 35227,
+        "combatMs": 32642.050000000305,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 16,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          462,
+          329
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 36307,
+        "combatMs": 33720.94000000022,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 16,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          462,
+          329
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 37351,
+        "combatMs": 34769.3300000001,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 16,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          462,
+          329
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 38415,
+        "combatMs": 35829.93000000004,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 17,
+        "enemies": 0,
+        "projectiles": 1,
+        "pickups": 2,
+        "environment": "calm",
+        "position": [
+          336,
+          300
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 39467,
+        "combatMs": 36884.44999999992,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 17,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "calm",
+        "position": [
+          267,
+          231
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 40529,
+        "combatMs": 37945.109999999746,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 17,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "calm",
+        "position": [
+          407,
+          190
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 41595,
+        "combatMs": 39011.69999999957,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 17,
+        "enemies": 2,
+        "projectiles": 1,
+        "pickups": 1,
+        "environment": "calm",
+        "position": [
+          547,
+          190
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 42640,
+        "combatMs": 40051.79999999951,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 18,
+        "enemies": 2,
+        "projectiles": 5,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          676,
+          203
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 43657,
+        "combatMs": 41072.47999999945,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 18,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "warning",
+        "position": [
+          755,
+          242
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 44737,
+        "combatMs": 42151.03999999938,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 18,
+        "enemies": 3,
+        "projectiles": 1,
+        "pickups": 0,
+        "environment": "warning",
+        "position": [
+          755,
+          242
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 45819,
+        "combatMs": 43225.21999999934,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 19,
+        "enemies": 2,
+        "projectiles": 1,
+        "pickups": 0,
+        "environment": "warning",
+        "position": [
+          755,
+          242
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 46885,
+        "combatMs": 44302.529999999264,
+        "phase": "survival",
+        "wave": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 19,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "warning",
+        "position": [
+          755,
+          242
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 48056,
+        "combatMs": 45000.00000000021,
+        "phase": "prepare",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 20,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          755,
+          242
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 49125,
+        "combatMs": 45000.00000000021,
+        "phase": "prepare",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 20,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          618,
+          339
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 50191,
+        "combatMs": 45000.00000000021,
+        "phase": "prepare",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 20,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          421,
+          339
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 51276,
+        "combatMs": 45230.110000000204,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 20,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          226,
+          354
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 52347,
+        "combatMs": 46306.31000000011,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 20,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          179,
+          325
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 53420,
+        "combatMs": 47379.010000000046,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 20,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          164,
+          291
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 54507,
+        "combatMs": 48463.93999999994,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 20,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          207,
+          228
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 55574,
+        "combatMs": 49530.54999999987,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 21,
+        "enemies": 2,
+        "projectiles": 1,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          337,
+          200
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 56675,
+        "combatMs": 50628.68999999979,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 22,
+        "enemies": 2,
+        "projectiles": 3,
+        "pickups": 1,
+        "environment": "calm",
+        "position": [
+          479,
+          200
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 57744,
+        "combatMs": 51700.26999999969,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 23,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 1,
+        "environment": "warning",
+        "position": [
+          496,
+          301
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 58811,
+        "combatMs": 52766.89999999959,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 24,
+        "enemies": 0,
+        "projectiles": 2,
+        "pickups": 2,
+        "environment": "warning",
+        "position": [
+          482,
+          335
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 59886,
+        "combatMs": 53845.60999999951,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 24,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "warning",
+        "position": [
+          482,
+          335
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 60958,
+        "combatMs": 54912.35999999938,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 25,
+        "enemies": 1,
+        "projectiles": 2,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          482,
+          335
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 62037,
+        "combatMs": 55988.74999999936,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 26,
+        "enemies": 0,
+        "projectiles": 2,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          482,
+          335
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 63094,
+        "combatMs": 57051.649999999274,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 26,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          482,
+          335
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 64167,
+        "combatMs": 58124.389999999104,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 26,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          482,
+          335
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 65221,
+        "combatMs": 59178.909999998985,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 27,
+        "enemies": 0,
+        "projectiles": 1,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          482,
+          335
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 66300,
+        "combatMs": 60257.68999999884,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 27,
+        "enemies": 1,
+        "projectiles": 1,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          482,
+          335
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 67348,
+        "combatMs": 61306.129999998695,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 28,
+        "enemies": 1,
+        "projectiles": 2,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          482,
+          335
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 68395,
+        "combatMs": 62354.55999999858,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 28,
+        "enemies": 1,
+        "projectiles": 2,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          482,
+          335
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 69463,
+        "combatMs": 63421.30999999842,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 29,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 4,
+        "environment": "calm",
+        "position": [
+          355,
+          265
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 70526,
+        "combatMs": 64481.829999998285,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 30,
+        "enemies": 1,
+        "projectiles": 4,
+        "pickups": 4,
+        "environment": "calm",
+        "position": [
+          333,
+          196
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 71591,
+        "combatMs": 65548.46999999817,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 30,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "calm",
+        "position": [
+          491,
+          196
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 72644,
+        "combatMs": 66603.01999999817,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 30,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "calm",
+        "position": [
+          628,
+          196
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 73729,
+        "combatMs": 67687.81999999828,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 31,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "calm",
+        "position": [
+          737,
+          226
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 74808,
+        "combatMs": 68763.07999999827,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 31,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "warning",
+        "position": [
+          786,
+          254
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 75885,
+        "combatMs": 69839.47999999828,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 31,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 1,
+        "environment": "warning",
+        "position": [
+          786,
+          254
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 76975,
+        "combatMs": 70929.02999999831,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 32,
+        "enemies": 3,
+        "projectiles": 1,
+        "pickups": 2,
+        "environment": "warning",
+        "position": [
+          786,
+          254
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 78053,
+        "combatMs": 72009.02999999844,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 33,
+        "enemies": 2,
+        "projectiles": 3,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          786,
+          254
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 79103,
+        "combatMs": 73063.54999999842,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 33,
+        "enemies": 3,
+        "projectiles": 1,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          786,
+          254
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 80158,
+        "combatMs": 74118.03999999833,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 34,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          786,
+          254
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 81224,
+        "combatMs": 75178.71999999836,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 34,
+        "enemies": 3,
+        "projectiles": 1,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          786,
+          254
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 82283,
+        "combatMs": 76232.86999999838,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 36,
+        "enemies": 2,
+        "projectiles": 1,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          786,
+          254
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 83327,
+        "combatMs": 77282.95999999836,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 37,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          786,
+          254
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 84395,
+        "combatMs": 78354.4199999983,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 37,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          786,
+          254
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 85482,
+        "combatMs": 79439.2399999983,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 37,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          786,
+          254
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 86534,
+        "combatMs": 80493.73999999824,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 37,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "calm",
+        "position": [
+          708,
+          254
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 87583,
+        "combatMs": 81542.25999999815,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 38,
+        "enemies": 2,
+        "projectiles": 15,
+        "pickups": 2,
+        "environment": "calm",
+        "position": [
+          633,
+          200
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 88658,
+        "combatMs": 82614.97999999818,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 39,
+        "enemies": 2,
+        "projectiles": 1,
+        "pickups": 2,
+        "environment": "calm",
+        "position": [
+          740,
+          227
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 89731,
+        "combatMs": 83687.62999999816,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 40,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "calm",
+        "position": [
+          789,
+          256
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 90792,
+        "combatMs": 84748.24999999811,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 40,
+        "enemies": 2,
+        "projectiles": 1,
+        "pickups": 2,
+        "environment": "calm",
+        "position": [
+          803,
+          311
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 91847,
+        "combatMs": 85802.78999999815,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 41,
+        "enemies": 2,
+        "projectiles": 2,
+        "pickups": 2,
+        "environment": "calm",
+        "position": [
+          743,
+          352
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 92908,
+        "combatMs": 86869.39999999816,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 42,
+        "enemies": 1,
+        "projectiles": 1,
+        "pickups": 1,
+        "environment": "warning",
+        "position": [
+          765,
+          252
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 93976,
+        "combatMs": 87930.10999999812,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 43,
+        "enemies": 0,
+        "projectiles": 2,
+        "pickups": 2,
+        "environment": "warning",
+        "position": [
+          765,
+          252
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 95035,
+        "combatMs": 88996.72999999808,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 43,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "warning",
+        "position": [
+          765,
+          252
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 96102,
+        "combatMs": 90058.46999999808,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 43,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          765,
+          252
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 97189,
+        "combatMs": 91148.13999999806,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 43,
+        "enemies": 2,
+        "projectiles": 2,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          765,
+          252
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 98248,
+        "combatMs": 92208.73999999811,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 44,
+        "enemies": 1,
+        "projectiles": 3,
+        "pickups": 1,
+        "environment": "active",
+        "position": [
+          765,
+          252
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 99326,
+        "combatMs": 93280.46999999798,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 45,
+        "enemies": 1,
+        "projectiles": 2,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          765,
+          252
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 100400,
+        "combatMs": 94355.38999999802,
+        "phase": "survival",
+        "wave": 2,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 45,
+        "enemies": 1,
+        "projectiles": 2,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          765,
+          252
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 101464,
+        "combatMs": 95000.00000000019,
+        "phase": "prepare",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 46,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          725,
+          252
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 102508,
+        "combatMs": 95000.00000000019,
+        "phase": "prepare",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 46,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          626,
+          212
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 103544,
+        "combatMs": 95000.00000000019,
+        "phase": "prepare",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 46,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          735,
+          225
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 104617,
+        "combatMs": 95472.6500000002,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 46,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          784,
+          254
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 105647,
+        "combatMs": 96502.95000000011,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 47,
+        "enemies": 1,
+        "projectiles": 2,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          797,
+          305
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 106693,
+        "combatMs": 97545.34999999992,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 47,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          742,
+          361
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 107729,
+        "combatMs": 98581.66999999987,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 47,
+        "enemies": 2,
+        "projectiles": 1,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          618,
+          388
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 108764,
+        "combatMs": 99618.06999999983,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 49,
+        "enemies": 1,
+        "projectiles": 15,
+        "pickups": 1,
+        "environment": "calm",
+        "position": [
+          484,
+          388
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 109815,
+        "combatMs": 100666.67999999973,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 50,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 1,
+        "environment": "calm",
+        "position": [
+          328,
+          388
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 110859,
+        "combatMs": 101708.9999999997,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 50,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 1,
+        "environment": "warning",
+        "position": [
+          404,
+          388
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 111928,
+        "combatMs": 102774.58999999976,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 50,
+        "enemies": 2,
+        "projectiles": 2,
+        "pickups": 1,
+        "environment": "warning",
+        "position": [
+          453,
+          359
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 112987,
+        "combatMs": 103836.17999999975,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 52,
+        "enemies": 0,
+        "projectiles": 3,
+        "pickups": 1,
+        "environment": "warning",
+        "position": [
+          453,
+          359
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 114045,
+        "combatMs": 104899.48999999979,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 52,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 1,
+        "environment": "active",
+        "position": [
+          453,
+          359
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 115083,
+        "combatMs": 105935.77999999974,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 53,
+        "enemies": 0,
+        "projectiles": 2,
+        "pickups": 1,
+        "environment": "active",
+        "position": [
+          453,
+          359
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 116111,
+        "combatMs": 106966.08999999976,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 53,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 1,
+        "environment": "active",
+        "position": [
+          453,
+          359
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 117157,
+        "combatMs": 108012.97999999976,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 54,
+        "enemies": 1,
+        "projectiles": 1,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          453,
+          359
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 118202,
+        "combatMs": 109053.34999999976,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 54,
+        "enemies": 1,
+        "projectiles": 1,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          453,
+          359
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 119272,
+        "combatMs": 110126.13999999974,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 55,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          453,
+          359
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 120356,
+        "combatMs": 111210.84999999974,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 55,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          453,
+          359
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 121435,
+        "combatMs": 112289.66999999978,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 55,
+        "enemies": 2,
+        "projectiles": 1,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          453,
+          359
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 122503,
+        "combatMs": 113356.32999999973,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 56,
+        "enemies": 2,
+        "projectiles": 1,
+        "pickups": 3,
+        "environment": "calm",
+        "position": [
+          585,
+          373
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 123568,
+        "combatMs": 114422.9899999996,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 56,
+        "enemies": 2,
+        "projectiles": 2,
+        "pickups": 2,
+        "environment": "calm",
+        "position": [
+          473,
+          387
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 124641,
+        "combatMs": 115492.41999999956,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 58,
+        "enemies": 1,
+        "projectiles": 6,
+        "pickups": 3,
+        "environment": "calm",
+        "position": [
+          333,
+          387
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 125721,
+        "combatMs": 116566.83999999957,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 59,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "calm",
+        "position": [
+          227,
+          358
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 126795,
+        "combatMs": 117644.8199999996,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 60,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "calm",
+        "position": [
+          167,
+          318
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 127859,
+        "combatMs": 118705.99999999953,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 60,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "warning",
+        "position": [
+          168,
+          270
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 128929,
+        "combatMs": 119777.00999999946,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 60,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "warning",
+        "position": [
+          168,
+          251
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 130019,
+        "combatMs": 120868.25999999946,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 60,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "warning",
+        "position": [
+          168,
+          251
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 131102,
+        "combatMs": 121947.74999999935,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 61,
+        "enemies": 2,
+        "projectiles": 2,
+        "pickups": 3,
+        "environment": "warning",
+        "position": [
+          168,
+          251
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 132198,
+        "combatMs": 123039.86999999941,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 62,
+        "enemies": 2,
+        "projectiles": 2,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          168,
+          251
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 133273,
+        "combatMs": 124120.64999999951,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 64,
+        "enemies": 1,
+        "projectiles": 3,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          168,
+          251
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 134340,
+        "combatMs": 125188.42999999947,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 64,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          168,
+          251
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 135393,
+        "combatMs": 126240.24999999953,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 65,
+        "enemies": 2,
+        "projectiles": 1,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          168,
+          251
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 136455,
+        "combatMs": 127300.89999999948,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 65,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          168,
+          251
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 137541,
+        "combatMs": 128386.74999999952,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 65,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          168,
+          251
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 138628,
+        "combatMs": 129469.89999999962,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 65,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          168,
+          251
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 139713,
+        "combatMs": 130552.2799999997,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 67,
+        "enemies": 2,
+        "projectiles": 3,
+        "pickups": 5,
+        "environment": "calm",
+        "position": [
+          238,
+          321
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 140795,
+        "combatMs": 131639.70999999953,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 68,
+        "enemies": 2,
+        "projectiles": 6,
+        "pickups": 5,
+        "environment": "calm",
+        "position": [
+          227,
+          349
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 141890,
+        "combatMs": 132729.15999999933,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 69,
+        "enemies": 2,
+        "projectiles": 1,
+        "pickups": 5,
+        "environment": "calm",
+        "position": [
+          178,
+          321
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 142966,
+        "combatMs": 133819.46999999927,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 69,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 5,
+        "environment": "calm",
+        "position": [
+          163,
+          286
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 144038,
+        "combatMs": 134886.0899999992,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 69,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 5,
+        "environment": "calm",
+        "position": [
+          225,
+          225
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 145142,
+        "combatMs": 135986.899999999,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 70,
+        "enemies": 3,
+        "projectiles": 4,
+        "pickups": 5,
+        "environment": "calm",
+        "position": [
+          357,
+          197
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 146144,
+        "combatMs": 136972.44999999908,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 73,
+        "enemies": 0,
+        "projectiles": 2,
+        "pickups": 5,
+        "environment": "warning",
+        "position": [
+          199,
+          210
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 147234,
+        "combatMs": 138063.33999999904,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 73,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 5,
+        "environment": "warning",
+        "position": [
+          199,
+          210
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 148319,
+        "combatMs": 139156.0199999993,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 73,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 4,
+        "environment": "warning",
+        "position": [
+          199,
+          210
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 149428,
+        "combatMs": 140268.14999999935,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 73,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 4,
+        "environment": "active",
+        "position": [
+          199,
+          210
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 150514,
+        "combatMs": 141350.1899999994,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 73,
+        "enemies": 2,
+        "projectiles": 1,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          199,
+          210
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 151517,
+        "combatMs": 142358.03999999954,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 74,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          199,
+          210
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 152629,
+        "combatMs": 143458.41999999955,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 74,
+        "enemies": 3,
+        "projectiles": 2,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          199,
+          210
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 153723,
+        "combatMs": 144563.86999999953,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 77,
+        "enemies": 1,
+        "projectiles": 3,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          199,
+          210
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 154821,
+        "combatMs": 145665.8699999996,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 77,
+        "enemies": 1,
+        "projectiles": 2,
+        "pickups": 1,
+        "environment": "active",
+        "position": [
+          199,
+          210
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 155910,
+        "combatMs": 146748.6399999994,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 78,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 1,
+        "environment": "active",
+        "position": [
+          199,
+          210
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 156920,
+        "combatMs": 147762.6999999995,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 78,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 1,
+        "environment": "calm",
+        "position": [
+          184,
+          246
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 158020,
+        "combatMs": 148850.51999999938,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 79,
+        "enemies": 2,
+        "projectiles": 1,
+        "pickups": 1,
+        "environment": "calm",
+        "position": [
+          171,
+          280
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 159099,
+        "combatMs": 149940.8599999994,
+        "phase": "survival",
+        "wave": 3,
+        "hp": 100,
+        "maxHp": 100,
+        "kills": 80,
+        "enemies": 2,
+        "projectiles": 2,
+        "pickups": 1,
+        "environment": "calm",
+        "position": [
+          197,
+          233
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 160182,
+        "combatMs": 150000.00000000178,
+        "phase": "prepare",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 80,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          297,
+          203
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 161269,
+        "combatMs": 150000.00000000178,
+        "phase": "prepare",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 80,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          451,
+          189
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 162364,
+        "combatMs": 150165.50000000175,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 80,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          592,
+          189
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 163455,
+        "combatMs": 151256.35000000158,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 81,
+        "enemies": 1,
+        "projectiles": 14,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          702,
+          218
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 164566,
+        "combatMs": 152370.9300000015,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 82,
+        "enemies": 1,
+        "projectiles": 1,
+        "pickups": 1,
+        "environment": "calm",
+        "position": [
+          774,
+          247
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 165651,
+        "combatMs": 153459.9100000015,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 82,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 1,
+        "environment": "calm",
+        "position": [
+          802,
+          295
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 166737,
+        "combatMs": 154544.16000000143,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 82,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 1,
+        "environment": "calm",
+        "position": [
+          773,
+          344
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 167797,
+        "combatMs": 155598.12000000145,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 83,
+        "enemies": 3,
+        "projectiles": 1,
+        "pickups": 1,
+        "environment": "calm",
+        "position": [
+          650,
+          372
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 168858,
+        "combatMs": 156664.74000000145,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 85,
+        "enemies": 2,
+        "projectiles": 2,
+        "pickups": 1,
+        "environment": "warning",
+        "position": [
+          508,
+          359
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 169960,
+        "combatMs": 157755.24000000124,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 85,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 1,
+        "environment": "warning",
+        "position": [
+          508,
+          359
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 170962,
+        "combatMs": 158761.22000000134,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 86,
+        "enemies": 2,
+        "projectiles": 4,
+        "pickups": 2,
+        "environment": "warning",
+        "position": [
+          508,
+          359
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 171969,
+        "combatMs": 159769.62000000133,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 88,
+        "enemies": 1,
+        "projectiles": 11,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          508,
+          359
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 173049,
+        "combatMs": 160845.91000000152,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 89,
+        "enemies": 1,
+        "projectiles": 2,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          508,
+          359
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 174129,
+        "combatMs": 161934.31000000145,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 90,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          508,
+          359
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 175206,
+        "combatMs": 163011.31000000125,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 90,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          508,
+          359
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 176275,
+        "combatMs": 164081.11000000112,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 92,
+        "enemies": 0,
+        "projectiles": 2,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          508,
+          359
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 177350,
+        "combatMs": 165157.95000000097,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 92,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          508,
+          359
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 178418,
+        "combatMs": 166216.3200000009,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 93,
+        "enemies": 0,
+        "projectiles": 2,
+        "pickups": 4,
+        "environment": "active",
+        "position": [
+          508,
+          359
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 179503,
+        "combatMs": 167306.4100000009,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 93,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          508,
+          359
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 180564,
+        "combatMs": 168367.0300000008,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 93,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "calm",
+        "position": [
+          663,
+          359
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 181620,
+        "combatMs": 169420.92000000065,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 93,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "calm",
+        "position": [
+          755,
+          345
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 182697,
+        "combatMs": 170495.43000000043,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 94,
+        "enemies": 2,
+        "projectiles": 1,
+        "pickups": 4,
+        "environment": "calm",
+        "position": [
+          667,
+          374
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 183783,
+        "combatMs": 171586.34000000055,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 94,
+        "enemies": 3,
+        "projectiles": 1,
+        "pickups": 4,
+        "environment": "calm",
+        "position": [
+          533,
+          387
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 184863,
+        "combatMs": 172664.75000000064,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 96,
+        "enemies": 2,
+        "projectiles": 2,
+        "pickups": 4,
+        "environment": "calm",
+        "position": [
+          390,
+          387
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 185952,
+        "combatMs": 173756.0000000006,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 98,
+        "enemies": 1,
+        "projectiles": 1,
+        "pickups": 3,
+        "environment": "warning",
+        "position": [
+          328,
+          387
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 187018,
+        "combatMs": 174819.63000000038,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 98,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "warning",
+        "position": [
+          452,
+          360
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 188124,
+        "combatMs": 175925.06000000035,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 99,
+        "enemies": 2,
+        "projectiles": 2,
+        "pickups": 3,
+        "environment": "warning",
+        "position": [
+          452,
+          360
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 189146,
+        "combatMs": 176943.8400000005,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 100,
+        "enemies": 2,
+        "projectiles": 3,
+        "pickups": 3,
+        "environment": "warning",
+        "position": [
+          452,
+          360
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 190219,
+        "combatMs": 178011.27000000043,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 102,
+        "enemies": 0,
+        "projectiles": 2,
+        "pickups": 4,
+        "environment": "active",
+        "position": [
+          452,
+          360
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 191310,
+        "combatMs": 179102.0900000006,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 102,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          452,
+          360
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 192312,
+        "combatMs": 180114.22000000058,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 103,
+        "enemies": 1,
+        "projectiles": 2,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          452,
+          360
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 193375,
+        "combatMs": 181175.36000000057,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 104,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          452,
+          360
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 194429,
+        "combatMs": 182231.7400000005,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 104,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          452,
+          360
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 195495,
+        "combatMs": 183290.56000000055,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 105,
+        "enemies": 1,
+        "projectiles": 2,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          452,
+          360
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 196505,
+        "combatMs": 184300.83000000077,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 105,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          452,
+          360
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 197522,
+        "combatMs": 185306.8800000009,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 106,
+        "enemies": 2,
+        "projectiles": 4,
+        "pickups": 3,
+        "environment": "calm",
+        "position": [
+          494,
+          360
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 198525,
+        "combatMs": 186328.65000000084,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 107,
+        "enemies": 2,
+        "projectiles": 1,
+        "pickups": 2,
+        "environment": "calm",
+        "position": [
+          595,
+          374
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 199541,
+        "combatMs": 187341.2700000009,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 108,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "calm",
+        "position": [
+          476,
+          388
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 200640,
+        "combatMs": 188440.14000000092,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 108,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "calm",
+        "position": [
+          335,
+          388
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 201744,
+        "combatMs": 189546.70000000094,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 108,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "calm",
+        "position": [
+          227,
+          360
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 202858,
+        "combatMs": 190661.18000000072,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 109,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "calm",
+        "position": [
+          162,
+          315
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 203926,
+        "combatMs": 191731.49000000057,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 110,
+        "enemies": 3,
+        "projectiles": 1,
+        "pickups": 4,
+        "environment": "warning",
+        "position": [
+          175,
+          244
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 204992,
+        "combatMs": 192798.1300000005,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 110,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "warning",
+        "position": [
+          175,
+          244
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 206091,
+        "combatMs": 193898.74000000057,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 110,
+        "enemies": 4,
+        "projectiles": 2,
+        "pickups": 3,
+        "environment": "warning",
+        "position": [
+          175,
+          244
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 207171,
+        "combatMs": 194961.36000000054,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 111,
+        "enemies": 3,
+        "projectiles": 2,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          175,
+          244
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 208211,
+        "combatMs": 195995.8600000004,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 112,
+        "enemies": 3,
+        "projectiles": 1,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          175,
+          244
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 209284,
+        "combatMs": 197090.80000000025,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 113,
+        "enemies": 3,
+        "projectiles": 1,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          175,
+          244
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 210363,
+        "combatMs": 198176.83000000042,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 113,
+        "enemies": 4,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          175,
+          244
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 211455,
+        "combatMs": 199247.15000000029,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 114,
+        "enemies": 4,
+        "projectiles": 2,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          175,
+          244
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 212552,
+        "combatMs": 200359.26000000024,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 116,
+        "enemies": 3,
+        "projectiles": 2,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          175,
+          244
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 213621,
+        "combatMs": 201431.3300000004,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 119,
+        "enemies": 1,
+        "projectiles": 3,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          175,
+          244
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 214700,
+        "combatMs": 202513.27000000063,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 120,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "calm",
+        "position": [
+          175,
+          244
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 215777,
+        "combatMs": 203586.48000000065,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 120,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "calm",
+        "position": [
+          301,
+          370
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 216843,
+        "combatMs": 204654.3600000009,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 120,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "calm",
+        "position": [
+          225,
+          356
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 217902,
+        "combatMs": 205713.700000001,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 121,
+        "enemies": 3,
+        "projectiles": 4,
+        "pickups": 3,
+        "environment": "calm",
+        "position": [
+          178,
+          330
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 218976,
+        "combatMs": 206787.79000000108,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 121,
+        "enemies": 4,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "calm",
+        "position": [
+          163,
+          275
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 220041,
+        "combatMs": 207850.0800000011,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 122,
+        "enemies": 4,
+        "projectiles": 2,
+        "pickups": 2,
+        "environment": "calm",
+        "position": [
+          218,
+          220
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 221097,
+        "combatMs": 208906.46000000136,
+        "phase": "survival",
+        "wave": 4,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 124,
+        "enemies": 3,
+        "projectiles": 1,
+        "pickups": 2,
+        "environment": "warning",
+        "position": [
+          230,
+          206
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 222208,
+        "combatMs": 210000.0000000015,
+        "phase": "prepare",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 124,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          195,
+          221
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 223274,
+        "combatMs": 210000.0000000015,
+        "phase": "prepare",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 124,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          371,
+          221
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 224331,
+        "combatMs": 210000.0000000015,
+        "phase": "prepare",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 124,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          569,
+          221
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 225381,
+        "combatMs": 210179.39000000147,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 124,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          750,
+          248
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 226445,
+        "combatMs": 211201.1900000015,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 124,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          797,
+          293
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 227521,
+        "combatMs": 212317.07000000137,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 124,
+        "enemies": 3,
+        "projectiles": 1,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          753,
+          356
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 228594,
+        "combatMs": 213401.30000000153,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 125,
+        "enemies": 3,
+        "projectiles": 1,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          626,
+          384
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 229679,
+        "combatMs": 214482.9400000014,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 126,
+        "enemies": 3,
+        "projectiles": 11,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          485,
+          384
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 230741,
+        "combatMs": 215546.69000000163,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 128,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          348,
+          384
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 231816,
+        "combatMs": 216617.5200000018,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 129,
+        "enemies": 2,
+        "projectiles": 1,
+        "pickups": 1,
+        "environment": "warning",
+        "position": [
+          218,
+          313
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 232909,
+        "combatMs": 217710.790000002,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 130,
+        "enemies": 3,
+        "projectiles": 1,
+        "pickups": 1,
+        "environment": "warning",
+        "position": [
+          190,
+          245
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 234014,
+        "combatMs": 218808.96000000194,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 131,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "warning",
+        "position": [
+          190,
+          245
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 235097,
+        "combatMs": 219904.05000000205,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 131,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          190,
+          245
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 236199,
+        "combatMs": 220996.87000000197,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 131,
+        "enemies": 3,
+        "projectiles": 2,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          190,
+          245
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 237288,
+        "combatMs": 222084.1200000017,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 132,
+        "enemies": 3,
+        "projectiles": 1,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          190,
+          245
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 238377,
+        "combatMs": 223175.14000000156,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 134,
+        "enemies": 2,
+        "projectiles": 1,
+        "pickups": 4,
+        "environment": "active",
+        "position": [
+          190,
+          245
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 239477,
+        "combatMs": 224271.58000000156,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 136,
+        "enemies": 1,
+        "projectiles": 2,
+        "pickups": 5,
+        "environment": "active",
+        "position": [
+          190,
+          245
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 240538,
+        "combatMs": 225339.31000000157,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 136,
+        "enemies": 1,
+        "projectiles": 2,
+        "pickups": 5,
+        "environment": "active",
+        "position": [
+          190,
+          245
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 241638,
+        "combatMs": 226440.9300000015,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 137,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 6,
+        "environment": "active",
+        "position": [
+          190,
+          245
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 242641,
+        "combatMs": 227439.72000000151,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 138,
+        "enemies": 1,
+        "projectiles": 1,
+        "pickups": 7,
+        "environment": "active",
+        "position": [
+          190,
+          245
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 243728,
+        "combatMs": 228527.0100000013,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 139,
+        "enemies": 1,
+        "projectiles": 15,
+        "pickups": 7,
+        "environment": "calm",
+        "position": [
+          358,
+          273
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 244790,
+        "combatMs": 229590.62000000128,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 140,
+        "enemies": 1,
+        "projectiles": 1,
+        "pickups": 7,
+        "environment": "calm",
+        "position": [
+          468,
+          383
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 245843,
+        "combatMs": 230642.15000000136,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 140,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 6,
+        "environment": "calm",
+        "position": [
+          350,
+          383
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 246918,
+        "combatMs": 231717.8600000011,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 141,
+        "enemies": 2,
+        "projectiles": 1,
+        "pickups": 6,
+        "environment": "calm",
+        "position": [
+          252,
+          368
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 247994,
+        "combatMs": 232797.29000000126,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 141,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 6,
+        "environment": "calm",
+        "position": [
+          168,
+          326
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 249073,
+        "combatMs": 233872.97000000146,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 141,
+        "enemies": 5,
+        "projectiles": 2,
+        "pickups": 5,
+        "environment": "warning",
+        "position": [
+          167,
+          257
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 250144,
+        "combatMs": 234942.75000000154,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 142,
+        "enemies": 4,
+        "projectiles": 1,
+        "pickups": 6,
+        "environment": "warning",
+        "position": [
+          181,
+          244
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 251225,
+        "combatMs": 236028.72000000143,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 143,
+        "enemies": 4,
+        "projectiles": 2,
+        "pickups": 6,
+        "environment": "warning",
+        "position": [
+          181,
+          244
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 252306,
+        "combatMs": 237109.3000000012,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 145,
+        "enemies": 3,
+        "projectiles": 3,
+        "pickups": 6,
+        "environment": "active",
+        "position": [
+          181,
+          244
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 253379,
+        "combatMs": 238182.7900000014,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 147,
+        "enemies": 1,
+        "projectiles": 4,
+        "pickups": 5,
+        "environment": "active",
+        "position": [
+          181,
+          244
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 254467,
+        "combatMs": 239268.6500000017,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 147,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 4,
+        "environment": "active",
+        "position": [
+          181,
+          244
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 255557,
+        "combatMs": 240359.67000000182,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 147,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 4,
+        "environment": "active",
+        "position": [
+          181,
+          244
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 256660,
+        "combatMs": 241464.9700000018,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 148,
+        "enemies": 2,
+        "projectiles": 2,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          181,
+          244
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 257743,
+        "combatMs": 242546.19000000204,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 150,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 4,
+        "environment": "active",
+        "position": [
+          181,
+          244
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 258805,
+        "combatMs": 243601.440000002,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 150,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 4,
+        "environment": "active",
+        "position": [
+          181,
+          244
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 259903,
+        "combatMs": 244704.55000000194,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 150,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 4,
+        "environment": "active",
+        "position": [
+          181,
+          244
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 260966,
+        "combatMs": 245766.1800000019,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 151,
+        "enemies": 1,
+        "projectiles": 15,
+        "pickups": 4,
+        "environment": "calm",
+        "position": [
+          277,
+          340
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 262061,
+        "combatMs": 246867.36000000229,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 152,
+        "enemies": 1,
+        "projectiles": 1,
+        "pickups": 4,
+        "environment": "calm",
+        "position": [
+          235,
+          369
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 263157,
+        "combatMs": 247951.74000000232,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 153,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 4,
+        "environment": "calm",
+        "position": [
+          171,
+          326
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 264265,
+        "combatMs": 249068.63000000227,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 153,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "calm",
+        "position": [
+          157,
+          291
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 265331,
+        "combatMs": 250125.54000000222,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 154,
+        "enemies": 3,
+        "projectiles": 1,
+        "pickups": 4,
+        "environment": "calm",
+        "position": [
+          200,
+          230
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 266423,
+        "combatMs": 251218.820000002,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 155,
+        "enemies": 3,
+        "projectiles": 1,
+        "pickups": 3,
+        "environment": "warning",
+        "position": [
+          256,
+          216
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 267493,
+        "combatMs": 252293.3400000021,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 157,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "warning",
+        "position": [
+          195,
+          216
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 268568,
+        "combatMs": 253376.390000002,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 157,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "warning",
+        "position": [
+          195,
+          216
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 269633,
+        "combatMs": 254435.16000000204,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 157,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "warning",
+        "position": [
+          195,
+          216
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 270727,
+        "combatMs": 255533.9000000022,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 158,
+        "enemies": 3,
+        "projectiles": 3,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          195,
+          216
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 271792,
+        "combatMs": 256590.30000000208,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 159,
+        "enemies": 4,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "active",
+        "position": [
+          195,
+          216
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 272865,
+        "combatMs": 257667.87000000215,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 160,
+        "enemies": 4,
+        "projectiles": 2,
+        "pickups": 2,
+        "environment": "active",
+        "position": [
+          195,
+          216
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 273954,
+        "combatMs": 258748.42000000222,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 163,
+        "enemies": 2,
+        "projectiles": 0,
+        "pickups": 4,
+        "environment": "active",
+        "position": [
+          195,
+          216
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 275048,
+        "combatMs": 259835.73000000216,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 164,
+        "enemies": 2,
+        "projectiles": 2,
+        "pickups": 5,
+        "environment": "active",
+        "position": [
+          195,
+          216
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 276134,
+        "combatMs": 260935.13000000222,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 164,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 5,
+        "environment": "active",
+        "position": [
+          195,
+          216
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 277201,
+        "combatMs": 262002.93000000238,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 165,
+        "enemies": 3,
+        "projectiles": 2,
+        "pickups": 4,
+        "environment": "active",
+        "position": [
+          195,
+          216
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 278267,
+        "combatMs": 263069.0900000024,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 166,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 4,
+        "environment": "calm",
+        "position": [
+          166,
+          284
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 279338,
+        "combatMs": 264142.3400000023,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 168,
+        "enemies": 2,
+        "projectiles": 1,
+        "pickups": 5,
+        "environment": "calm",
+        "position": [
+          166,
+          284
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 280342,
+        "combatMs": 265145.33000000217,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 169,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 4,
+        "environment": "calm",
+        "position": [
+          196,
+          234
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 281442,
+        "combatMs": 266235.720000002,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 169,
+        "enemies": 4,
+        "projectiles": 0,
+        "pickups": 4,
+        "environment": "calm",
+        "position": [
+          305,
+          205
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 282544,
+        "combatMs": 267341.67000000237,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 170,
+        "enemies": 4,
+        "projectiles": 1,
+        "pickups": 4,
+        "environment": "calm",
+        "position": [
+          463,
+          191
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 283623,
+        "combatMs": 268422.25000000326,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 172,
+        "enemies": 3,
+        "projectiles": 2,
+        "pickups": 3,
+        "environment": "calm",
+        "position": [
+          603,
+          191
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 284683,
+        "combatMs": 269482.8300000042,
+        "phase": "survival",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 173,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 3,
+        "environment": "warning",
+        "position": [
+          749,
+          218
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 285768,
+        "combatMs": 270000.00000000454,
+        "phase": "boss-intro",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 173,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          749,
+          218
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 286833,
+        "combatMs": 270000.00000000454,
+        "phase": "boss-intro",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 173,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          749,
+          218
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 287871,
+        "combatMs": 270528.940000004,
+        "phase": "boss",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 173,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          790,
+          259
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 288971,
+        "combatMs": 271626.06000000506,
+        "phase": "boss",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 173,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          804,
+          294
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 290027,
+        "combatMs": 272689.5500000046,
+        "phase": "boss",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 173,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          749,
+          349
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 291111,
+        "combatMs": 273770.74000000494,
+        "phase": "boss",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 173,
+        "enemies": 1,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          642,
+          377
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 292207,
+        "combatMs": 274863.4700000048,
+        "phase": "boss",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 173,
+        "enemies": 1,
+        "projectiles": 2,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          506,
+          393
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 293214,
+        "combatMs": 275864.980000005,
+        "phase": "boss",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 173,
+        "enemies": 1,
+        "projectiles": 13,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          424,
+          393
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 294308,
+        "combatMs": 276971.29000000574,
+        "phase": "boss",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 173,
+        "enemies": 1,
+        "projectiles": 1,
+        "pickups": 0,
+        "environment": "warning",
+        "position": [
+          517,
+          357
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 295379,
+        "combatMs": 278028.9600000059,
+        "phase": "boss",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 173,
+        "enemies": 3,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "warning",
+        "position": [
+          575,
+          355
+        ],
+        "frozenMs": 0
+      },
+      {
+        "wallMs": 296407,
+        "combatMs": 278267.7700000058,
+        "phase": "finished",
+        "wave": 5,
+        "hp": 150,
+        "maxHp": 150,
+        "kills": 174,
+        "enemies": 0,
+        "projectiles": 0,
+        "pickups": 0,
+        "environment": "calm",
+        "position": [
+          590,
+          363
+        ],
+        "frozenMs": 0
+      }
+    ],
+    "pauses": 0,
+    "result": {
+      "win": true,
+      "mapId": "polar",
+      "difficulty": "normal",
+      "wave": 4,
+      "totalWaves": 5,
+      "kills": 174,
+      "gold": 648,
+      "elapsedMs": 278267.7700000058,
+      "takenRewardIds": [
+        "wind-feather",
+        "sun-blessing",
+        "oak-heart",
+        "war-horn"
+      ]
+    },
+    "wallMs": 297449
+  },
+  "finishedAt": "2026-11-29T07:39:46.284Z"
+}

@@ -31,3 +31,6 @@ Thumbs.db
 .eslintcache
 .stylelintcache
 *.tsbuildinfo
+
+# 验收截图（validation/*.json 报告入库，PNG 由 npm 测试命令就地重现）
+validation/*.png

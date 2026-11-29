@@ -44,10 +44,11 @@ export const MAP_CONFIGS: Record<MapId, MapConfig> = {
     description: '寒风预警后，远离火堆的双方持续暴露并短暂冻结，Boss 也不例外。',
     tip: '火堆内免冻并清除暴露；解冻后有短暂保护，趁机靠近火堆。',
     // 安全圈与上下出生边缘相交，寒风期间仍能在远离玩家的位置生成敌人。
+    // 半径与纵向位置按 ARENA 上下沿（96 / 486）校准：上圈覆盖 y=113 的出生边，下圈覆盖 y=469 的出生边。
     campfires: [
-      { x: 182, y: 224, radius: 90 },
-      { x: 480, y: 354, radius: 90 },
-      { x: 778, y: 224, radius: 90 }
+      { x: 182, y: 206, radius: 100 },
+      { x: 480, y: 376, radius: 100 },
+      { x: 778, y: 206, radius: 100 }
     ],
     vents: [], thorns: []
   }

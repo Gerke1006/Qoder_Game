@@ -2,7 +2,7 @@ import { createHarness, Phaser, state, SceneKeys, MAP_IDS, MAP_CONFIGS, mapAsset
   audio, lcg, realDelay, objects, visible, rewardState, expectedReward, recordStorageKey } from './survival-browser-helper.mjs';
 import { DIFFICULTY_CONFIGS, DIFFICULTY_ORDER } from '../src/game/data/DifficultyConfig.ts';
 import { ENEMY_CONFIGS, BOSS_CONFIG } from '../src/game/data/EnemyConfig.ts';
-import { WAVE_CONFIGS } from '../src/game/data/WaveConfig.ts';
+import { WAVE_CONFIGS, waveHpGrowth } from '../src/game/data/WaveConfig.ts';
 import { ENVIRONMENT_CONFIG } from '../src/game/data/MapConfig.ts';
 import { PICKUP_CONFIG } from '../src/game/data/PickupConfig.ts';
 import { ARENA } from '../src/game/data/PlayerConfig.ts';
@@ -317,7 +317,7 @@ async function matrix(h) {
     await h.until(`${mapId}/${difficulty}: preparation starts timed survival`, () => h.s.phase === 'survival', 3000);
     b.clearField(); b.spawnClock = -1e9;
     const enemy = h.spawn('grunt', b.player.x + 120, b.player.y);
-    h.check(`${mapId}/${difficulty}: scaled enemy HP and birth immunity`, enemy.hp === Math.round(ENEMY_CONFIGS.grunt.maxHp * profile.enemyHpMult) && !enemy.targetable);
+    h.check(`${mapId}/${difficulty}: scaled enemy HP and birth immunity`, enemy.hp === Math.round(ENEMY_CONFIGS.grunt.maxHp * profile.enemyHpMult * waveHpGrowth(h.s.currentWave)) && !enemy.targetable);
     const enemyHp = enemy.hp; enemy.takeDamage(999);
     h.ms(500);
     h.check(`${mapId}/${difficulty}: birth warning cannot be hit/targeted`, enemy.hp === enemyHp && !enemy.targetable && b.projectiles.length === 0);
@@ -418,6 +418,27 @@ function targetingDamageAndSkill(h) {
   h.keyEvent('keyup', 'ArrowRight'); h.keyEvent('keyup', 'ArrowDown');
   h.check('movement: world coordinates clamped by entity radius', b.player.x <= ARENA.right - PLAYER_CONFIG.radius && b.player.y <= ARENA.bottom - PLAYER_CONFIG.radius &&
     near(b.player.x, ARENA.right - PLAYER_CONFIG.radius));
+
+  b = h.arena(); b.clearField(); b.fireClock = 1e9;
+  const body = b.player.character;
+  const sprite = b.player.sprite;
+  const walk = (key) => { h.keyEvent('keydown', key); h.step(4); h.keyEvent('keyup', key); };
+  const facing = () => ({ texture: sprite.texture.key, flipX: sprite.flipX });
+  walk('w');
+  h.check('facing: walking up shows the back art', sprite.texture.key === body.back, facing());
+  walk('s');
+  h.check('facing: walking down shows the front art', sprite.texture.key === body.front, facing());
+  walk('a');
+  h.check('facing: walking left mirrors the side art', sprite.texture.key === body.side && sprite.flipX, facing());
+  walk('d');
+  h.check('facing: walking right keeps the unmirrored side art', sprite.texture.key === body.side && !sprite.flipX, facing());
+  const quarry = h.spawn('grunt', b.player.x - 200, b.player.y, true);
+  b.fireClock = 1e9; h.ms(100);
+  h.check('facing: standing still hands the body back to the aim target',
+    sprite.texture.key === body.side && sprite.flipX && quarry.alive, { ...facing(), target: [quarry.x, quarry.y] });
+  h.keyEvent('keydown', 'w'); b.fireClock = 1e9; h.step(4);
+  h.check('facing: movement outranks aiming while walking', sprite.texture.key === body.back, facing());
+  h.keyEvent('keyup', 'w');
 }
 
 function timingBoundaries(h) {
@@ -521,6 +542,32 @@ function pauseAndLifecycle(h) {
   h.keyEvent('keydown', 'd'); h.start(SceneKeys.MainMenu); h.keyEvent('keydown', 'a');
   h.check('shutdown: old Battle input handlers cannot retain keys', b.keys.size === 0 && !b.rewardPanel.visible && !b.pausePanel.visible);
   h.keyEvent('keyup', 'a'); h.keyEvent('keyup', 'd');
+}
+
+function waveGrowthCurve(h) {
+  // 站桩自动攻击必须随回合失去统治力，所以逐回合量化原生生成入口的生命成长。
+  const b = h.arena('hard', 'forest'); b.fireClock = 1e9;
+  const curve = [];
+  for (const wave of WAVE_CONFIGS) {
+    state.setCurrentWave(wave.index);
+    b.clearField();
+    const grunt = h.spawn('grunt', b.player.x + 240, b.player.y, true);
+    const runner = h.spawn('runner', b.player.x + 270, b.player.y, true);
+    const expected = type => Math.round(ENEMY_CONFIGS[type].maxHp * DIFFICULTY_CONFIGS.hard.enemyHpMult * waveHpGrowth(wave.index));
+    curve.push({ wave: wave.index, growth: waveHpGrowth(wave.index), gruntHp: grunt?.hp ?? 0, runnerHp: runner?.hp ?? 0 });
+    h.check(`growth/wave-${wave.index + 1}: spawnEnemy applies difficulty then wave growth`, grunt?.hp === expected('grunt') && runner?.hp === expected('runner'),
+      { expected: { grunt: expected('grunt'), runner: expected('runner') }, curve });
+  }
+  b.clearField();
+  const boss = h.spawn('boss', b.player.x + 300, b.player.y, true);
+  h.check('growth/boss: final-round scaling also applies to the Boss', boss?.maxHp === Math.round(ENEMY_CONFIGS.boss.maxHp * DIFFICULTY_CONFIGS.hard.enemyHpMult *
+    waveHpGrowth(WAVE_CONFIGS.length - 1)), { bossHp: boss?.maxHp ?? 0, curve });
+  const grows = curve.every((entry, index) => index === 0 || entry.gruntHp > curve[index - 1].gruntHp);
+  h.check('growth: enemy HP rises every round so late rounds cannot be trivially cleared', grows &&
+    curve[curve.length - 1].gruntHp > curve[0].gruntHp * 2, { curve });
+  state.setCurrentWave(0);
+  b.clearField();
+  return curve;
 }
 
 function spawnAndDropBoundaries(h) {
@@ -669,11 +716,11 @@ async function completeRun(h, mapId) {
   return { kind: 'accelerated-assisted-progression', assists: ['+100000 max HP', 'hold auto fire during Boss summon', 'fixture lethal arrow after real summons'], rounds, rewards, summary };
 }
 
-async function naturalOutcomeAndRestart(h, mapId, nextMap) {
-  // The roster changes survivability, so pin the entry and record whichever unmodified end this map naturally reaches.
+async function naturalRun(h, mapId, difficulty, nextMap) {
+  // Pin the strongest roster entry so the recorded end reflects the curve, not a random selection.
   state.selectCharacter('lulu');
-  h.start(SceneKeys.MainMenu); h.key('Enter'); h.key('3');
-  await h.loadFrom(() => h.key('Enter'), mapId, 'hard');
+  h.start(SceneKeys.MainMenu); h.key('Enter'); h.key(String(DIFFICULTY_ORDER.indexOf(difficulty) + 1));
+  await h.loadFrom(() => h.key('Enter'), mapId, difficulty);
   const b = h.battle;
   let simulated = 0;
   // No HP, damage, spawn, cooldown or position mutation; stationary keyboard policy.
@@ -684,22 +731,24 @@ async function naturalOutcomeAndRestart(h, mapId, nextMap) {
   }
   const summary = h.game.scene.keys[SceneKeys.Result].summary;
   const consistent = summary.win === false ? h.s.playerHp === 0 : summary.wave === WAVE_CONFIGS.length - 1;
-  h.check(`natural/${mapId}: unmodified automatic combat reaches one consistent natural end`,
+  h.check(`natural/${difficulty}/${mapId}: unmodified automatic combat reaches one consistent natural end`,
     h.game.scene.isActive(SceneKeys.Result) && h.s.phase === 'finished' && consistent && summary.mapId === mapId,
     { simulatedMs: simulated, phase: h.s.phase, summary });
-  h.capture(`survival-${summary.win ? 'idle-clear' : 'defeat'}-${mapId}`);
-  await h.loadFrom(() => h.key('Enter'), nextMap, 'hard');
-  h.check(`restart/${mapId}: result Enter randomizes map and resets everything`, h.s.mapId === nextMap && h.s.playerHp === DIFFICULTY_CONFIGS.hard.playerHp &&
-    h.s.shield === 0 && h.s.playerDefense === 0 && h.s.skillRemainingMs === 0 && h.s.hasteRemainingMs === 0 && h.s.attackDamageBonus === 0 &&
-    h.s.fireRateBonus === 0 && h.s.takenRewardIds.length === 0 && h.battle.keys.size === 0 && b.projectiles.length === 0);
-  h.key('Escape'); h.ms(250);
-  await h.loadFrom(() => h.button(h.battle.pausePanel.root, '重新开始'), mapId, 'hard');
-  h.key('Escape'); h.ms(250); h.button(h.battle.pausePanel.root, '返回主菜单');
-  h.check('restart: pause menu returns to minimal title', h.game.scene.isActive(SceneKeys.MainMenu));
-  h.key('Enter');
-  h.check('restart: one Enter reaches Difficulty only, no stale handlers', h.game.scene.isActive(SceneKeys.Difficulty));
+  h.capture(`survival-${difficulty}-idle-${summary.win ? 'clear' : 'defeat'}-${mapId}`);
+  if (nextMap) {
+    await h.loadFrom(() => h.key('Enter'), nextMap, difficulty);
+    h.check(`restart/${mapId}: result Enter randomizes map and resets everything`, h.s.mapId === nextMap && h.s.playerHp === DIFFICULTY_CONFIGS[difficulty].playerHp &&
+      h.s.shield === 0 && h.s.playerDefense === 0 && h.s.skillRemainingMs === 0 && h.s.hasteRemainingMs === 0 && h.s.attackDamageBonus === 0 &&
+      h.s.fireRateBonus === 0 && h.s.takenRewardIds.length === 0 && h.battle.keys.size === 0 && b.projectiles.length === 0);
+    h.key('Escape'); h.ms(250);
+    await h.loadFrom(() => h.button(h.battle.pausePanel.root, '重新开始'), mapId, difficulty);
+    h.key('Escape'); h.ms(250); h.button(h.battle.pausePanel.root, '返回主菜单');
+    h.check('restart: pause menu returns to minimal title', h.game.scene.isActive(SceneKeys.MainMenu));
+    h.key('Enter');
+    h.check('restart: one Enter reaches Difficulty only, no stale handlers', h.game.scene.isActive(SceneKeys.Difficulty));
+  }
   return { kind: 'accelerated-unmodified-idle-run', policy: 'no movement, no skills, skip permanent rewards', character: 'lulu',
-    mapId, win: summary.win, summary: { ...summary } };
+    mapId, difficulty, win: summary.win, summary: { ...summary } };
 }
 
 export async function runCombatChecks() {
@@ -720,21 +769,25 @@ export async function runCombatChecks() {
     pauseAndLifecycle(h);
     spawnAndDropBoundaries(h);
     bossAndDeathBoundaries(h);
+    const growthCurve = waveGrowthCurve(h);
     const victories = [], naturalEnds = [];
     for (const [index, mapId] of MAP_IDS.entries()) {
       victories.push(await completeRun(h, mapId));
-      naturalEnds.push(await naturalOutcomeAndRestart(h, mapId, MAP_IDS[(index + 1) % MAP_IDS.length]));
+      naturalEnds.push(await naturalRun(h, mapId, 'hard', MAP_IDS[(index + 1) % MAP_IDS.length]));
     }
-    h.check('natural: unmodified idle play still dies on at least one map', naturalEnds.some(run => run.win === false),
-      naturalEnds.map(run => ({ mapId: run.mapId, win: run.win })));
+    h.check('natural/hard: unmodified idle play dies on every map', naturalEnds.every(run => run.win === false),
+      naturalEnds.map(run => ({ mapId: run.mapId, win: run.win, kills: run.summary.kills, elapsedMs: run.summary.elapsedMs })));
+    const easyClear = await naturalRun(h, 'forest', 'easy', null);
+    h.check('natural/easy: unmodified idle play still clears the gentlest map', easyClear.win === true && easyClear.summary.wave === WAVE_CONFIGS.length - 1,
+      { mapId: easyClear.mapId, win: easyClear.win, summary: easyClear.summary });
     return { suite: 'survival-combat', checks: h.checks, screenshots: h.screenshots, captures: h.captures,
-      matrix: matrixEvidence, victories, naturalEnds, recordKey, characters,
+      matrix: matrixEvidence, victories, naturalEnds, easyClear, growthCurve, recordKey, characters,
       coverage: ['real-entry-three-maps', 'cold-cache-hot-cache-failure-retry-cancel', 'three-maps-three-difficulties',
-        'world-movement-auto-target-relative-sweep', 'four-rewards-five-timed-rounds-boss', 'player-death-precedence',
+        'world-movement-auto-target-relative-sweep', 'movement-driven-facing', 'four-rewards-five-timed-rounds-boss', 'player-death-precedence',
         'damage-shield-invulnerability-skill', 'environment-both-actors', 'pickup-lifecycle', 'pause-blur-hidden-restart',
-        'character-roster-selection-and-traits', 'unmodified-idle-run-and-restart'],
+        'character-roster-selection-and-traits', 'unmodified-idle-run-and-restart', 'per-wave-enemy-hp-growth'],
       limitations: ['Accelerated simulation is not human playtesting.', 'Assisted progression runs do not validate balance.',
-        'The unmodified idle outcome now depends on the selected character, so it is recorded instead of asserted per map.'] };
+        'The unmodified idle outcome depends on the selected character, so every run pins the strongest roster entry.'] };
   } catch (error) { h.exception(error); throw error; }
   finally { h.dispose(); }
 }

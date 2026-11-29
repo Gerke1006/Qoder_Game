@@ -32,9 +32,7 @@ export const AssetKeys = {
   NaidanBodySide: 'player-naidan-body-side',
   NaidanBodyBack: 'player-naidan-body-back',
   NaidanArm: 'player-naidan-arm',
-  EnemyGrunt: 'tex-enemy-grunt',
-  EnemyRunner: 'tex-enemy-runner',
-  Boss: 'tex-boss',
+  EnemyBird: 'tex-enemy-bird',
   Projectile: 'tex-projectile',
   Arrow: 'tex-arrow',
   Ground: 'tex-ground',
@@ -163,6 +161,8 @@ export interface WaveDefinition {
   spawnIntervalMs: number;
   maxAlive: number;
   breakMs: number;
+  /** 本回合敌人生命在难度系数之上再乘的递进系数，让后期回合无法靠站桩清场。 */
+  hpGrowth: number;
 }
 
 export type UpgradeEffect =

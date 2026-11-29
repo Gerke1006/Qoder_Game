@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { AssetKeys, type EnemyStats } from '../types';
+import { type EnemyStats } from '../types';
 import { BOSS_CONFIG } from '../data/EnemyConfig';
 import { Enemy } from './Enemy';
 
@@ -10,7 +10,7 @@ export class Boss extends Enemy {
   private summonsSucceeded = 0;
 
   constructor(scene: Phaser.Scene, stats: EnemyStats, x: number, y: number, speedMult = 1) {
-    super(scene, stats, x, y, AssetKeys.Boss, speedMult);
+    super(scene, stats, x, y, speedMult);
     this.setDepth(22);
   }
 

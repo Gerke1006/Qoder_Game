@@ -2,7 +2,7 @@ import * as Phaser from 'phaser';
 import { AssetKeys, SceneKeys, TitleKeys, type EnemyType, type RewardOption, type Vec2, type PickupKind } from '../types';
 import { getEnemyStats, BOSS_CONFIG } from '../data/EnemyConfig';
 import { PLAYER_CONFIG, ARENA } from '../data/PlayerConfig';
-import { WAVE_CONFIGS } from '../data/WaveConfig';
+import { WAVE_CONFIGS, waveHpGrowth } from '../data/WaveConfig';
 import { DIFFICULTY_CONFIGS } from '../data/DifficultyConfig';
 import { PICKUP_CONFIG } from '../data/PickupConfig';
 import {
@@ -186,10 +186,11 @@ export class BattleScene extends Phaser.Scene {
     const point = at ?? findSpawnPoint(this.player, p => this.environment.isUnsafe(p), base.size / 2);
     if (!point) return null;
     const profile = DIFFICULTY_CONFIGS[getRunState().difficulty];
-    const stats = { ...base, maxHp: Math.round(base.maxHp * profile.enemyHpMult) };
+    // 回合越深越耐打，否则高倍率角色可以让站桩自动攻击清空整局，后期回合失去压力。
+    const stats = { ...base, maxHp: Math.round(base.maxHp * profile.enemyHpMult * waveHpGrowth(getRunState().currentWave)) };
     const enemy = type === 'boss'
       ? new Boss(this, stats, point.x, point.y, profile.enemySpeedMult)
-      : new Enemy(this, stats, point.x, point.y, type === 'runner' ? AssetKeys.EnemyRunner : AssetKeys.EnemyGrunt, profile.enemySpeedMult);
+      : new Enemy(this, stats, point.x, point.y, profile.enemySpeedMult);
     if (enemy instanceof Boss) {
       enemy.onSummon = () => {
         if (getRunState().phase !== 'boss' || this.enemies.filter(e => e.alive && !(e instanceof Boss)).length >= BOSS_CONFIG.maxSummonsAlive) return false;
@@ -206,7 +207,7 @@ export class BattleScene extends Phaser.Scene {
     setPhase('boss');
     this.environment.reset();
     audio.setMood('boss');
-    this.hud.showBanner('', '击败史莱姆王，即可完成本次冒险', TitleKeys.Boss);
+    this.hud.showBanner('', '击败小鸟王，即可完成本次冒险', TitleKeys.Boss);
     if (!prefersReducedMotion()) this.cameras.main.shake(160, 0.003);
   }
 

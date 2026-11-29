@@ -160,7 +160,7 @@ export async function runVisualChecks() {
     await h.preloadMaps();
     // Baked gameplay art must survive the delivered character PNGs sharing PreloadScene.
     for (const key of [AssetKeys.Ground, AssetKeys.Leaf, AssetKeys.Spark, AssetKeys.CardFill,
-      AssetKeys.EnemyGrunt, AssetKeys.EnemyRunner, AssetKeys.Boss, AssetKeys.Projectile, AssetKeys.Arrow,
+      AssetKeys.EnemyBird, AssetKeys.Projectile, AssetKeys.Arrow,
       AssetKeys.PlayerBody, AssetKeys.PlayerBodySide, AssetKeys.PlayerBodyBack, AssetKeys.PlayerArm,
       AssetKeys.NaidanBody, AssetKeys.NaidanBodySide, AssetKeys.NaidanBodyBack, AssetKeys.NaidanArm]) {
       const source = h.game.textures.exists(key) ? h.game.textures.get(key).getSourceImage() : null;

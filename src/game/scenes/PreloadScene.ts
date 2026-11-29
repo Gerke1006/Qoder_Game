@@ -9,6 +9,11 @@ interface ImageAsset {
   file: string;
 }
 
+interface SpriteSheetAsset extends ImageAsset {
+  frameWidth: number;
+  frameHeight: number;
+}
+
 /** Formal art registry for this scene and the first playable slice. */
 const IMAGE_ASSETS: ImageAsset[] = [
   { key: AssetKeys.Player, file: 'player/capybara-front.png' },
@@ -28,6 +33,10 @@ const IMAGE_ASSETS: ImageAsset[] = [
   { key: AssetKeys.PreloadBarFill, file: 'preload/bar-fill.png' },
   { key: AssetKeys.PreloadBarFrame, file: 'preload/bar-frame.png' },
   { key: AssetKeys.PreloadIcon, file: 'preload/loading-icon.png' }
+];
+
+const SPRITESHEET_ASSETS: SpriteSheetAsset[] = [
+  { key: AssetKeys.EnemyBird, file: 'enemies/bird-hop.png', frameWidth: 80, frameHeight: 80 }
 ];
 
 const UI_IMAGES: Array<[string, string]> = [
@@ -82,7 +91,7 @@ export class PreloadScene extends Phaser.Scene {
 
     const handleFileComplete = () => {
       this.loadingBar?.useLoadedTextures();
-      const images = [...IMAGE_ASSETS, ...UI_IMAGES.map(([key, file]) => ({ key, file }))];
+      const images = [...IMAGE_ASSETS, ...SPRITESHEET_ASSETS, ...UI_IMAGES.map(([key, file]) => ({ key, file }))];
       const ready = images.filter(({ key }) => this.textures.exists(key)).length + UI_FONTS.filter(([key]) => this.cache.bitmapFont.exists(key)).length;
       this.loadingBar?.setProgress(ready / (images.length + UI_FONTS.length));
     };
@@ -115,6 +124,9 @@ export class PreloadScene extends Phaser.Scene {
     for (const { key, file } of IMAGE_ASSETS) {
       if (!this.textures.exists(key)) this.load.image(key, assetUrl('images', file));
     }
+    for (const { key, file, frameWidth, frameHeight } of SPRITESHEET_ASSETS) {
+      if (!this.textures.exists(key)) this.load.spritesheet(key, assetUrl('images', file), { frameWidth, frameHeight });
+    }
     for (const [key, file] of UI_IMAGES) {
       if (!this.textures.exists(key)) this.load.image(key, assetUrl('images', `ui/${file}`));
     }
@@ -125,6 +137,7 @@ export class PreloadScene extends Phaser.Scene {
 
   create(): void {
     const allReady = IMAGE_ASSETS.every(({ key }) => this.textures.exists(key)) &&
+      SPRITESHEET_ASSETS.every(({ key }) => this.textures.exists(key)) &&
       UI_IMAGES.every(([key]) => this.textures.exists(key)) && UI_FONTS.every(([key]) => this.cache.bitmapFont.exists(key));
     if (this.loadFailed || !allReady) {
       this.loadingBar?.setTitle('素材尚未就绪');
@@ -143,7 +156,7 @@ export class PreloadScene extends Phaser.Scene {
       return;
     }
     this.loadingBar?.setReady('公共资源已就绪');
-    // 交付立绘存在时 bake 会跳过同名键，但地面/史莱姆/火花等纯代码贴图仍必须在这里生成。
+    // 交付立绘存在时 bake 会跳过同名键，但地面、火花等纯代码贴图仍必须在这里生成。
     createWorldTextures(this);
     const remaining = Math.max(0, MIN_DISPLAY_MS - (performance.now() - this.startedAt));
     this.enterTimer = this.time.delayedCall(remaining, () => {

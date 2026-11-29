@@ -7,11 +7,12 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 const keyEvent = (type, key) => window.dispatchEvent(new KeyboardEvent(type, { key, bubbles: true }));
 const tap = key => { keyEvent('keydown', key); keyEvent('keyup', key); };
 
-export async function runRealtimePlay(mapId) {
+export async function runRealtimePlay(mapId, difficulty = 'easy') {
   const game = window.game;
   if (!game?.loop.running || !MAP_IDS.includes(mapId)) throw new Error('Live development game and valid map required');
+  if (!['easy', 'normal', 'hard'].includes(difficulty)) throw new Error(`Unknown difficulty ${difficulty}`);
   const loading = game.scene.keys[SceneKeys.RunLoading], originalInit = loading.init;
-  const report = { mapId, difficulty: 'easy', automatedKeyboard: true, accelerated: false, samples: [], screenshots: {}, pauses: 0, result: null };
+  const report = { mapId, difficulty, automatedKeyboard: true, accelerated: false, samples: [], screenshots: {}, pauses: 0, result: null };
   window.__realtimePlay = report;
   const held = new Set();
   const setKeys = keys => {
@@ -28,7 +29,7 @@ export async function runRealtimePlay(mapId) {
   };
   try {
     await waitScene(SceneKeys.MainMenu);
-    tap('Enter'); await waitScene(SceneKeys.Difficulty); tap('1');
+    tap('Enter'); await waitScene(SceneKeys.Difficulty); tap(String(['easy', 'normal', 'hard'].indexOf(difficulty) + 1));
     loading.init = function (data) {
       const random = Math.random;
       Math.random = () => (MAP_IDS.indexOf(mapId) + 0.5) / MAP_IDS.length;

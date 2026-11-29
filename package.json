@@ -8,9 +8,12 @@
     "dev": "vite",
     "clean": "node scripts/clean-dist.mjs",
     "build": "npm run clean && tsc --noEmit && vite build",
+    "build:single": "node scripts/build-single-file.mjs",
     "preview": "vite preview",
     "test": "node --test scripts/combat.test.mjs",
-    "test:combat": "node scripts/check-combat.mjs"
+    "test:combat": "node scripts/check-combat.mjs",
+    "test:play": "node scripts/check-play.mjs",
+    "test:single": "node scripts/check-single-file.mjs"
   },
   "dependencies": {
     "phaser": "^3.90.0"

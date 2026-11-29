@@ -42,6 +42,8 @@ export class Player extends Phaser.GameObjects.Container {
   private attackElapsed = 0;
   private released = false;
   private frozen = false;
+  private moving = false;
+  private facingSign = 1;
 
   constructor(scene: Phaser.Scene, x: number, y: number) {
     super(scene, x, y);
@@ -81,10 +83,12 @@ export class Player extends Phaser.GameObjects.Container {
   stepMovement(dx: number, dy: number, deltaMs: number, speedMult: number, frozen: boolean, timeMs: number): void {
     this.frozen = frozen;
     const length = Math.hypot(dx, dy);
-    if (!frozen && length > 0) {
+    this.moving = !frozen && length > 0;
+    if (this.moving) {
       const distance = PLAYER_CONFIG.moveSpeed * Math.max(0, speedMult) * Math.max(0, deltaMs) / 1000;
       this.x += dx / length * distance;
       this.y += dy / length * distance;
+      this.face(dx, dy);
     }
     const radius = PLAYER_CONFIG.radius;
     this.x = Phaser.Math.Clamp(this.x, ARENA.left + radius, ARENA.right - radius);
@@ -96,15 +100,24 @@ export class Player extends Phaser.GameObjects.Container {
     if (this.attack) return;
     const dx = x - this.x;
     const dy = y - this.y;
-    let texture: string = this.character.side;
-    if (Math.abs(dy) > Math.abs(dx) * 1.6) {
-      texture = dy < 0 ? this.character.back : this.character.front;
+    if (this.moving) {
+      // 身体锁定在前进方向，只让弓臂转向目标。
+      this.bowRig?.setRotation(Math.atan2(dy, dx * this.facingSign) - this.shortArm.rotation);
+      return;
     }
-    this.sprite.setTexture(texture).setDisplaySize(BODY_WIDTH, BODY_HEIGHT);
-    this.sprite.setFlipX(texture === this.character.side && dx < 0);
+    this.face(dx, dy);
+  }
+
+  /** 立绘按方向切换：纵向为主用背/正面，横向用侧面并镜像。 */
+  private face(dx: number, dy: number): void {
+    const isSide = Math.abs(dy) <= Math.abs(dx) * 1.6;
+    const texture = isSide ? this.character.side : (dy < 0 ? this.character.back : this.character.front);
     const facing = dx < 0 ? -1 : 1;
-    this.shoulder.setPosition(texture === this.character.side ? 0 : 20 * facing, 12).setScale(facing, 1);
-    this.restingArm.setVisible(texture !== this.character.side).setX(-20 * facing);
+    this.facingSign = facing;
+    this.sprite.setTexture(texture).setDisplaySize(BODY_WIDTH, BODY_HEIGHT);
+    this.sprite.setFlipX(isSide && dx < 0);
+    this.shoulder.setPosition(isSide ? 0 : 20 * facing, 12).setScale(facing, 1);
+    this.restingArm.setVisible(!isSide).setX(-20 * facing);
     this.bowRig?.setRotation(Math.atan2(dy, dx * facing) - this.shortArm.rotation);
   }
 

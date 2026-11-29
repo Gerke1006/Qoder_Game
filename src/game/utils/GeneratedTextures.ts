@@ -28,34 +28,6 @@ function bake(scene: Phaser.Scene, key: string, w: number, h: number, draw: Draw
   g.destroy();
 }
 
-function slime(g: Phaser.GameObjects.Graphics, size: number, body: number, dark: number, angry: boolean): void {
-  const c = size / 2;
-  const r = size * 0.42;
-  g.fillStyle(dark, 1);
-  g.fillEllipse(c, c + size * 0.06, r * 2 + 4, r * 1.7 + 4);
-  g.fillStyle(body, 1);
-  g.fillEllipse(c, c + size * 0.04, r * 2, r * 1.7);
-  g.fillStyle(0xffffff, 0.28);
-  g.fillEllipse(c - r * 0.4, c - r * 0.45, r * 0.7, r * 0.42);
-  const eyeY = c - size * 0.02;
-  const eyeDx = size * 0.15;
-  g.fillStyle(0xffffff, 1);
-  g.fillCircle(c - eyeDx, eyeY, size * 0.09);
-  g.fillCircle(c + eyeDx, eyeY, size * 0.09);
-  g.fillStyle(0x1d1410, 1);
-  g.fillCircle(c - eyeDx - size * 0.02, eyeY, size * 0.045);
-  g.fillCircle(c + eyeDx - size * 0.02, eyeY, size * 0.045);
-  if (angry) {
-    g.lineStyle(size * 0.05, dark, 1);
-    g.lineBetween(c - eyeDx - size * 0.1, eyeY - size * 0.14, c - eyeDx + size * 0.08, eyeY - size * 0.06);
-    g.lineBetween(c + eyeDx + size * 0.1, eyeY - size * 0.14, c + eyeDx - size * 0.08, eyeY - size * 0.06);
-  }
-  g.lineStyle(size * 0.04, dark, 1);
-  g.beginPath();
-  g.arc(c, c + size * 0.16, size * 0.12, 0.15 * Math.PI, 0.85 * Math.PI);
-  g.strokePath();
-}
-
 export function createWorldTextures(scene: Phaser.Scene): void {
   const rand = mulberry32(20261120);
 
@@ -108,25 +80,6 @@ export function createWorldTextures(scene: Phaser.Scene): void {
     g.fillRoundedRect(33, 11, 22, 14, 6);
     g.fillStyle(0x63843c, 1);
     g.fillEllipse(49, 9, 8, 12);
-  });
-
-  bake(scene, AssetKeys.EnemyGrunt, 48, 48, (g) => slime(g, 48, 0x6fae4e, 0x3c6b2a, false));
-  bake(scene, AssetKeys.EnemyRunner, 40, 40, (g) => {
-    slime(g, 40, 0x3fb8af, 0x1f7a74, false);
-    g.lineStyle(3, 0xbfeee9, 0.8);
-    g.lineBetween(2, 14, 10, 14);
-    g.lineBetween(0, 22, 9, 22);
-    g.lineBetween(3, 30, 10, 30);
-  });
-  bake(scene, AssetKeys.Boss, 112, 112, (g) => {
-    slime(g, 112, 0x9b4fd6, 0x5c2a86, true);
-    g.fillStyle(0xf0b429, 1);
-    g.fillTriangle(34, 26, 46, 26, 40, 10);
-    g.fillTriangle(50, 24, 62, 24, 56, 6);
-    g.fillTriangle(66, 26, 78, 26, 72, 10);
-    g.fillRect(34, 22, 44, 8);
-    g.fillStyle(0xe04a3a, 1);
-    g.fillCircle(56, 26, 3);
   });
 
   for (const key of [AssetKeys.PlayerBody, AssetKeys.PlayerBodySide, AssetKeys.PlayerBodyBack]) {

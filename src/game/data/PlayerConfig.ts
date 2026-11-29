@@ -15,4 +15,5 @@ export const PLAYER_CONFIG = {
   shieldCap: 60
 } as const;
 
-export const ARENA = { left: 28, right: 932, top: 132, bottom: 450 } as const;
+/** 可玩区域必须与 HUD.ts 绘制的上下信息带错开：带上沿 94、带下沿 486。 */
+export const ARENA = { left: 28, right: 932, top: 96, bottom: 486 } as const;

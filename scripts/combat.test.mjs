@@ -117,6 +117,17 @@ describe('Survival combat, rounds and environment', { concurrency: false }, () =
     assert.equal(waves.advanceWave(c.durationMs,c.durationMs+1),0);
     let ms=c.durationMs; for(let i=0;i<100;i++)ms=waves.advanceWave(ms,c.durationMs/100); assert.equal(ms,0);
   });
+  test('rounds grow enemy HP so late rounds cannot be cleared by standing still',()=>{
+    const growth=[1,1.2,1.45,1.75,2.1];
+    growth.forEach((value,index)=>{
+      assert.equal(waveConfig.WAVE_CONFIGS[index].hpGrowth,value);
+      assert.equal(waveConfig.waveHpGrowth(index),value);
+      if(index>0) assert.ok(value>waveConfig.waveHpGrowth(index-1));
+    });
+    assert.equal(waveConfig.waveHpGrowth(-3),growth[0]); assert.equal(waveConfig.waveHpGrowth(99),growth[4]);
+    const scaled=hpMult=>Math.round(enemyConfig.ENEMY_CONFIGS.grunt.maxHp*hpMult*waveConfig.waveHpGrowth(4));
+    assert.ok(scaled(1)>enemyConfig.ENEMY_CONFIGS.grunt.maxHp*2); assert.ok(scaled(1.35)>scaled(1));
+  });
   test('spawn candidates stay in arena and far from player',()=>{
     let seed=42;const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
     const p={x:480,y:282}; const a=playerConfig.ARENA;
@@ -168,7 +179,10 @@ describe('Survival combat, rounds and environment', { concurrency: false }, () =
     assert.ok(farthest/playerConfig.PLAYER_CONFIG.moveSpeed<1.5,`farthest safe-distance=${farthest}`);
   });
   test('polar warning and wind retain distant legal edge spawns',()=>{
-    for(const phase of ['warning','active'])for(const type of ['grunt','runner','boss'])for(const p of [{x:44,y:148},{x:480,y:282},{x:916,y:434},{x:182,y:224},{x:480,y:354}]){
+    const a=playerConfig.ARENA;
+    // 取样点跟着竞技场走：两角、中心与两个偏移位，避免界面带一改就变成过期坐标。
+    const probes=[{x:a.left+16,y:a.top+16},{x:480,y:282},{x:a.right-16,y:a.bottom-16},{x:a.left+154,y:a.top+92},{x:480,y:a.bottom-96}];
+    for(const phase of ['warning','active'])for(const type of ['grunt','runner','boss'])for(const p of probes){
       const e=new environment.EnvironmentSystem('polar');e.phase=phase;
       let seed=19,point=null;const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
       for(let attempt=0;attempt<10&&!point;attempt++)point=waves.findSpawnPoint(p,v=>e.isUnsafe(v),enemyConfig.ENEMY_CONFIGS[type].size/2,random);

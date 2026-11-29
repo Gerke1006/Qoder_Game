@@ -8,10 +8,13 @@ import { createServer, preview } from 'vite';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const mode = process.argv[2] ?? 'forest';
+// The difficulty argument only applies to the three map runs; acceptance stays on easy.
+const difficulty = process.argv[3] ?? 'easy';
 const production = mode === 'production';
 if (!['forest', 'volcano', 'polar', 'production'].includes(mode)) throw new Error('Expected forest, volcano, polar or production');
-const name = production ? 'production-survival' : `realtime-${mode}`;
-const report = { mode, startedAt: new Date().toISOString(), pass: false, errors: [], resources: [], screenshots: [] };
+if (!['easy', 'normal', 'hard'].includes(difficulty)) throw new Error('Expected easy, normal or hard difficulty');
+const name = production ? 'production-survival' : `realtime-${mode}${difficulty === 'easy' ? '' : `-${difficulty}`}`;
+const report = { mode, difficulty: production ? null : difficulty, startedAt: new Date().toISOString(), pass: false, errors: [], resources: [], screenshots: [] };
 let server, child, profile, socket, send, closing = false, exited = false;
 const pending = new Map();
 let sequence = 0;
@@ -99,10 +102,10 @@ try {
     report.pass = !report.dom.exposedGame && report.dom.title.includes('林地守卫战') && report.dom.size[0] === 960 && report.errors.length === 0;
   } else {
     await wait(() => evaluate('Boolean(window.game?.scene.isActive("MainMenu"))'), 'development menu', 60000);
-    const play = await evaluate(`import('/scripts/play-browser.mjs').then(m => m.runRealtimePlay(${JSON.stringify(mode)}))`, 480000);
+    const play = await evaluate(`import('/scripts/play-browser.mjs').then(m => m.runRealtimePlay(${JSON.stringify(mode)}, ${JSON.stringify(difficulty)}))`, 480000);
     const { screenshots, ...summary } = play; report.play = summary;
     for (const [label, image] of Object.entries(screenshots)) await saveImage(label, image);
-    report.pass = play.result?.win === true && play.result.wave === 4 && play.result.elapsedMs >= 270000 && play.wallMs >= play.result.elapsedMs - 2000 && report.errors.length === 0;
+    report.pass = play.result?.win === true && play.result.difficulty === difficulty && play.result.wave === 4 && play.result.elapsedMs >= 270000 && play.wallMs >= play.result.elapsedMs - 2000 && report.errors.length === 0;
   }
 } catch (error) {
   report.errors.push(error.stack || String(error));

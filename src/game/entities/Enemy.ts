@@ -4,6 +4,7 @@ import { createColdStatus } from '../systems/EnvironmentSystem';
 import { prefersReducedMotion } from '../ui/Theme';
 
 const SPAWN_WARNING_MS = 700;
+const FRAME_MS = 140;
 
 /** 追逐、可躲避的近战前摇与死亡表现；玩家扣血、击杀奖励由场景结算。 */
 export class Enemy extends Phaser.GameObjects.Container implements Damageable {
@@ -16,7 +17,7 @@ export class Enemy extends Phaser.GameObjects.Container implements Damageable {
   previousY: number;
   spawnRemainingMs = SPAWN_WARNING_MS;
 
-  protected sprite: Phaser.GameObjects.Image;
+  protected sprite: Phaser.GameObjects.Sprite;
   private hpBar: Phaser.GameObjects.Graphics;
   private telegraph: Phaser.GameObjects.Graphics;
   private seed = Math.random() * Math.PI * 2;
@@ -28,13 +29,13 @@ export class Enemy extends Phaser.GameObjects.Container implements Damageable {
   private cooldownRemainingMs = 0;
   private hurtRemainingMs = 0;
   private frozen = false;
+  private animationClock = 0;
 
   constructor(
     scene: Phaser.Scene,
     stats: EnemyStats,
     x: number,
     y: number,
-    textureKey: string = AssetKeys.EnemyGrunt,
     speedMult = 1
   ) {
     super(scene, x, y);
@@ -47,7 +48,7 @@ export class Enemy extends Phaser.GameObjects.Container implements Damageable {
     this.barWidth = stats.size * 0.95;
 
     this.telegraph = scene.add.graphics();
-    this.sprite = scene.add.image(0, 0, textureKey).setDisplaySize(stats.size, stats.size);
+    this.sprite = scene.add.sprite(0, 0, AssetKeys.EnemyBird).setDisplaySize(stats.size, stats.size);
     this.baseScaleX = this.sprite.scaleX;
     this.baseScaleY = this.sprite.scaleY;
     this.hpBar = scene.add.graphics();
@@ -85,6 +86,7 @@ export class Enemy extends Phaser.GameObjects.Container implements Damageable {
       this.updateAppearance(timeMs);
       return 0;
     }
+    this.animationClock += elapsed;
 
     if (this.windupRemainingMs !== null) {
       this.windupRemainingMs = Math.max(0, this.windupRemainingMs - elapsed);
@@ -133,6 +135,8 @@ export class Enemy extends Phaser.GameObjects.Container implements Damageable {
 
   private updateAppearance(timeMs: number): void {
     const still = this.frozen || this.spawnRemainingMs > 0 || prefersReducedMotion();
+    // 队友交付的精灵表最后一帧是落地滑行姿势，循环里排除，只播 0-2 的跳跃三连。
+    if (!still) this.sprite.setFrame(Math.floor(this.animationClock / FRAME_MS) % (this.sprite.texture.frameTotal - 1));
     const wobble = still ? 0 : Math.sin(timeMs * 0.005 + this.seed);
     this.sprite.y = wobble * 5;
     this.sprite.setScale(this.baseScaleX * (1 + wobble * 0.05), this.baseScaleY * (1 - wobble * 0.05));
@@ -200,7 +204,7 @@ export class Enemy extends Phaser.GameObjects.Container implements Damageable {
       });
       return;
     }
-    const tint = this.stats.type === 'boss' ? 0x9b4fd6 : this.stats.type === 'runner' ? 0x3fb8af : 0x6fae4e;
+    const tint = this.stats.type === 'boss' ? 0xf0b429 : this.stats.type === 'runner' ? 0xffa02f : 0xf6efdd;
     const burst = this.scene.add.particles(this.x, this.y, AssetKeys.Spark, {
       speed: { min: 50, max: 170 },
       lifespan: 420,
