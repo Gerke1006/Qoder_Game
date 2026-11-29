@@ -7,6 +7,7 @@
 - 自由移动、自动攻击、环形箭雨、永久奖励、生命/护盾/急速拾取及三档难度。
 - 两名可切换出战角色：水豚噜噜（丢橘子，普攻 1.5~2 倍）与奶蛋（射箭，受到伤害减少 10%），立绘、手臂骨架与弹体随角色切换。
 - 环境预警与危险提示、Boss 前摇和召唤上限、暂停/帮助/静音、窗口失焦与隐藏保护。
+- 三种小鸟怪物（小鸟 / 疾行小鸟 / 小鸟王）由队友交付的四帧跳跃精灵表驱动，按体型缩放区分档位。
 - 原创手绘地图、地标、标题、难度封面与 UI 素材；WebAudio 合成音乐和音效。
 - `prefers-reduced-motion` 支持、版本化生存纪录与旧纪录隔离。
 
@@ -14,7 +15,7 @@
 
 - 继续使用 Phaser 3 + TypeScript + Vite。
 - 运行依赖仅 `phaser`，未新增第三方包。
-- 未下载网络游戏素材；最终 22 张生存版美术素材与 13 张角色立绘素材均在项目内。
+- 未下载网络游戏素材；最终 22 张生存版美术素材、13 张角色立绘素材，以及从队友推送的构建产物中解码恢复的怪物精灵表 `bird-hop.png`，均在项目内。
 - 保留“林地守卫战”品牌名称。
 - 不包含后端、登录、数据库或远程服务依赖。
 
@@ -152,6 +153,22 @@ HUD 上下信息带由 130 / 88 px 压缩到 94 / 54 px，竞技场随之从 `[2
 | 朝向覆盖 | 上/下/左/右四向立绘、站定回交瞄准、移动压制瞄准共 6 项 | 战斗报告 `facing:` |
 | 生产构建与预览 | TypeScript 检查、Vite 构建与生产预览检查通过 | `validation/production-survival.json` |
 | 单文件版 | 7,802,105 B 重新生成，9 / 9 检查通过，零外部请求 | `validation/single-file.json` |
+
+## 怪物表现整合（2026-11-29）
+
+队友在远端留下的两个"怪物"提交（`main` 的 `589b45f`、分支 `怪物` 的 `be6d96a`）都是空提交：三者 tree 同为 `2dc56d8f…`，与已入库的 `43cfea8` 完全一致，`git merge-tree` 预测并入后 tree 与合并前逐字节相同。怪物改动真正的载体是 ta 13:21 推送的 `Qoder_Game_single_file.html`——构建产物里带着 `assets/images/enemies/bird-hop.png`、`tex-enemy-bird` 贴图键与"小鸟/疾行小鸟/小鸟王"命名，而 src 侧从未提交这些文件，因此此前两次版本整合都没有吸收怪物表现层。
+
+同一份构建还暴露出交付物错位：入库的单文件版是 ta 的旧防守模式产物（4,683,600 B，含"波次"×4、"生存"×0），与生存版源码不符，已按当前源码重新生成。
+
+整合方式：精灵表从 base64 解码为 13,728 B PNG 落库到 `public/assets/images/enemies/`，`PreloadScene` 新增 `SPRITESHEET_ASSETS` 通道按 80×80 切帧并纳入素材就绪校验；`Enemy` 的容器内贴图由 `Image` 改为 `Sprite`，按队友原规则每 140 ms 推进一帧且末帧（落地滑行姿势）不参与循环，出生预警、冻结与 `prefers-reduced-motion` 期间不推帧。三种敌人共用一张精灵表按 `stats.size` 34 / 28 / 76 缩放，`EnemyGrunt` / `EnemyRunner` / `Boss` 三个贴图键合并为 `EnemyBird`，程序画史莱姆的 bake 与 `slime()` 一并删除，死亡粒子改用奶白 `0xf6efdd`、橙喙 `0xffa02f`、金 `0xf0b429` 色系。生存版的数值、`attackRange` / `windupMs` / `attackIntervalMs`、前摇验距与 Boss 召唤预算全部保持不变。
+
+| 验收项 | 结果 | 证据 |
+| --- | --- | --- |
+| 纯规则测试 | 61 / 61 通过 | `npm test` |
+| 战斗浏览器回归 | 2,061 项断言 0 失败，含出生免疫、前摇伤害、减速位移、Boss 召唤 | `validation/combat-checks.json` |
+| 林地整局 | 通关，207 击杀、4 项奖励 | `validation/realtime-forest.json` |
+| 单文件版 | 7,808,229 B 重新生成，"小鸟"×4、"bird-hop"×2、"生存"×11、"波次"×0，全部检查通过 | `validation/single-file.json` |
+| 视觉证据 | 出生预警环内的白色小鸟、首领横幅"击败小鸟王" | `validation/realtime-forest-4-survival.png`、`realtime-forest-5-boss.png` |
 
 ## 证据边界
 
